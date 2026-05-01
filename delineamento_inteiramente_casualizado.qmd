@@ -1,0 +1,1353 @@
+---
+title: "Lista 01 – Planejamento e Análise de Experimentos I"
+author: "Ítalo Gabriel da Silva"
+format: html
+editor: visual
+---
+
+## Introdução
+
+Este relatório apresenta a resolução completa e comentada dos Exercícios 1.1 a 1.6 da Lista 1 da disciplina de Planejamento e Análise de Experimentos I. Todas as análises estatísticas foram feitas pelo software R, fazendo os procedimentos de Análise de Variância (ANOVA), diagnósticos de resíduos e os testes de comparações múltiplas (Duncan, Tukey e Scheffé).
+
+------------------------------------------------------------------------
+
+## Questão 1.1 – Efeito da temperatura
+
+Nesta questão, buscamos analisar como a temperatura influencia a quantidade de composto químico dissolvido em 100 gramas de água. Para isso, foi realizado um experimento com 6 tratamentos, representando diferentes temperaturas, cada um com 3 repetições e um total de 18 observações. A análise aplicou-se pela **Análise de Variância (ANOVA)** para identificar possíveis diferenças entre as temperaturas.
+
+-   **Número de tratamentos (t):** 6
+-   **Número de repetições (r):** 3
+-   **Número total de observações (N):** 18
+
+$Hipóteses:$
+
+\text{Hipóteses:} \quad
+
+\begin{cases}
+H_0: \text{A temperatura não influencia a quantidade de composto químico dissolvido em água (todas as médias são iguais).} \\
+H_1: \text{A temperatura influencia a quantidade de composto químico dissolvido em água (pelo menos uma média é diferente).}
+\end{cases}
+
+```{r}
+# Dados
+temperatura <- c(0, 15, 30, 45, 60, 75)
+
+y <- list(
+  c(8, 6, 8),
+  c(12, 10, 14),
+  c(25, 21, 24),
+  c(31, 33, 28),
+  c(44, 39, 42),
+  c(48, 51, 44)
+)
+
+r <- 3        # número de repetições
+t <- 6     # número de tratamentos
+N <- 18     # número total
+```
+
+```{r, echo=TRUE, results='hide'}
+# Médias por tratamento
+y_i <- sapply(y, mean)
+y_i
+
+# Média geral
+y_all <- unlist(y)
+y_geral <- mean(y_all)
+y_geral
+
+# Soma de Quadrados dos Tratamentos
+SQt <- sum(r * (y_i - y_geral)^2)
+SQt
+
+# Soma de Quadrados do Erro
+SQe <- sum(
+  sapply(1:t, function(i){
+    sum((y[[i]] - y_i[i])^2)
+  })
+)
+SQe
+
+# Soma de Quadrados Total
+SQtotal <- sum((y_all - y_geral)^2)
+SQtotal
+
+# Graus de liberdade
+gl_trat <- t - 1        
+gl_erro <- t * (r - 1)  
+
+# Quadrado Médio dos Tratamentos
+QMt <- SQt / gl_trat
+QMt
+
+# Quadrado Médio do Erro
+QMe <- SQe / gl_erro
+QMe
+
+# Estatística F calculada
+Fcal <- QMt / QMe
+Fcal
+
+# F tabelado
+Ftab <- qf(0.95, df1 = 5, df2 = 12)
+Ftab
+```
+
+As médias da quantidade de composto químico dissolvido em 100 g de água, para cada temperatura, foram:
+
+-   **T0** = 7,3333
+
+-   **T15** = 12
+
+-   **T30** = 23,3333
+
+-   **T45** = 30,6667
+
+-   **T60** = 41,6667
+
+-   **T75** = 47,6667
+
+Sendo T0 a menor média e T75 a maior média de cada tratamento e a média geral sendo:
+
+$$
+\bar{y} = 27{,}1111
+$$
+
+A análise de variância indicou uma **Soma de Quadrados dos Tratamentos (SQt)** igual a 3842,444 e uma **Soma de Quadrados do Erro (SQe)** de 69,3333, resultando em uma **Soma de Quadrados Total (SQtotal​)** de 3911,778. Os graus de liberdade associados foram 5 para tratamentos, 12 para o erro e 17 para o total.
+
+O **Quadrado Médio Do Tratamento (QMt)** foi igual a 768,4889 e o **Quadrado Médio Do Erro (QMe)** foiigual a 5,7778. O valor da estatística $F_{\text{calculado}}$ foi de 133,0077, superior ao valor crítico da tabela de $F_{\text{tabelado}}(\alpha=5\%;gl_1=5;gl_2=12) = 3,1059$.
+
+Data frame contendo os resultados da tabela ANOVA
+
+```{r}
+# Tabela ANOVA
+tabela_ANOVA <- data.frame(
+  Fonte = c("Tratamentos", "Erro", "Total"),
+  GL = c(gl_trat, gl_erro, gl_trat + gl_erro),
+  SQ = c(SQt, SQe, SQtotal),
+  QM = c(QMt, QMe, QMt + QMe),
+  F_calculado = c(Fcal, NA, NA),
+  F_tabelado = c(Ftab, NA, NA)
+)
+
+tabela_ANOVA
+```
+
+### Conclusão:
+
+Ao nível de significância de $5\%$, rejeita-se a hipótese nula (H0). Há evidência estatística suficiente de que tem efeito significativo sobre a quantidade dissolvida em água.
+
+------------------------------------------------------------------------
+
+## Questão 1.2 – Produção de variedades de cana-de-açúcar
+
+Nesta questão, analisou-se a produção de cana-de-açúcar (ton/ha) em um experimento de competição de variedades, conduzido na Estação Experimental de Cana-de-açúcar de Carpina–PE. O experimento contou com seis variedades, cada uma avaliada em quatro repetições, totalizando 24 observações. O objetivo foi identificar as variedades com melhor desempenho produtivo para a região. A análise dos dados foi realizada por meio da **Análise de Variância (ANOVA)**, depois feito uma **Análise de Resíduos** para verificar as suposições do modelo.
+
+-   **Número de tratamentos (t):** 6
+-   **Número de repetições (r):** 4
+-   **Número total de observações (N):** 24
+
+$Hipóteses:$
+
+\text{Hipóteses:} \quad
+
+\begin{cases} H_0: \text{As variedades não influenciam a produção de cana-de-açúcar, ou seja, todas as médias são iguais.} \\ H_1: \text{As variedades influenciam a produção de cana-de-açúcar, ou seja, pelo menos uma média é diferente.} \end{cases}
+
+**Letra A**
+
+```{r}
+# Dados 
+variedades_nomes <- c("V1", "V2", "V3", "V4", "V5", "V6")
+
+y <- list(
+  c(110.8, 104.6, 105.7, 109.2),  # V1
+  c(99.1, 98.1, 97.1, 99.3),     # V2
+  c(98.2, 97.2, 96.2, 96.7),     # V3
+  c(96.3, 97.3, 95.2, 97.9),     # V4
+  c(98.4, 97.3, 97.4, 100.5),    # V5
+  c(88.5, 89.5, 90.4, 87.1)      # V6
+)
+
+r <- 4        # número de repetições
+t <- 6        # número de tratamentos
+N <- 24       # número total de observações
+
+producao <- unlist(y)
+variedade <- rep(variedades_nomes, each = r)
+dados <- data.frame(producao, variedade)
+```
+
+```{r, echo=TRUE, results='hide'}
+# Média geral
+media_geral <- mean(dados$producao)
+media_geral
+
+# Médias por tratamento
+y_i <- sapply(y, mean)
+medias_trat <- y_i 
+y_i
+
+# Efeitos estimados dos tratamentos
+tau_hat <- medias_trat - media_geral
+tau_hat
+
+# Modelo ANOVA
+modelo <- aov(producao ~ variedade, data = dados)
+```
+
+As médias da produção de cana-de-açúcar (ton/ha), para cada variedade, foram:
+
+-   $V_1$ = 107,575
+
+-   $V_2$ = 98,400
+
+-   $V_3$ = 97,075
+
+-   $V_4$ = 96,675
+
+-   $V_5$ = 98,400
+
+-   $V_6$ = 88,875
+
+Onde a variedade $V_1$ apresentou a maior média de produção, enquanto a variedade $V_6$​ apresentou a menor média. A média geral do experimento foi de:
+
+$$ \bar{y} = 97,8333$$
+
+Já os efeitos estimados dos tratamentos $(τ̂)$ foram de:
+
+-   $τ̂ _1$ = 9,7417
+
+-   $τ̂ _2$ = 0,5667
+
+-   $τ̂ _3$ = −0,7583
+
+-   $τ̂_4$= -1,1583
+
+-   $τ̂_5$ = 0,5667
+
+-   $τ̂_6$ = −8,9583
+
+Onde $τ̂_6$ foi a menor estimativa e $τ̂ _1$ a amior estimativa dos tratamentos.
+
+**Letra B**
+
+```{r}
+residuos <- residuals(modelo)
+ajustados <- fitted(modelo)
+
+plot(ajustados, residuos,
+     xlab = "Valores ajustados",
+     ylab = "Resíduos",
+     main = "Resíduos vs Ajustados")
+abline(h = 0, lty = 2)
+
+qqnorm(residuos)
+qqline(residuos)
+
+shapiro.test(residuos)
+
+plot(residuos, type = "b",
+     ylab = "Resíduos",
+     xlab = "Ordem",
+     main = "Resíduos ao longo das observações")
+abline(h = 0, lty = 2)
+```
+
+\
+Interpretação da análise de resíduos:
+
+-   O **Gráfico de Resíduos vs Valores Ajustados** é utilizado para verificar a adequação do modelo, especialmente a aditividade e a homogeneidade das variâncias. A ausência de padrões sistemáticos e a dispersão aleatória dos pontos em torno de zero indicam que essas suposições são atendidas.
+
+-   O **Gráfico Normal Q-Q** avalia a suposição de normalidade dos resíduos, comparando os quantis observados com os quantis teóricos da distribuição normal. A boa aderência dos pontos à reta, juntamente com o **teste de Shapiro–Wilk** (W = 0,9616; p = 0,4721), sugere que a normalidade dos erros é plausível.
+
+-   O **Gráfico de Resíduos ao Longo das Observações** tem como objetivo verificar a independência dos erros. A distribuição aparentemente aleatória dos resíduos ao longo da ordem das observações, sem tendências ou padrões claros, indica que não há indícios de dependência serial.
+
+**Letra C**
+
+```{r, echo=TRUE, results='hide'}
+
+# Soma de Quadrados dos Tratamentos
+SQtrat <- sum(r * (y_i - media_geral)^2)
+SQtrat
+
+# Soma de Quadrados do Erro
+SQerro <- sum(
+  sapply(1:t, function(i){
+    sum((y[[i]] - medias_trat[i])^2)
+  })
+)
+SQerro
+
+# Soma de Quadrados Total
+SQtotal <- sum((producao - media_geral)^2)
+SQtotal
+
+# Graus de liberdade
+gl_trat <- t - 1          
+gl_erro <- t * (r - 1)    
+
+# Quadrado Médio dos Tratamentos
+QMtrat <- SQtrat / gl_trat
+QMtrat
+
+# Quadrado Médio do Erro
+QMerro <- SQerro / gl_erro
+QMerro
+
+# Estatística F calculada
+Fcal <- QMtrat / QMerro
+Fcal
+
+# F tabelado (5%)
+Ftab <- qf(0.95, df1 = gl_trat, df2 = gl_erro)
+Ftab
+```
+
+A análise de variância indicou uma **Soma de Quadrados dos Tratamentos (SQt)** igual a 710,8733 e uma **Soma de Quadrados do Erro (SQe)** de 47,51, resultando em uma **Soma de Quadrados Total (SQtotal)** de 758,3533. Os graus de liberdade associados foram 5 para os tratamentos, 18 para o erro e 23 para o total.
+
+O **Quadrado Médio dos Tratamentos (QMt)** foi igual a 142,1687 e o **Quadrado Médio do Erro (QMe)** foi igual a 2,6394. O valor da estatística $F_{\text{calculado}}$ foi de 53,8631, superior ao valor crítico da tabela de $F_{\text{tabelado}}(\alpha=5\%;gl_1=5;gl_2=12) = 2,7729$. indicando efeito significativo das variedades sobre a produção de cana-de-açúcar.
+
+Data frame contendo os resultados da tabela ANOVA
+
+```{r}
+# Tabela ANOVA
+tabela_ANOVA <- data.frame(
+  Fonte = c("Tratamentos", "Erro", "Total"),
+  GL = c(gl_trat, gl_erro, gl_trat + gl_erro),
+  SQ = c(SQtrat, SQerro, SQtotal),
+  QM = c(QMtrat, QMerro, QMtrat + QMerro),
+  F_calculado = c(Fcal, NA, NA),
+  F_tabelado = c(Ftab, NA, NA)
+) 
+
+tabela_ANOVA
+```
+
+### Conclusão:
+
+Ao nível de significância de $5\%$, rejeita-se a hipótese nula (H0). rejeita-se a hipótese nula (H0). Há evidência estatística suficiente de que a variedade influencia a produção de cana-de-açúcar.
+
+------------------------------------------------------------------------
+
+## Questão 1.3 – Níveis de fósforo (P₂O₅)
+
+Nesta questão, busca-se analisar o efeito de diferentes níveis de fósforo $(P_2O_5)$ sobre a produção de uma variedade de arroz. Para isso, foi conduzido um experimento inteiramente casualizado, composto por 5 tratamentos correspondentes aos níveis de fósforo e 4 repetições por tratamento, totalizando 20 observações. As produções foram medidas em toneladas por hectare após a colheita. A análise estatística dos dados foi realizada por meio da **Análise de Variância (ANOVA)** considerando as infromações sobre os coeficientes dos polinômios ortogonais, com o objetivo de verificar se os diferentes níveis de fósforo exercem efeito significativo sobre a produtividade do arroz e de compreender como a resposta produtiva da cultura se comporta em função da adubação fosfatada.
+
+-   **Número de tratamentos (t):** 4
+-   **Número de repetições (r):** 5
+-   **Número total de observações (N):** 20
+
+$Hipóteses:$
+
+\text{Hipóteses:} \quad
+
+\begin{cases} H_0: \text{As doses de fósforo não têm efeito significativo sobre a produção de arroz, ou seja, as médias de produção são iguais para todas as doses.} \\ H_1: \text{As doses de fósforo têm efeito significativo sobre a produção de arroz, ou seja, pelo menos uma média de produção é diferente.} \end{cases}
+
+```{r}
+# Dados
+fosforo <- c(0, 30, 60, 90, 120)
+
+y <- list(
+  c(2.85, 3.79, 4.12, 3.44),
+  c(4.96, 5.14, 4.15, 4.99),
+  c(5.93, 5.70, 5.81, 4.32),
+  c(5.73, 5.85, 6.45, 5.97),
+  c(5.50, 5.56, 5.80, 5.94)
+)
+
+r <- 4        # número de repetições
+t <- 5        # número de tratamentos
+N <- 20       # número total
+```
+
+```{r, echo=TRUE, results='hide'}
+# Médias por tratamento
+y_i <- sapply(y, mean)
+y_i
+
+# Média geral
+y_all <- unlist(y)
+y_geral <- mean(y_all)
+y_geral
+
+# Soma de Quadrados dos Tratamentos
+SQtrat <- sum(r * (y_i - y_geral)^2)
+SQtrat
+
+# Soma de Quadrados do Erro
+SQerro <- sum(
+  sapply(1:t, function(i){
+    sum((y[[i]] - y_i[i])^2)
+  })
+)
+SQerro
+
+# Soma de Quadrados Total
+SQtotal <- sum((y_all - y_geral)^2)
+SQtotal
+
+# Graus de liberdade
+gl_trat <- t - 1        
+gl_erro <- t * (r - 1)  
+
+# Quadrado Médio dos Tratamentos
+QMtrat <- SQtrat / gl_trat
+QMtrat
+
+# Quadrado Médio do Erro
+QMerro <- SQerro / gl_erro
+QMerro
+
+# Estatística F calculada
+Fcal <- QMtrat / QMerro
+Fcal
+
+# F tabelado
+Ftab <- qf(0.95, df1 = gl_trat, df2 = gl_erro)
+Ftab
+```
+
+As médias dos diferentes níveis de fósforo $(P_2O_5)$ sobre a produção de uma variedade de arroz, foram:
+
+-   $P_1$ = 3,55
+
+-   $P_2$= 4,81
+
+-   $P_3$= 5,44
+
+-   $P_4$= 6
+
+-   $P_5$= 5,7
+
+Onde $P_4$ apresentou a maior média, enquanto $P_6$​ apresentou a menor média. A média geral do experimento foi de:
+
+$$ \bar{y} = 5,1$$
+
+A análise de variância indicou uma **Soma de Quadrados dos Tratamentos (SQt)** igual a 15,0888 e uma **Soma de Quadrados do Erro (SQe)** de 3,609, resultando em uma **Soma de Quadrados Total (SQtotal)** de 18,6978. Os graus de liberdade associados foram 4 para os tratamentos, 15 para o erro e 19 ao total.
+
+O **Quadrado Médio dos Tratamentos (QMt)** foi igual a 3,772 e o **Quadrado Médio do Erro (QMe)** foi igual a 0,2406. O valor da estatística $F_{\text{calculado}}$ foi de 15,6783, superior ao valor crítico da tabela de $F_{\text{tabelado}}(\alpha=5\%;gl_1=4;gl_2=15) = 2,7729$.
+
+Data frame contendo os resultados da tabela ANOVA
+
+```{r}
+# Tabela ANOVA
+tabela_ANOVA <- data.frame(
+  Fonte = c("Tratamentos", "Erro", "Total"),
+  GL = c(gl_trat, gl_erro, gl_trat + gl_erro),
+  SQ = c(SQtrat, SQerro, SQtotal),
+  QM = c(QMtrat, QMerro, QMtrat + QMerro),
+  F_calculado = c(Fcal, NA, NA),
+  F_tabelado = c(Ftab, NA, NA)
+)
+
+tabela_ANOVA
+```
+
+### Conclusão:
+
+Ao nível de significância de $5\%$, rejeita-se a hipótese nula (H0). Há evidência estatística suficiente de que as doses de fósforo têm efeito significativo sobre a produção de arroz.
+
+------------------------------------------------------------------------
+
+## Questão 1.4 – Procedimentos de purificação
+
+Nesta questão, avalia-se a eficácia de quatro procedimentos de purificação utilizados por uma indústria química, a partir da quantidade de impurezas remanescentes em cada amostra. O experimento foi conduzido em delineamento inteiramente casualizado, com os dados apresentados na Tabela 2.20. A análise dos resultados foi feita por meio da **Análise de Variância (ANOVA)**, ao nível de 5% de significância, para verificar se há diferenças entre os procedimentos. Em seguida, aplicou-se o **teste de Tukey** para comparar as médias e identificar possíveis diferenças no desempenho dos métodos de purificação.
+
+-   **Número de tratamentos (t):** 4
+
+-   **Número de repetições (r):**
+
+    $P_1 = 6$ ; $P_2=7$ ; $P_3=6$ ; $P_4=9$
+
+-   **Número total de observações (N):** 28
+
+$Hipóteses:$
+
+\text{Hipóteses:} \quad
+
+\begin{cases} H_0: \text{ Os procedimentos de purificação são igualmente eficazes, isto é, as médias da quantidade de impureza não eliminada são iguais para todos os procedimentos.} \\ H_1: \text{Pelo menos um dos procedimentos de purificação difere dos demais quanto à eficácia, isto é, existe ao menos uma média da quantidade de impureza não eliminada diferente.} \end{cases}
+
+**Letra A**
+
+```{r}
+# Dados
+
+y <- list(
+  P1 = c(0.791, 0.162, 0.183, 0.561, 0.457, 0.781),
+  P2 = c(0.351, 0.471, 0.562, 0.283, 0.854, 0.697, 0.578),
+  P3 = c(0.870, 0.900, 0.654, 0.476, 0.879, 0.548),
+  P4 = c(0.567, 0.980, 0.588, 0.700, 0.563, 0.651, 0.721, 0.800, 0.567)
+)
+
+t <- 4                 # número de tratamentos
+r <- sapply(y, length)          # número de repetições por tratamento
+```
+
+```{r, echo=TRUE, results='hide'}
+# Médias por tratamento
+y_i <- sapply(y, mean)
+y_i
+
+# Média geral
+y_all <- unlist(y)
+y_geral <- mean(y_all)
+y_geral
+
+# Soma de Quadrados dos Tratamentos
+SQtrat <- sum(r * (y_i - y_geral)^2)
+SQtrat
+
+# Soma de Quadrados do Erro
+SQerro <- sum(
+  sapply(1:t, function(i){
+    sum((y[[i]] - y_i[i])^2)
+  })
+)
+SQerro
+
+# Soma de Quadrados Total
+SQtotal <- sum((y_all - y_geral)^2)
+SQtotal
+
+# Graus de liberdade
+gl_trat <- t - 1
+gl_erro <- length(y_all) - t
+
+# Quadrados Médios
+QMtrat <- SQtrat / gl_trat
+QMtrat
+
+QMerro <- SQerro / gl_erro
+QMerro
+
+# Estatística F calculada
+
+Fcal <- QMtrat / QMerro
+Fcal
+
+# F tabelado
+alpha <- 0.05
+Ftab <- qf(1 - alpha, df1 = gl_trat, df2 = gl_erro)
+Ftab
+```
+
+As médias dos diferentes procedimentos de purificação para a eliminação das imourezas, foram:
+
+-   $P_1$ = 0,4892
+
+-   $P_2$= 0,5423
+
+-   $P_3$= 0,7212
+
+-   $P_4$= 0,6819
+
+Onde $P_3$ apresentou a maior média, enquanto $P_1$​ apresentou a menor média. A média geral do experimento foi de:
+
+$$ \bar{y} = 0,6141$$
+
+A análise de variância indicou uma **Soma de Quadrados dos Tratamentos (SQt)** igual a 0,2399 e uma **Soma de Quadrados do Erro (SQe)** de 0,9435, resultando em uma **Soma de Quadrados Total (SQtotal)** de 1,1834. Os graus de liberdade associados foram 3 para os tratamentos, 24 para o erro e 27 ao total.
+
+O **Quadrado Médio dos Tratamentos (QMt)** foi igual a 0,07996 e o **Quadrado Médio do Erro (QMe)** foi igual a 0,03931. O valor da estatística $F_{\text{calculado}}$ foi de 2,03395, inferior ao valor crítico da tabela de $F_{\text{tabelado}}(\alpha=5\%;gl_1=3;gl_2=24) = 3,0088$.
+
+Data frame contendo os resultados da tabela ANOVA
+
+```{r}
+# Tabela ANOVA
+tabela_ANOVA <- data.frame(
+  Fonte = c("Procedimentos", "Erro", "Total"),
+  GL = c(gl_trat, gl_erro, gl_trat + gl_erro),
+  SQ = c(SQtrat, SQerro, SQtotal),
+  QM = c(QMtrat, QMerro, QMtrat + QMerro),
+  F_calculado = c(Fcal, NA, NA),
+  F_tabelado = c(Ftab, NA, NA)
+)
+
+tabela_ANOVA
+```
+
+### Conclusão:
+
+Ao nível de significância de $5\%$, não se rejeita a hipótese nula (H0). Não há evidência estatística suficiente de diferença entre os procedimentos de purificação quanto à quantidade de impureza não eliminada.
+
+**Letra B**
+
+**Teste de Tukey**
+
+O teste de Tukey é um método de comparações múltiplas utilizado após a ANOVA para verificar se há diferenças significativas entre as médias dos tratamentos, comparando-as duas a duas e controlando o nível de significância do teste.
+
+```{r}
+# Parâmetros do problema
+alpha   <- 0.05
+t       <- 4
+gl_erro <- gl_erro
+QMe     <- QMerro
+
+# Médias
+y_i <- c(
+  y1 = 0.4891667,
+  y2 = 0.5422857,
+  y3 = 0.7211667,
+  y4 = 0.6818889
+)
+
+# Tamanhos amostrais
+n_i <- c(
+  y1 = 6,
+  y2 = 7,
+  y3 = 6,
+  y4 = 9
+)
+
+# Valor crítico de Tukey
+q_tukey <- qtukey(1 - alpha, nmeans = t, df = gl_erro)
+
+# Todas as combinações de pares
+comparacoes <- combn(names(y_i), 2, simplify = FALSE)
+
+resultado_tukey <- data.frame(
+  Comparacao     = character(),
+  Diferenca      = numeric(),
+  Delta_critico  = numeric(),
+  Significativo  = character(),
+  stringsAsFactors = FALSE
+)
+
+for (comp in comparacoes) {
+  
+  i <- comp[1]
+  j <- comp[2]
+  
+  # Diferença absoluta entre médias
+  diff_medias <- abs(y_i[i] - y_i[j])
+  
+  # Delta crítico específico do par
+  delta_ij <- q_tukey * sqrt( (1/2) * (1/n_i[i] + 1/n_i[j]) * QMe )
+  
+  # Decisão
+  sig <- ifelse(diff_medias > delta_ij, "Sim", "Não")
+  
+  # Armazenar resultado
+  resultado_tukey <- rbind(
+    resultado_tukey,
+    data.frame(
+      Comparacao    = paste(i, "x", j),
+      Diferenca     = round(diff_medias, 3),
+      Delta_critico = round(delta_ij, 4),
+      Significativo = sig
+    )
+  )
+}
+
+# Exibir resultados
+resultado_tukey
+```
+
+O valor de Delta Crítico é de aproximadamente 3,9017.
+
+|     | Comparação | Diferenca | Delta Crítico | Significativo |
+|:----|:-----------|----------:|--------------:|:--------------|
+| y1  | y1 x y2    |     0.053 |        0.3043 | Não           |
+| y11 | y1 x y3    |     0.232 |        0.3158 | Não           |
+| y12 | y1 x y4    |     0.193 |        0.2883 | Não           |
+| y2  | y2 x y3    |     0.179 |        0.3043 | Não           |
+| y21 | y2 x y4    |     0.140 |        0.2756 | Não           |
+
+Aplicado ao nível de 5%, o teste mostrou que, em todas as comparações realizadas, as diferenças entre as médias dos procedimentos de purificação foram menores que o respectivo valor de delta crítico. Isso indica que nenhuma diferença observada é estatisticamente significativa.
+
+**Letra C**
+
+**Conclusão:**
+
+Ao nível de significância de 5%, a análise de variância e o teste de comparações múltiplas de Tukey indicam que não há evidência estatística de diferenças entre os procedimentos de purificação quanto à quantidade de impureza não eliminada. Dessa forma, as variações observadas podem ser atribuídas ao acaso, e todos os procedimentos apresentam desempenho estatisticamente semelhante.
+
+------------------------------------------------------------------------
+
+## Questão 1.5 – Temperatura e Rendimento
+
+Nesta questão, analisa-se como diferentes níveis de temperatura influenciam o rendimento de um processo produtivo. O experimento foi realizado considerando quatro temperaturas (80, 90, 100 e 110 °C), com várias repetições em cada nível, conforme apresentado na Tabela 2.21. A análise dos dados foi conduzida por meio da **Análise de Variância (ANOVA)**, complementada por **testes Tukey, Duncan e Scheffé**, com o objetivo de verificar a existência de diferenças significativas entre os rendimentos e compreender o comportamento do rendimento em função da temperatura.
+
+-   **Número de tratamentos (t):** 4
+-   **Número de repetições (r):** 7
+-   **Número total de observações (N):** 28
+
+$Hipóteses:$
+
+\text{Hipóteses:} \quad
+
+\begin{cases} H_0: \text{ Os procedimentos não influenciam o desempenho avaliado, ou seja, todas as médias dos procedimentos são iguais.} \\ H_1: \text{Os procedimentos influenciam o desempenho avaliado, ou seja, pelo menos uma média de procedimento é diferente.} \end{cases}
+
+**Letra A**
+
+```{r}
+# Dados
+y <- list(
+  T80  = c(120,119,121,130,125,118,123),
+  T90  = c(118,117,120,128,126,121,119),
+  T100  = c(122,116,124,111,119,113,115),
+  T110  = c(124,115,116,120,115,125,112)
+)
+
+t <- 4                 # número de tratamentos
+r <- 7         # número de repetições por tratamento
+```
+
+```{r, echo=TRUE, results='hide'}
+# Médias por tratamento
+y_i <- sapply(y, mean)
+y_i
+
+# Média geral
+y_all <- unlist(y)
+y_geral <- mean(y_all)
+y_geral
+
+# Soma de Quadrados dos Tratamentos
+SQtrat <- sum(r * (y_i - y_geral)^2)
+SQtrat
+
+# Soma de Quadrados do Erro
+SQerro <- sum(
+  sapply(1:t, function(i){
+    sum((y[[i]] - y_i[i])^2)
+  })
+)
+SQerro
+
+# Soma de Quadrados Total
+SQtotal <- sum((y_all - y_geral)^2)
+SQtotal
+
+# Graus de liberdade
+gl_trat <- t - 1
+gl_erro <- length(y_all) - t
+
+# Quadrados Médios
+QMtrat <- SQtrat / gl_trat
+QMtrat
+
+QMerro <- SQerro / gl_erro
+QMerro
+
+# Estatística F calculada
+
+Fcal <- QMtrat / QMerro
+Fcal
+
+# F tabelado
+alpha <- 0.05
+Ftab <- qf(1 - alpha, df1 = gl_trat, df2 = gl_erro)
+Ftab
+```
+
+As médias dos diferentes níveis de temperatura, foram:
+
+-   **T80** = 122,2857
+
+-   **T90** = 121,2857
+
+-   **T100** = 117,1429
+
+-   **T110** = 118,1429
+
+Onde T80 apresentou a maior média, enquanto T100​ apresentou a menor média. A média geral do experimento foi de:
+
+$$ \bar{y} = 119,7143$$
+
+A análise de variância indicou uma **Soma de Quadrados dos Tratamentos (SQt)** igual a 127,1429 e uma **Soma de Quadrados do Erro (SQe)** de 488,5714, resultando em uma **Soma de Quadrados Total (SQtotal)** de 615,7143. Os graus de liberdade associados foram 3 para os tratamentos, 24 para o erro e 27 ao total.
+
+O **Quadrado Médio dos Tratamentos (QMt)** foi igual a 42,38095 e o **Quadrado Médio do Erro (QMe)** foi igual a 20,35714. O valor da estatística $F_{\text{calculado}}$ foi de 2,0819, inferior ao valor crítico da tabela de $F_{\text{tabelado}}(\alpha=5\%;gl_1=3;gl_2=24) = 3,0088$.
+
+Data frame contendo os resultados da tabela ANOVA
+
+```{r}
+# Tabela ANOVA
+tabela_ANOVA <- data.frame(
+  Fonte = c("Procedimentos", "Erro", "Total"),
+  GL = c(gl_trat, gl_erro, gl_trat + gl_erro),
+  SQ = c(SQtrat, SQerro, SQtotal),
+  QM = c(QMtrat, QMerro, QMtrat + QMerro),
+  F_calculado = c(Fcal, NA, NA),
+  F_tabelado = c(Ftab, NA, NA)
+)
+
+tabela_ANOVA
+```
+
+### Conclusão:
+
+Ao nível de significância de 5%, a análise de variância indica que não há evidência estatística de diferença entre os procedimentos avaliados. Assim, todos os procedimentos apresentam desempenho semelhante.
+
+**Letra B**
+
+**Teste de Tukey e Duncan**
+
+```{r}
+# Parâmetros do problema
+alpha   <- 0.05
+t       <- 4
+gl_erro <- 24
+QMe     <- 20.35714   # Quadrado Médio do Erro da ANOVA
+
+# Médias dos tratamentos
+y_i <- c(
+  T80  = 122.29,
+  T90  = 121.29,
+  T100 = 117.14,
+  T110 = 118.14
+)
+
+# Tamanhos amostrais (iguais)
+n_i <- c(
+  T80  = 7,
+  T90  = 7,
+  T100 = 7,
+  T110 = 7
+)
+
+# Valor crítico de Tukey
+q_tukey <- qtukey(1 - alpha, nmeans = t, df = gl_erro)
+
+# Todas as combinações de pares
+comparacoes <- combn(names(y_i), 2, simplify = FALSE)
+
+resultado_tukey <- data.frame(
+  Comparacao     = character(),
+  Diferenca      = numeric(),
+  Delta_critico  = numeric(),
+  Significativo  = character(),
+  stringsAsFactors = FALSE
+)
+
+for (comp in comparacoes) {
+  
+  i <- comp[1]
+  j <- comp[2]
+  
+  # Diferença absoluta entre médias
+  diff_medias <- abs(y_i[i] - y_i[j])
+  
+  # Delta crítico específico do par
+  delta_ij <- q_tukey * sqrt( (1/2) * (1/n_i[i] + 1/n_i[j]) * QMe )
+  
+  # Decisão
+  sig <- ifelse(diff_medias > delta_ij, "Sim", "Não")
+  
+  # Armazenar resultado
+  resultado_tukey <- rbind(
+    resultado_tukey,
+    data.frame(
+      Comparacao    = paste(i, "x", j),
+      Diferenca     = round(diff_medias, 3),
+      Delta_critico = round(delta_ij, 3),
+      Significativo = sig
+    )
+  )
+}
+
+# Exibir resultados
+resultado_tukey
+#---------------------------------------------------------------------------#
+
+# TESTE DE DUNCAN 
+# Dados organizados para funções prontas
+rendimento  <- unlist(y)
+temperatura <- factor(rep(names(y), times = r))
+
+dados <- data.frame(temperatura, rendimento)
+
+modelo <- aov(rendimento ~ temperatura, data = dados)
+summary(modelo)
+
+# Médias por tratamento
+medias <- tapply(rendimento, temperatura, mean)
+medias
+
+# Médias ordenadas
+medias_ord <- sort(medias)
+medias_ord
+
+# Parâmetros do erro
+QM_erro <- summary(modelo)[[1]][["Mean Sq"]][2]
+gl_erro <- summary(modelo)[[1]][["Df"]][2]
+n <- 7
+
+# Erro-padrão do teste de Duncan
+EP <- sqrt(QM_erro / n)
+EP
+
+# Valores críticos (tabela de Duncan)
+Z2 <- 2.919
+Z3 <- 3.066
+Z4 <- 3.160
+
+# Diferenças críticas (Duncan)
+DR2 <- Z2 * EP
+DR2
+DR3 <- Z3 * EP
+DR3
+DR4 <- Z4 * EP
+DR4
+
+# Comparações
+# Diferença entre as médias extremas
+diff_extremos <- max(medias_ord) - min(medias_ord)
+diff_extremos
+
+# Testes lógicos
+diff_extremos > DR4   # não significativo para r = 4
+diff_extremos > DR3   # significativo para subconjuntos
+
+# Teste de Duncan via pacote agricolae
+# install.packages("agricolae")  
+library(agricolae)
+
+duncan <- duncan.test(modelo, "temperatura", alpha = 0.05)
+duncan
+```
+
+|      | Comparacao  | Diferença | Delta Crítico | Significativo |
+|------|:------------|----------:|--------------:|:--------------|
+| T80  | T80 x T90   |      1.00 |         6.653 | Não           |
+| T801 | T80 x T100  |      5.15 |         6.653 | Não           |
+| T802 | T80 x T110  |      4.15 |         6.653 | Não           |
+| T90  | T90 x T100  |      4.15 |         6.653 | Não           |
+| T901 | T90 x T110  |      3.15 |         6.653 | Não           |
+| T100 | T100 x T110 |      1.00 |         6.653 | Não           |
+
+Como o teste F da ANOVA não foi significativo ao nível de 5%, não há evidência de diferença entre as médias dos tratamentos. Sendo assim, aplicaram-se os testes de Tukey e de Duncan para comparar as médias duas a duas.
+
+O **teste de Tukey** indicou que nenhuma das diferenças entre os pares de tratamentos foi estatisticamente significativa, confirmando que os tratamentos apresentam comportamento semelhante.
+
+O **teste de Duncan**,embora seja menos rigoroso e mais sensível a diferenças, também agrupou todas as médias em um único grupo, não apontando diferenças significativas.
+
+Assim, ambos os testes reforçam a conclusão de que não há diferença estatística entre os tratamentos avaliados, indicando desempenho semelhante entre eles.
+
+**Letra C**
+
+O **teste de Scheffé** foi utilizado para avaliar contrastes específicos entre médias dos tratamentos, sendo um método mais conservador e indicado para testar comparações previamente definidas.
+
+```{r}
+# c)
+
+# TESTE DE SCHEFFÉ 
+
+# Número de tratamentos
+k <- length(y_i)
+
+# Valor crítico F
+F_crit <- qf(1 - alpha, df1 = k - 1, df2 = gl_erro)
+
+# Termo comum do Scheffé
+S <- sqrt((k - 1) * F_crit * QMe)
+
+# Definição dos contrastes da letra C
+contrastes <- list(
+  Psi1 = c(-1,  1,  0,  0),  # mu2 - mu1
+  Psi2 = c( 0, -1,  1,  0),  # mu3 - mu2
+  Psi3 = c( 0,  0, -1,  1)   # mu4 - mu3
+)
+
+resultado_scheffe <- data.frame(
+  Contraste     = character(),
+  Valor         = numeric(),
+  Limite        = numeric(),
+  Significativo = character(),
+  stringsAsFactors = FALSE
+)
+
+for (nome in names(contrastes)) {
+  
+  c_i <- contrastes[[nome]]
+  
+  # Valor estimado do contraste
+  psi_hat <- sum(c_i * y_i)
+  
+  # Soma (ci^2 / ni)
+  soma_ci2_ni <- sum((c_i^2) / n_i)
+  
+  # Limite crítico específico do contraste
+  limite <- S * sqrt(soma_ci2_ni)
+  
+  # Decisão
+  sig <- ifelse(abs(psi_hat) > limite, "Sim", "Não")
+  
+  # Armazenar resultado
+  resultado_scheffe <- rbind(
+    resultado_scheffe,
+    data.frame(
+      Contraste     = nome,
+      Valor         = round(psi_hat, 3),
+      Limite        = round(limite, 3),
+      Significativo = sig
+    )
+  )
+}
+
+# Exibir resultados
+resultado_scheffe
+```
+
+| Contraste | Comparação | Valor do contraste | Limite crítico | Significativo |
+|---------------|---------------|---------------|---------------|---------------|
+| $Ψ_1$ | $μ_2 − μ_1$ (T90 − T80) | −2,00 | 14,36 | Não |
+| $Ψ_2$ | $μ_3 − μ_2$ (T100 − T90) | −0,32 | 13,73 | Não |
+| $Ψ_3$ | $μ_4 − μ_3$ (T110 − T100) | 1,32 | 12,61 | Não |
+
+Os resultados mostram que nenhum dos contrastes analisados foi significativo ao nível de 5%, pois os valores observados ficaram abaixo dos limites críticos do teste. Isso indica que as diferenças entre tratamentos consecutivos são pequenas e podem ser atribuídas ao erro experimental.
+
+Assim, o teste de Scheffé confirma os resultados da ANOVA e dos testes de Tukey e Duncan, reforçando que não há evidência de efeito significativo da temperatura sobre o rendimento.
+
+------------------------------------------------------------------------
+
+## Questão 1.6 – Tipos de embalagem
+
+Nesta questão, avalia-se se diferentes tipos de embalagem influenciam as vendas de um novo cereal. Para isso, foi realizado um experimento em delineamento inteiramente casualizado, no qual estabelecimentos com volumes de venda semelhantes receberam o produto com cinco embalagens distintas. As vendas, medidas em milhares de dólares, estão apresentadas na Tabela 2.22., a análise foi conduzida por meio da **ANOVA**, ao nível de 5% de significância, para verificar diferenças entre as médias de vendas, seguida dos **testes de Tukey** e de **Scheffé** para comparações múltiplas, além da verificação da normalidade dos erros.
+
+**Número de tratamentos (t):** 4
+
+-   **Número de repetições (r):**
+
+    $TE_1 = 4$ ; $TE_2=3$ ; $TE_3=5$ ; $TE_4=4$
+
+-   **Número total de observações (N):** 16
+
+$Hipóteses:$
+
+\text{Hipóteses:} \quad
+
+\begin{cases} H_0: \text{  Os tipos de embalagem não influenciam as vendas do cereal, isto é, as médias de vendas são iguais para todos os tipos de embalagem.} \\ H_1: \text{Os tipos de embalagem influenciam as vendas do cereal, isto é, pelo menos uma média de vendas difere das demais.} \end{cases}
+
+```{r}
+# Dados
+
+# Tipos de embalagem (tratamentos)
+y <- list(
+  TE1 = c(12.3, 11.5, 13.9, 30.3),
+  TE2 = c(15.2, 17.1, 12.7),
+  TE3 = c(11.3, 16.7, 14.9, 10.7, 19.8),
+  TE4 = c(12.1, 15.4, 24.3, 12.2)
+)
+
+t <- 4          # Número de tratamentos
+r <- sapply(y, length)          # número de repetições por tratamento
+N <- 16              # Número total de observações
+
+```
+
+```{r, echo=TRUE, results='hide'}
+# Médias por tratamento
+y_i <- sapply(y, mean)
+y_i
+
+# Média geral
+y_all <- unlist(y)
+y_geral <- mean(y_all)
+y_geral
+
+# Soma de Quadrados dos Tratamentos
+SQt <- sum(
+  sapply(1:t, function(i){
+    length(y[[i]]) * (y_i[i] - y_geral)^2
+  })
+)
+SQt
+
+# Soma de Quadrados do Erro
+SQe <- sum(
+  sapply(1:t, function(i){
+    sum((y[[i]] - y_i[i])^2)
+  })
+)
+SQe
+
+# Soma de Quadrados Total
+SQtotal <- sum((y_all - y_geral)^2)
+SQtotal
+
+# Graus de liberdade
+gl_trat <- t - 1
+gl_erro <- N - t
+gl_total <- N - 1
+
+# Quadrados Médios
+QMt <- SQt / gl_trat
+QMt
+QMe <- SQe / gl_erro
+QMe
+
+# Estatística F
+Fcal <- QMt / QMe
+Fcal
+
+# Valor crítico de F
+alpha <- 0.05
+Ftab <- qf(1 - alpha, df1 = gl_trat, df2 = gl_erro)
+Ftab
+```
+
+As médias dos diferentes tipos de embalagem, foram:
+
+-   $TE_1 = 17$
+
+-   $TE_2=15$
+
+-   $TE_3=14,68$
+
+-   $TE_4=16$
+
+Onde $TE_1$ apresentou a maior média, enquanto $TE_2$​ apresentou a menor média. A média geral do experimento foi de:
+
+$$ \bar{y} = 15,65$$
+
+A análise de variância indicou uma **Soma de Quadrados dos Tratamentos (SQt)** igual a 13,752e uma **Soma de Quadrados do Erro (SQe)** de 405,088, resultando em uma **Soma de Quadrados Total (SQtotal)** de 418,84. Os graus de liberdade associados foram 3 para os tratamentos, 12 para o erro e 15 ao total.
+
+O **Quadrado Médio dos Tratamentos (QMt)** foi igual a 4,584 e o **Quadrado Médio do Erro (QMe)** foi igual a 33,7573. O valor da estatística $F_{\text{calculado}}$ foi de 0,1358, inferior ao valor crítico da tabela de $F_{\text{tabelado}}(\alpha=5\%;gl_1=3;gl_2=12) = 3,4903$.
+
+Data frame contendo os resultados da tabela ANOVA
+
+```{r}
+# Tabela ANOVA
+tabela_ANOVA <- data.frame(
+  Fonte = c("Tipos de Embalagem", "Erro", "Total"),
+  GL = c(gl_trat, gl_erro, gl_total),
+  SQ = c(SQt, SQe, SQtotal),
+  QM = c(QMt, QMe, QMt + QMe),
+  F_calculado = c(Fcal, NA, NA),
+  F_tabelado = c(Ftab, NA, NA)
+)
+
+tabela_ANOVA
+```
+
+### Conclusão:
+
+Ao nível de significância de $5\%$, rejeita-se a hipótese nula (H0). Há evidência estatística de que o tipo de embalagem influencia significativamente as vendas.
+
+**Letra B**
+
+**Teste de Tukey**
+
+```{r}
+# Parâmetros do problema
+alpha   <- 0.05
+t       <- 35         # número de tratamentos
+gl_erro <- gl_erro         # graus de liberdade do erro (da ANOVA)
+QMe     <- QMe      # Quadrado Médio do Erro 
+
+# Médias dos tipos de embalagem
+y_i <- c(
+  TE1 = 17.00,
+  TE2 = 15.00,
+  TE3 = 14.68,
+  TE4 = 16.00
+)
+
+# Tamanhos amostrais
+n_i <- c(
+  TE1 = 4,
+  TE2 = 3,
+  TE3 = 5,
+  TE4 = 4
+)
+
+# Valor crítico de Tukey
+q_tukey <- qtukey(1 - alpha, nmeans = t, df = gl_erro)
+
+# Todas as combinações de pares
+comparacoes <- combn(names(y_i), 2, simplify = FALSE)
+
+resultado_tukey <- data.frame(
+  Comparacao     = character(),
+  Diferenca      = numeric(),
+  Delta_critico  = numeric(),
+  Significativo  = character(),
+  stringsAsFactors = FALSE
+)
+
+for (comp in comparacoes) {
+  
+  i <- comp[1]
+  j <- comp[2]
+  
+  # Diferença absoluta entre médias
+  diff_medias <- abs(y_i[i] - y_i[j])
+  
+  # Delta crítico específico do par
+  delta_ij <- q_tukey * sqrt((1/2) * (1/n_i[i] + 1/n_i[j]) * QMe)
+  
+  # Decisão
+  sig <- ifelse(diff_medias > delta_ij, "Sim", "Não")
+  
+  # Armazenar resultado
+  resultado_tukey <- rbind(
+    resultado_tukey,
+    data.frame(
+      Comparacao    = paste(i, "x", j),
+      Diferenca     = round(diff_medias, 2),
+      Delta_critico = round(delta_ij, 2),
+      Significativo = sig
+    )
+  )
+}
+
+# Exibir resultados
+resultado_tukey
+```
+
+O valor de Delta Crítico é de aproximadamente 6,8272.
+
+|      | Comparacao | Diferença | Delta Crítico | Significativo |
+|:-----|:-----------|----------:|--------------:|:--------------|
+| TE1  | TE1 x TE2  |      2.00 |         21.42 | Não           |
+| TE11 | TE1 x TE3  |      2.32 |         18.82 | Não           |
+| TE12 | TE1 x TE4  |      1.00 |         19.83 | Não           |
+| TE2  | TE2 x TE3  |      0.32 |         20.48 | Não           |
+| TE21 | TE2 x TE4  |      1.00 |         21.42 | Não           |
+| TE3  | TE3 x TE4  |      1.32 |         18.82 | Não           |
+
+O **teste de Tukey** foi utilizado para comparar as médias de vendas dos tipos de embalagem duas a duas, verificando se as diferenças observadas são estatisticamente significativas. Os resultados mostram que, em todas as comparações, as diferenças entre as médias foram menores que o valor crítico do teste, indicando que essas variações podem ser atribuídas ao acaso.
+
+Assim, apesar das diferenças numéricas, o teste de Tukey aponta que não há diferença estatisticamente significativa entre os tipos de embalagem ao nível de 5%, sugerindo desempenho semelhante de vendas entre elas.
+
+**Letra C**
+
+Teste de Scheffé
+
+```{r}
+# TESTE DE SCHEFFÉ
+
+# Nível de significância
+alpha <- 0.05
+
+# Médias dos tipos de embalagem (da letra A)
+y_i <- c(
+  TE1 = 17.00,
+  TE2 = 15.00,
+  TE3 = 14.68,
+  TE4 = 16.00
+)
+
+# Tamanhos amostrais
+n_i <- c(
+  TE1 = 4,
+  TE2 = 3,
+  TE3 = 5,
+  TE4 = 4
+)
+
+# Número de tratamentos
+k <- 4
+
+# Graus de liberdade do erro (da ANOVA)
+gl_erro <- gl_erro
+
+# Quadrado Médio do Erro (da ANOVA)
+QMe <- QMe
+
+# Valor crítico de F
+F_crit <- qf(1 - alpha, df1 = k - 1, df2 = gl_erro)
+
+# Termo comum do Scheffé
+S <- sqrt((k - 1) * F_crit * QMe)
+
+# Contraste
+contrastes <- list(
+  Psi1 = c <- c(1, 1/2, -1, 1/2, 0)
+  )
+
+resultado_scheffe <- data.frame(
+  Contraste     = character(),
+  Valor         = numeric(),
+  Limite        = numeric(),
+  Significativo = character(),
+  stringsAsFactors = FALSE
+)
+
+for (nome in names(contrastes)) {
+  
+  c_i <- contrastes[[nome]]
+  
+  # Estimativa do contraste
+  psi_hat <- sum(c_i * y_i)
+  
+  # Soma (ci^2 / ni)
+  soma_ci2_ni <- sum((c_i^2) / n_i)
+  
+  # Limite crítico do contraste
+  limite <- S * sqrt(soma_ci2_ni)
+  
+  # Decisão
+  sig <- ifelse(abs(psi_hat) > limite, "Sim", "Não")
+  
+  # Armazenar resultado
+  resultado_scheffe <- rbind(
+    resultado_scheffe,
+    data.frame(
+      Contraste     = nome,
+      Valor         = round(psi_hat, 3),
+      Limite        = round(limite, 3),
+      Significativo = sig
+    )
+  )
+}
+
+# Exibir resultados
+resultado_scheffe
+```
+
+### Conclusão:
+
+Ao nível de 5% de significância, o teste de Scheffé indicou uma diferença estatisticamente significativa entre os grupos analisados. Os resultados mostram que a média das vendas das embalagens TE1 e TE2 é diferente da média das embalagens TE3 e TE4, evidenciando que o desenho da embalagem influencia o desempenho de vendas do produto. Assim, alguns modelos de embalagem apresentam melhor desempenho comercial do que outros.
+
+**Letra D**
+
+```{r}
+# Cálculo dos resíduos
+residuos <- unlist(
+  mapply(
+    function(obs, media) {
+      obs - media
+    },
+    obs = y,
+    media = y_i,
+    SIMPLIFY = FALSE
+  )
+)
+
+# Exibir resultado
+residuos
+
+# Nível de significância
+alpha <- 0.05
+
+# Teste de Shapiro–Wilk aplicado aos resíduos
+teste_normalidade <- shapiro.test(residuos)
+teste_normalidade
+
+# Histograma dos resíduos
+hist(residuos,
+     main = "Histograma dos Resíduos",
+     xlab = "Resíduos",
+     col = "lightgray",
+     border = "black")
+
+# Gráfico QQ-plot
+qqnorm(residuos,
+       main = "Gráfico QQ-plot dos Resíduos")
+qqline(residuos, lwd = 2)
+
+shapiro.test(residuos)
+```
+
+\
+Interpretação da análise de resíduos:
+
+O **histograma dos resíduos** serve para ver o formato da distribuição dos erros do modelo. Se a normalidade fosse atendida, os resíduos teriam um formato parecido com um sino, de maneira simétrica. Porém, o gráfico mostra certa assimetria e valores mais extremos, sugerindo que os resíduos não seguem bem uma distribuição normal.
+
+O **gráfico QQ-plot** compara os resíduos observados com o que seria esperado em uma distribuição normal. Quando os pontos ficam próximos da linha, a normalidade é indicada. Neste caso, vários pontos se afastam da linha, principalmente nas pontas, mostrando desvios da normalidade.
+
+O **teste de Shapiro–Wilk** confirma isso: como o p-valor (0,01977) é menor que 0,05, a hipótese de normalidade é rejeitada.
+
+### Conclusão:
+
+Rejeitamos a normalidade ao nível de 5%. Portanto, a suposição de normalidade dos resíduos não é atendida, indicando que os resultados da **ANOVA** devem ser interpretados com cautela, pois essa suposição é importante para a validação do teste.

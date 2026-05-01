@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Ítalo Gabriel da Silva">
+
+<title>Lista 01 – Planejamento e Análise de Experimentos I</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="delineamento_inteiramente_casualizado_files/libs/clipboard/clipboard.min.js"></script>
+<script src="delineamento_inteiramente_casualizado_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="delineamento_inteiramente_casualizado_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="delineamento_inteiramente_casualizado_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="delineamento_inteiramente_casualizado_files/libs/quarto-html/popper.min.js"></script>
+<script src="delineamento_inteiramente_casualizado_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="delineamento_inteiramente_casualizado_files/libs/quarto-html/anchor.min.js"></script>
+<link href="delineamento_inteiramente_casualizado_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="delineamento_inteiramente_casualizado_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="delineamento_inteiramente_casualizado_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="delineamento_inteiramente_casualizado_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="delineamento_inteiramente_casualizado_files/libs/bootstrap/bootstrap-9e3ffae467580fdb927a41352e75a2e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Lista 01 – Planejamento e Análise de Experimentos I</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Ítalo Gabriel da Silva </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introdução" class="level2">
+<h2 class="anchored" data-anchor-id="introdução">Introdução</h2>
+<p>Este relatório apresenta a resolução completa e comentada dos Exercícios 1.1 a 1.6 da Lista 1 da disciplina de Planejamento e Análise de Experimentos I. Todas as análises estatísticas foram feitas pelo software R, fazendo os procedimentos de Análise de Variância (ANOVA), diagnósticos de resíduos e os testes de comparações múltiplas (Duncan, Tukey e Scheffé).</p>
+<hr>
+</section>
+<section id="questão-1.1-efeito-da-temperatura" class="level2">
+<h2 class="anchored" data-anchor-id="questão-1.1-efeito-da-temperatura">Questão 1.1 – Efeito da temperatura</h2>
+<p>Nesta questão, buscamos analisar como a temperatura influencia a quantidade de composto químico dissolvido em 100 gramas de água. Para isso, foi realizado um experimento com 6 tratamentos, representando diferentes temperaturas, cada um com 3 repetições e um total de 18 observações. A análise aplicou-se pela <strong>Análise de Variância (ANOVA)</strong> para identificar possíveis diferenças entre as temperaturas.</p>
+<ul>
+<li><strong>Número de tratamentos (t):</strong> 6</li>
+<li><strong>Número de repetições (r):</strong> 3</li>
+<li><strong>Número total de observações (N):</strong> 18</li>
+</ul>
+<p><span class="math inline">\(Hipóteses:\)</span></p>
+<p> </p>
+<span class="math display">\[\begin{cases}
+H_0: \text{A temperatura não influencia a quantidade de composto químico dissolvido em água (todas as médias são iguais).} \\
+H_1: \text{A temperatura influencia a quantidade de composto químico dissolvido em água (pelo menos uma média é diferente).}
+\end{cases}\]</span>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dados</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>temperatura <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">15</span>, <span class="dv">30</span>, <span class="dv">45</span>, <span class="dv">60</span>, <span class="dv">75</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">8</span>),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">10</span>, <span class="dv">14</span>),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">25</span>, <span class="dv">21</span>, <span class="dv">24</span>),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">31</span>, <span class="dv">33</span>, <span class="dv">28</span>),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">44</span>, <span class="dv">39</span>, <span class="dv">42</span>),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">48</span>, <span class="dv">51</span>, <span class="dv">44</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="dv">3</span>        <span class="co"># número de repetições</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="dv">6</span>     <span class="co"># número de tratamentos</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="dv">18</span>     <span class="co"># número total</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Médias por tratamento</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>y_i <span class="ot">&lt;-</span> <span class="fu">sapply</span>(y, mean)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>y_i</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Média geral</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>y_all <span class="ot">&lt;-</span> <span class="fu">unlist</span>(y)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>y_geral <span class="ot">&lt;-</span> <span class="fu">mean</span>(y_all)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>y_geral</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados dos Tratamentos</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>SQt <span class="ot">&lt;-</span> <span class="fu">sum</span>(r <span class="sc">*</span> (y_i <span class="sc">-</span> y_geral)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>SQt</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados do Erro</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>SQe <span class="ot">&lt;-</span> <span class="fu">sum</span>(</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span>t, <span class="cf">function</span>(i){</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>((y[[i]] <span class="sc">-</span> y_i[i])<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>SQe</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados Total</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>SQtotal <span class="ot">&lt;-</span> <span class="fu">sum</span>((y_all <span class="sc">-</span> y_geral)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>SQtotal</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Graus de liberdade</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>gl_trat <span class="ot">&lt;-</span> t <span class="sc">-</span> <span class="dv">1</span>        </span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>gl_erro <span class="ot">&lt;-</span> t <span class="sc">*</span> (r <span class="sc">-</span> <span class="dv">1</span>)  </span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Quadrado Médio dos Tratamentos</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>QMt <span class="ot">&lt;-</span> SQt <span class="sc">/</span> gl_trat</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>QMt</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Quadrado Médio do Erro</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>QMe <span class="ot">&lt;-</span> SQe <span class="sc">/</span> gl_erro</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>QMe</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Estatística F calculada</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>Fcal <span class="ot">&lt;-</span> QMt <span class="sc">/</span> QMe</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>Fcal</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="co"># F tabelado</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>Ftab <span class="ot">&lt;-</span> <span class="fu">qf</span>(<span class="fl">0.95</span>, <span class="at">df1 =</span> <span class="dv">5</span>, <span class="at">df2 =</span> <span class="dv">12</span>)</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>Ftab</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>As médias da quantidade de composto químico dissolvido em 100 g de água, para cada temperatura, foram:</p>
+<ul>
+<li><p><strong>T0</strong> = 7,3333</p></li>
+<li><p><strong>T15</strong> = 12</p></li>
+<li><p><strong>T30</strong> = 23,3333</p></li>
+<li><p><strong>T45</strong> = 30,6667</p></li>
+<li><p><strong>T60</strong> = 41,6667</p></li>
+<li><p><strong>T75</strong> = 47,6667</p></li>
+</ul>
+<p>Sendo T0 a menor média e T75 a maior média de cada tratamento e a média geral sendo:</p>
+<p><span class="math display">\[
+\bar{y} = 27{,}1111
+\]</span></p>
+<p>A análise de variância indicou uma <strong>Soma de Quadrados dos Tratamentos (SQt)</strong> igual a 3842,444 e uma <strong>Soma de Quadrados do Erro (SQe)</strong> de 69,3333, resultando em uma <strong>Soma de Quadrados Total (SQtotal​)</strong> de 3911,778. Os graus de liberdade associados foram 5 para tratamentos, 12 para o erro e 17 para o total.</p>
+<p>O <strong>Quadrado Médio Do Tratamento (QMt)</strong> foi igual a 768,4889 e o <strong>Quadrado Médio Do Erro (QMe)</strong> foiigual a 5,7778. O valor da estatística <span class="math inline">\(F_{\text{calculado}}\)</span> foi de 133,0077, superior ao valor crítico da tabela de <span class="math inline">\(F_{\text{tabelado}}(\alpha=5\%;gl_1=5;gl_2=12) = 3,1059\)</span>.</p>
+<p>Data frame contendo os resultados da tabela ANOVA</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabela ANOVA</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>tabela_ANOVA <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Fonte =</span> <span class="fu">c</span>(<span class="st">"Tratamentos"</span>, <span class="st">"Erro"</span>, <span class="st">"Total"</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">GL =</span> <span class="fu">c</span>(gl_trat, gl_erro, gl_trat <span class="sc">+</span> gl_erro),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">SQ =</span> <span class="fu">c</span>(SQt, SQe, SQtotal),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">QM =</span> <span class="fu">c</span>(QMt, QMe, QMt <span class="sc">+</span> QMe),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">F_calculado =</span> <span class="fu">c</span>(Fcal, <span class="cn">NA</span>, <span class="cn">NA</span>),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">F_tabelado =</span> <span class="fu">c</span>(Ftab, <span class="cn">NA</span>, <span class="cn">NA</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>tabela_ANOVA</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        Fonte GL         SQ         QM F_calculado F_tabelado
+1 Tratamentos  5 3842.44444 768.488889    133.0077   3.105875
+2        Erro 12   69.33333   5.777778          NA         NA
+3       Total 17 3911.77778 774.266667          NA         NA</code></pre>
+</div>
+</div>
+<section id="conclusão" class="level3">
+<h3 class="anchored" data-anchor-id="conclusão">Conclusão:</h3>
+<p>Ao nível de significância de <span class="math inline">\(5\%\)</span>, rejeita-se a hipótese nula (H0). Há evidência estatística suficiente de que tem efeito significativo sobre a quantidade dissolvida em água.</p>
+<hr>
+</section>
+</section>
+<section id="questão-1.2-produção-de-variedades-de-cana-de-açúcar" class="level2">
+<h2 class="anchored" data-anchor-id="questão-1.2-produção-de-variedades-de-cana-de-açúcar">Questão 1.2 – Produção de variedades de cana-de-açúcar</h2>
+<p>Nesta questão, analisou-se a produção de cana-de-açúcar (ton/ha) em um experimento de competição de variedades, conduzido na Estação Experimental de Cana-de-açúcar de Carpina–PE. O experimento contou com seis variedades, cada uma avaliada em quatro repetições, totalizando 24 observações. O objetivo foi identificar as variedades com melhor desempenho produtivo para a região. A análise dos dados foi realizada por meio da <strong>Análise de Variância (ANOVA)</strong>, depois feito uma <strong>Análise de Resíduos</strong> para verificar as suposições do modelo.</p>
+<ul>
+<li><strong>Número de tratamentos (t):</strong> 6</li>
+<li><strong>Número de repetições (r):</strong> 4</li>
+<li><strong>Número total de observações (N):</strong> 24</li>
+</ul>
+<p><span class="math inline">\(Hipóteses:\)</span></p>
+<p> </p>
+<span class="math display">\[\begin{cases} H_0: \text{As variedades não influenciam a produção de cana-de-açúcar, ou seja, todas as médias são iguais.} \\ H_1: \text{As variedades influenciam a produção de cana-de-açúcar, ou seja, pelo menos uma média é diferente.} \end{cases}\]</span>
+<p><strong>Letra A</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dados </span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>variedades_nomes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"V1"</span>, <span class="st">"V2"</span>, <span class="st">"V3"</span>, <span class="st">"V4"</span>, <span class="st">"V5"</span>, <span class="st">"V6"</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fl">110.8</span>, <span class="fl">104.6</span>, <span class="fl">105.7</span>, <span class="fl">109.2</span>),  <span class="co"># V1</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fl">99.1</span>, <span class="fl">98.1</span>, <span class="fl">97.1</span>, <span class="fl">99.3</span>),     <span class="co"># V2</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fl">98.2</span>, <span class="fl">97.2</span>, <span class="fl">96.2</span>, <span class="fl">96.7</span>),     <span class="co"># V3</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fl">96.3</span>, <span class="fl">97.3</span>, <span class="fl">95.2</span>, <span class="fl">97.9</span>),     <span class="co"># V4</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fl">98.4</span>, <span class="fl">97.3</span>, <span class="fl">97.4</span>, <span class="fl">100.5</span>),    <span class="co"># V5</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fl">88.5</span>, <span class="fl">89.5</span>, <span class="fl">90.4</span>, <span class="fl">87.1</span>)      <span class="co"># V6</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="dv">4</span>        <span class="co"># número de repetições</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="dv">6</span>        <span class="co"># número de tratamentos</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="dv">24</span>       <span class="co"># número total de observações</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>producao <span class="ot">&lt;-</span> <span class="fu">unlist</span>(y)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>variedade <span class="ot">&lt;-</span> <span class="fu">rep</span>(variedades_nomes, <span class="at">each =</span> r)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(producao, variedade)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Média geral</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>media_geral <span class="ot">&lt;-</span> <span class="fu">mean</span>(dados<span class="sc">$</span>producao)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>media_geral</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Médias por tratamento</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>y_i <span class="ot">&lt;-</span> <span class="fu">sapply</span>(y, mean)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>medias_trat <span class="ot">&lt;-</span> y_i </span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>y_i</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Efeitos estimados dos tratamentos</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>tau_hat <span class="ot">&lt;-</span> medias_trat <span class="sc">-</span> media_geral</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>tau_hat</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Modelo ANOVA</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>modelo <span class="ot">&lt;-</span> <span class="fu">aov</span>(producao <span class="sc">~</span> variedade, <span class="at">data =</span> dados)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>As médias da produção de cana-de-açúcar (ton/ha), para cada variedade, foram:</p>
+<ul>
+<li><p><span class="math inline">\(V_1\)</span> = 107,575</p></li>
+<li><p><span class="math inline">\(V_2\)</span> = 98,400</p></li>
+<li><p><span class="math inline">\(V_3\)</span> = 97,075</p></li>
+<li><p><span class="math inline">\(V_4\)</span> = 96,675</p></li>
+<li><p><span class="math inline">\(V_5\)</span> = 98,400</p></li>
+<li><p><span class="math inline">\(V_6\)</span> = 88,875</p></li>
+</ul>
+<p>Onde a variedade <span class="math inline">\(V_1\)</span> apresentou a maior média de produção, enquanto a variedade <span class="math inline">\(V_6\)</span>​ apresentou a menor média. A média geral do experimento foi de:</p>
+<p><span class="math display">\[ \bar{y} = 97,8333\]</span></p>
+<p>Já os efeitos estimados dos tratamentos <span class="math inline">\((τ̂)\)</span> foram de:</p>
+<ul>
+<li><p><span class="math inline">\(τ̂ _1\)</span> = 9,7417</p></li>
+<li><p><span class="math inline">\(τ̂ _2\)</span> = 0,5667</p></li>
+<li><p><span class="math inline">\(τ̂ _3\)</span> = −0,7583</p></li>
+<li><p><span class="math inline">\(τ̂_4\)</span>= -1,1583</p></li>
+<li><p><span class="math inline">\(τ̂_5\)</span> = 0,5667</p></li>
+<li><p><span class="math inline">\(τ̂_6\)</span> = −8,9583</p></li>
+</ul>
+<p>Onde <span class="math inline">\(τ̂_6\)</span> foi a menor estimativa e <span class="math inline">\(τ̂ _1\)</span> a amior estimativa dos tratamentos.</p>
+<p><strong>Letra B</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>residuos <span class="ot">&lt;-</span> <span class="fu">residuals</span>(modelo)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>ajustados <span class="ot">&lt;-</span> <span class="fu">fitted</span>(modelo)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(ajustados, residuos,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Valores ajustados"</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Resíduos"</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Resíduos vs Ajustados"</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="delineamento_inteiramente_casualizado_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(residuos)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">qqline</span>(residuos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="delineamento_inteiramente_casualizado_files/figure-html/unnamed-chunk-6-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(residuos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Shapiro-Wilk normality test
+
+data:  residuos
+W = 0.99175, p-value = 0.9989</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(residuos, <span class="at">type =</span> <span class="st">"b"</span>,</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Resíduos"</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Ordem"</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Resíduos ao longo das observações"</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="delineamento_inteiramente_casualizado_files/figure-html/unnamed-chunk-6-3.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><br>
+Interpretação da análise de resíduos:</p>
+<ul>
+<li><p>O <strong>Gráfico de Resíduos vs Valores Ajustados</strong> é utilizado para verificar a adequação do modelo, especialmente a aditividade e a homogeneidade das variâncias. A ausência de padrões sistemáticos e a dispersão aleatória dos pontos em torno de zero indicam que essas suposições são atendidas.</p></li>
+<li><p>O <strong>Gráfico Normal Q-Q</strong> avalia a suposição de normalidade dos resíduos, comparando os quantis observados com os quantis teóricos da distribuição normal. A boa aderência dos pontos à reta, juntamente com o <strong>teste de Shapiro–Wilk</strong> (W = 0,9616; p = 0,4721), sugere que a normalidade dos erros é plausível.</p></li>
+<li><p>O <strong>Gráfico de Resíduos ao Longo das Observações</strong> tem como objetivo verificar a independência dos erros. A distribuição aparentemente aleatória dos resíduos ao longo da ordem das observações, sem tendências ou padrões claros, indica que não há indícios de dependência serial.</p></li>
+</ul>
+<p><strong>Letra C</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados dos Tratamentos</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>SQtrat <span class="ot">&lt;-</span> <span class="fu">sum</span>(r <span class="sc">*</span> (y_i <span class="sc">-</span> media_geral)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>SQtrat</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados do Erro</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>SQerro <span class="ot">&lt;-</span> <span class="fu">sum</span>(</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span>t, <span class="cf">function</span>(i){</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>((y[[i]] <span class="sc">-</span> medias_trat[i])<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>SQerro</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados Total</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>SQtotal <span class="ot">&lt;-</span> <span class="fu">sum</span>((producao <span class="sc">-</span> media_geral)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>SQtotal</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Graus de liberdade</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>gl_trat <span class="ot">&lt;-</span> t <span class="sc">-</span> <span class="dv">1</span>          </span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>gl_erro <span class="ot">&lt;-</span> t <span class="sc">*</span> (r <span class="sc">-</span> <span class="dv">1</span>)    </span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Quadrado Médio dos Tratamentos</span></span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>QMtrat <span class="ot">&lt;-</span> SQtrat <span class="sc">/</span> gl_trat</span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>QMtrat</span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Quadrado Médio do Erro</span></span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>QMerro <span class="ot">&lt;-</span> SQerro <span class="sc">/</span> gl_erro</span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>QMerro</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Estatística F calculada</span></span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>Fcal <span class="ot">&lt;-</span> QMtrat <span class="sc">/</span> QMerro</span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>Fcal</span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a><span class="co"># F tabelado (5%)</span></span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>Ftab <span class="ot">&lt;-</span> <span class="fu">qf</span>(<span class="fl">0.95</span>, <span class="at">df1 =</span> gl_trat, <span class="at">df2 =</span> gl_erro)</span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>Ftab</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>A análise de variância indicou uma <strong>Soma de Quadrados dos Tratamentos (SQt)</strong> igual a 710,8733 e uma <strong>Soma de Quadrados do Erro (SQe)</strong> de 47,51, resultando em uma <strong>Soma de Quadrados Total (SQtotal)</strong> de 758,3533. Os graus de liberdade associados foram 5 para os tratamentos, 18 para o erro e 23 para o total.</p>
+<p>O <strong>Quadrado Médio dos Tratamentos (QMt)</strong> foi igual a 142,1687 e o <strong>Quadrado Médio do Erro (QMe)</strong> foi igual a 2,6394. O valor da estatística <span class="math inline">\(F_{\text{calculado}}\)</span> foi de 53,8631, superior ao valor crítico da tabela de <span class="math inline">\(F_{\text{tabelado}}(\alpha=5\%;gl_1=5;gl_2=12) = 2,7729\)</span>. indicando efeito significativo das variedades sobre a produção de cana-de-açúcar.</p>
+<p>Data frame contendo os resultados da tabela ANOVA</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabela ANOVA</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>tabela_ANOVA <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Fonte =</span> <span class="fu">c</span>(<span class="st">"Tratamentos"</span>, <span class="st">"Erro"</span>, <span class="st">"Total"</span>),</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">GL =</span> <span class="fu">c</span>(gl_trat, gl_erro, gl_trat <span class="sc">+</span> gl_erro),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">SQ =</span> <span class="fu">c</span>(SQtrat, SQerro, SQtotal),</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">QM =</span> <span class="fu">c</span>(QMtrat, QMerro, QMtrat <span class="sc">+</span> QMerro),</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">F_calculado =</span> <span class="fu">c</span>(Fcal, <span class="cn">NA</span>, <span class="cn">NA</span>),</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">F_tabelado =</span> <span class="fu">c</span>(Ftab, <span class="cn">NA</span>, <span class="cn">NA</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>) </span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>tabela_ANOVA</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        Fonte GL       SQ         QM F_calculado F_tabelado
+1 Tratamentos  5 710.8433 142.168667     53.8631   2.772853
+2        Erro 18  47.5100   2.639444          NA         NA
+3       Total 23 758.3533 144.808111          NA         NA</code></pre>
+</div>
+</div>
+<section id="conclusão-1" class="level3">
+<h3 class="anchored" data-anchor-id="conclusão-1">Conclusão:</h3>
+<p>Ao nível de significância de <span class="math inline">\(5\%\)</span>, rejeita-se a hipótese nula (H0). rejeita-se a hipótese nula (H0). Há evidência estatística suficiente de que a variedade influencia a produção de cana-de-açúcar.</p>
+<hr>
+</section>
+</section>
+<section id="questão-1.3-níveis-de-fósforo-p₂o₅" class="level2">
+<h2 class="anchored" data-anchor-id="questão-1.3-níveis-de-fósforo-p₂o₅">Questão 1.3 – Níveis de fósforo (P₂O₅)</h2>
+<p>Nesta questão, busca-se analisar o efeito de diferentes níveis de fósforo <span class="math inline">\((P_2O_5)\)</span> sobre a produção de uma variedade de arroz. Para isso, foi conduzido um experimento inteiramente casualizado, composto por 5 tratamentos correspondentes aos níveis de fósforo e 4 repetições por tratamento, totalizando 20 observações. As produções foram medidas em toneladas por hectare após a colheita. A análise estatística dos dados foi realizada por meio da <strong>Análise de Variância (ANOVA)</strong> considerando as infromações sobre os coeficientes dos polinômios ortogonais, com o objetivo de verificar se os diferentes níveis de fósforo exercem efeito significativo sobre a produtividade do arroz e de compreender como a resposta produtiva da cultura se comporta em função da adubação fosfatada.</p>
+<ul>
+<li><strong>Número de tratamentos (t):</strong> 4</li>
+<li><strong>Número de repetições (r):</strong> 5</li>
+<li><strong>Número total de observações (N):</strong> 20</li>
+</ul>
+<p><span class="math inline">\(Hipóteses:\)</span></p>
+<p> </p>
+<span class="math display">\[\begin{cases} H_0: \text{As doses de fósforo não têm efeito significativo sobre a produção de arroz, ou seja, as médias de produção são iguais para todas as doses.} \\ H_1: \text{As doses de fósforo têm efeito significativo sobre a produção de arroz, ou seja, pelo menos uma média de produção é diferente.} \end{cases}\]</span>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dados</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>fosforo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">30</span>, <span class="dv">60</span>, <span class="dv">90</span>, <span class="dv">120</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fl">2.85</span>, <span class="fl">3.79</span>, <span class="fl">4.12</span>, <span class="fl">3.44</span>),</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fl">4.96</span>, <span class="fl">5.14</span>, <span class="fl">4.15</span>, <span class="fl">4.99</span>),</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fl">5.93</span>, <span class="fl">5.70</span>, <span class="fl">5.81</span>, <span class="fl">4.32</span>),</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fl">5.73</span>, <span class="fl">5.85</span>, <span class="fl">6.45</span>, <span class="fl">5.97</span>),</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fl">5.50</span>, <span class="fl">5.56</span>, <span class="fl">5.80</span>, <span class="fl">5.94</span>)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="dv">4</span>        <span class="co"># número de repetições</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="dv">5</span>        <span class="co"># número de tratamentos</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="dv">20</span>       <span class="co"># número total</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Médias por tratamento</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>y_i <span class="ot">&lt;-</span> <span class="fu">sapply</span>(y, mean)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>y_i</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Média geral</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>y_all <span class="ot">&lt;-</span> <span class="fu">unlist</span>(y)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>y_geral <span class="ot">&lt;-</span> <span class="fu">mean</span>(y_all)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>y_geral</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados dos Tratamentos</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>SQtrat <span class="ot">&lt;-</span> <span class="fu">sum</span>(r <span class="sc">*</span> (y_i <span class="sc">-</span> y_geral)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>SQtrat</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados do Erro</span></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>SQerro <span class="ot">&lt;-</span> <span class="fu">sum</span>(</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span>t, <span class="cf">function</span>(i){</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>((y[[i]] <span class="sc">-</span> y_i[i])<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>SQerro</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados Total</span></span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>SQtotal <span class="ot">&lt;-</span> <span class="fu">sum</span>((y_all <span class="sc">-</span> y_geral)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>SQtotal</span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Graus de liberdade</span></span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>gl_trat <span class="ot">&lt;-</span> t <span class="sc">-</span> <span class="dv">1</span>        </span>
+<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>gl_erro <span class="ot">&lt;-</span> t <span class="sc">*</span> (r <span class="sc">-</span> <span class="dv">1</span>)  </span>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Quadrado Médio dos Tratamentos</span></span>
+<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a>QMtrat <span class="ot">&lt;-</span> SQtrat <span class="sc">/</span> gl_trat</span>
+<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a>QMtrat</span>
+<span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Quadrado Médio do Erro</span></span>
+<span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a>QMerro <span class="ot">&lt;-</span> SQerro <span class="sc">/</span> gl_erro</span>
+<span id="cb16-36"><a href="#cb16-36" aria-hidden="true" tabindex="-1"></a>QMerro</span>
+<span id="cb16-37"><a href="#cb16-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-38"><a href="#cb16-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Estatística F calculada</span></span>
+<span id="cb16-39"><a href="#cb16-39" aria-hidden="true" tabindex="-1"></a>Fcal <span class="ot">&lt;-</span> QMtrat <span class="sc">/</span> QMerro</span>
+<span id="cb16-40"><a href="#cb16-40" aria-hidden="true" tabindex="-1"></a>Fcal</span>
+<span id="cb16-41"><a href="#cb16-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-42"><a href="#cb16-42" aria-hidden="true" tabindex="-1"></a><span class="co"># F tabelado</span></span>
+<span id="cb16-43"><a href="#cb16-43" aria-hidden="true" tabindex="-1"></a>Ftab <span class="ot">&lt;-</span> <span class="fu">qf</span>(<span class="fl">0.95</span>, <span class="at">df1 =</span> gl_trat, <span class="at">df2 =</span> gl_erro)</span>
+<span id="cb16-44"><a href="#cb16-44" aria-hidden="true" tabindex="-1"></a>Ftab</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>As médias dos diferentes níveis de fósforo <span class="math inline">\((P_2O_5)\)</span> sobre a produção de uma variedade de arroz, foram:</p>
+<ul>
+<li><p><span class="math inline">\(P_1\)</span> = 3,55</p></li>
+<li><p><span class="math inline">\(P_2\)</span>= 4,81</p></li>
+<li><p><span class="math inline">\(P_3\)</span>= 5,44</p></li>
+<li><p><span class="math inline">\(P_4\)</span>= 6</p></li>
+<li><p><span class="math inline">\(P_5\)</span>= 5,7</p></li>
+</ul>
+<p>Onde <span class="math inline">\(P_4\)</span> apresentou a maior média, enquanto <span class="math inline">\(P_6\)</span>​ apresentou a menor média. A média geral do experimento foi de:</p>
+<p><span class="math display">\[ \bar{y} = 5,1\]</span></p>
+<p>A análise de variância indicou uma <strong>Soma de Quadrados dos Tratamentos (SQt)</strong> igual a 15,0888 e uma <strong>Soma de Quadrados do Erro (SQe)</strong> de 3,609, resultando em uma <strong>Soma de Quadrados Total (SQtotal)</strong> de 18,6978. Os graus de liberdade associados foram 4 para os tratamentos, 15 para o erro e 19 ao total.</p>
+<p>O <strong>Quadrado Médio dos Tratamentos (QMt)</strong> foi igual a 3,772 e o <strong>Quadrado Médio do Erro (QMe)</strong> foi igual a 0,2406. O valor da estatística <span class="math inline">\(F_{\text{calculado}}\)</span> foi de 15,6783, superior ao valor crítico da tabela de <span class="math inline">\(F_{\text{tabelado}}(\alpha=5\%;gl_1=4;gl_2=15) = 2,7729\)</span>.</p>
+<p>Data frame contendo os resultados da tabela ANOVA</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabela ANOVA</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>tabela_ANOVA <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Fonte =</span> <span class="fu">c</span>(<span class="st">"Tratamentos"</span>, <span class="st">"Erro"</span>, <span class="st">"Total"</span>),</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">GL =</span> <span class="fu">c</span>(gl_trat, gl_erro, gl_trat <span class="sc">+</span> gl_erro),</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">SQ =</span> <span class="fu">c</span>(SQtrat, SQerro, SQtotal),</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">QM =</span> <span class="fu">c</span>(QMtrat, QMerro, QMtrat <span class="sc">+</span> QMerro),</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">F_calculado =</span> <span class="fu">c</span>(Fcal, <span class="cn">NA</span>, <span class="cn">NA</span>),</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">F_tabelado =</span> <span class="fu">c</span>(Ftab, <span class="cn">NA</span>, <span class="cn">NA</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>tabela_ANOVA</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        Fonte GL      SQ     QM F_calculado F_tabelado
+1 Tratamentos  4 15.0888 3.7722     15.6783   3.055568
+2        Erro 15  3.6090 0.2406          NA         NA
+3       Total 19 18.6978 4.0128          NA         NA</code></pre>
+</div>
+</div>
+<section id="conclusão-2" class="level3">
+<h3 class="anchored" data-anchor-id="conclusão-2">Conclusão:</h3>
+<p>Ao nível de significância de <span class="math inline">\(5\%\)</span>, rejeita-se a hipótese nula (H0). Há evidência estatística suficiente de que as doses de fósforo têm efeito significativo sobre a produção de arroz.</p>
+<hr>
+</section>
+</section>
+<section id="questão-1.4-procedimentos-de-purificação" class="level2">
+<h2 class="anchored" data-anchor-id="questão-1.4-procedimentos-de-purificação">Questão 1.4 – Procedimentos de purificação</h2>
+<p>Nesta questão, avalia-se a eficácia de quatro procedimentos de purificação utilizados por uma indústria química, a partir da quantidade de impurezas remanescentes em cada amostra. O experimento foi conduzido em delineamento inteiramente casualizado, com os dados apresentados na Tabela 2.20. A análise dos resultados foi feita por meio da <strong>Análise de Variância (ANOVA)</strong>, ao nível de 5% de significância, para verificar se há diferenças entre os procedimentos. Em seguida, aplicou-se o <strong>teste de Tukey</strong> para comparar as médias e identificar possíveis diferenças no desempenho dos métodos de purificação.</p>
+<ul>
+<li><p><strong>Número de tratamentos (t):</strong> 4</p></li>
+<li><p><strong>Número de repetições (r):</strong></p>
+<p><span class="math inline">\(P_1 = 6\)</span> ; <span class="math inline">\(P_2=7\)</span> ; <span class="math inline">\(P_3=6\)</span> ; <span class="math inline">\(P_4=9\)</span></p></li>
+<li><p><strong>Número total de observações (N):</strong> 28</p></li>
+</ul>
+<p><span class="math inline">\(Hipóteses:\)</span></p>
+<p> </p>
+<span class="math display">\[\begin{cases} H_0: \text{ Os procedimentos de purificação são igualmente eficazes, isto é, as médias da quantidade de impureza não eliminada são iguais para todos os procedimentos.} \\ H_1: \text{Pelo menos um dos procedimentos de purificação difere dos demais quanto à eficácia, isto é, existe ao menos uma média da quantidade de impureza não eliminada diferente.} \end{cases}\]</span>
+<p><strong>Letra A</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dados</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">P1 =</span> <span class="fu">c</span>(<span class="fl">0.791</span>, <span class="fl">0.162</span>, <span class="fl">0.183</span>, <span class="fl">0.561</span>, <span class="fl">0.457</span>, <span class="fl">0.781</span>),</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">P2 =</span> <span class="fu">c</span>(<span class="fl">0.351</span>, <span class="fl">0.471</span>, <span class="fl">0.562</span>, <span class="fl">0.283</span>, <span class="fl">0.854</span>, <span class="fl">0.697</span>, <span class="fl">0.578</span>),</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">P3 =</span> <span class="fu">c</span>(<span class="fl">0.870</span>, <span class="fl">0.900</span>, <span class="fl">0.654</span>, <span class="fl">0.476</span>, <span class="fl">0.879</span>, <span class="fl">0.548</span>),</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">P4 =</span> <span class="fu">c</span>(<span class="fl">0.567</span>, <span class="fl">0.980</span>, <span class="fl">0.588</span>, <span class="fl">0.700</span>, <span class="fl">0.563</span>, <span class="fl">0.651</span>, <span class="fl">0.721</span>, <span class="fl">0.800</span>, <span class="fl">0.567</span>)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="dv">4</span>                 <span class="co"># número de tratamentos</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">sapply</span>(y, length)          <span class="co"># número de repetições por tratamento</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Médias por tratamento</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>y_i <span class="ot">&lt;-</span> <span class="fu">sapply</span>(y, mean)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>y_i</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Média geral</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>y_all <span class="ot">&lt;-</span> <span class="fu">unlist</span>(y)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>y_geral <span class="ot">&lt;-</span> <span class="fu">mean</span>(y_all)</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>y_geral</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados dos Tratamentos</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>SQtrat <span class="ot">&lt;-</span> <span class="fu">sum</span>(r <span class="sc">*</span> (y_i <span class="sc">-</span> y_geral)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>SQtrat</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados do Erro</span></span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>SQerro <span class="ot">&lt;-</span> <span class="fu">sum</span>(</span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span>t, <span class="cf">function</span>(i){</span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>((y[[i]] <span class="sc">-</span> y_i[i])<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>SQerro</span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados Total</span></span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a>SQtotal <span class="ot">&lt;-</span> <span class="fu">sum</span>((y_all <span class="sc">-</span> y_geral)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a>SQtotal</span>
+<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Graus de liberdade</span></span>
+<span id="cb20-27"><a href="#cb20-27" aria-hidden="true" tabindex="-1"></a>gl_trat <span class="ot">&lt;-</span> t <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb20-28"><a href="#cb20-28" aria-hidden="true" tabindex="-1"></a>gl_erro <span class="ot">&lt;-</span> <span class="fu">length</span>(y_all) <span class="sc">-</span> t</span>
+<span id="cb20-29"><a href="#cb20-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-30"><a href="#cb20-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Quadrados Médios</span></span>
+<span id="cb20-31"><a href="#cb20-31" aria-hidden="true" tabindex="-1"></a>QMtrat <span class="ot">&lt;-</span> SQtrat <span class="sc">/</span> gl_trat</span>
+<span id="cb20-32"><a href="#cb20-32" aria-hidden="true" tabindex="-1"></a>QMtrat</span>
+<span id="cb20-33"><a href="#cb20-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-34"><a href="#cb20-34" aria-hidden="true" tabindex="-1"></a>QMerro <span class="ot">&lt;-</span> SQerro <span class="sc">/</span> gl_erro</span>
+<span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a>QMerro</span>
+<span id="cb20-36"><a href="#cb20-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a><span class="co"># Estatística F calculada</span></span>
+<span id="cb20-38"><a href="#cb20-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-39"><a href="#cb20-39" aria-hidden="true" tabindex="-1"></a>Fcal <span class="ot">&lt;-</span> QMtrat <span class="sc">/</span> QMerro</span>
+<span id="cb20-40"><a href="#cb20-40" aria-hidden="true" tabindex="-1"></a>Fcal</span>
+<span id="cb20-41"><a href="#cb20-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-42"><a href="#cb20-42" aria-hidden="true" tabindex="-1"></a><span class="co"># F tabelado</span></span>
+<span id="cb20-43"><a href="#cb20-43" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
+<span id="cb20-44"><a href="#cb20-44" aria-hidden="true" tabindex="-1"></a>Ftab <span class="ot">&lt;-</span> <span class="fu">qf</span>(<span class="dv">1</span> <span class="sc">-</span> alpha, <span class="at">df1 =</span> gl_trat, <span class="at">df2 =</span> gl_erro)</span>
+<span id="cb20-45"><a href="#cb20-45" aria-hidden="true" tabindex="-1"></a>Ftab</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>As médias dos diferentes procedimentos de purificação para a eliminação das imourezas, foram:</p>
+<ul>
+<li><p><span class="math inline">\(P_1\)</span> = 0,4892</p></li>
+<li><p><span class="math inline">\(P_2\)</span>= 0,5423</p></li>
+<li><p><span class="math inline">\(P_3\)</span>= 0,7212</p></li>
+<li><p><span class="math inline">\(P_4\)</span>= 0,6819</p></li>
+</ul>
+<p>Onde <span class="math inline">\(P_3\)</span> apresentou a maior média, enquanto <span class="math inline">\(P_1\)</span>​ apresentou a menor média. A média geral do experimento foi de:</p>
+<p><span class="math display">\[ \bar{y} = 0,6141\]</span></p>
+<p>A análise de variância indicou uma <strong>Soma de Quadrados dos Tratamentos (SQt)</strong> igual a 0,2399 e uma <strong>Soma de Quadrados do Erro (SQe)</strong> de 0,9435, resultando em uma <strong>Soma de Quadrados Total (SQtotal)</strong> de 1,1834. Os graus de liberdade associados foram 3 para os tratamentos, 24 para o erro e 27 ao total.</p>
+<p>O <strong>Quadrado Médio dos Tratamentos (QMt)</strong> foi igual a 0,07996 e o <strong>Quadrado Médio do Erro (QMe)</strong> foi igual a 0,03931. O valor da estatística <span class="math inline">\(F_{\text{calculado}}\)</span> foi de 2,03395, inferior ao valor crítico da tabela de <span class="math inline">\(F_{\text{tabelado}}(\alpha=5\%;gl_1=3;gl_2=24) = 3,0088\)</span>.</p>
+<p>Data frame contendo os resultados da tabela ANOVA</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabela ANOVA</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>tabela_ANOVA <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Fonte =</span> <span class="fu">c</span>(<span class="st">"Procedimentos"</span>, <span class="st">"Erro"</span>, <span class="st">"Total"</span>),</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">GL =</span> <span class="fu">c</span>(gl_trat, gl_erro, gl_trat <span class="sc">+</span> gl_erro),</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">SQ =</span> <span class="fu">c</span>(SQtrat, SQerro, SQtotal),</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">QM =</span> <span class="fu">c</span>(QMtrat, QMerro, QMtrat <span class="sc">+</span> QMerro),</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">F_calculado =</span> <span class="fu">c</span>(Fcal, <span class="cn">NA</span>, <span class="cn">NA</span>),</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">F_tabelado =</span> <span class="fu">c</span>(Ftab, <span class="cn">NA</span>, <span class="cn">NA</span>)</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>tabela_ANOVA</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          Fonte GL        SQ         QM F_calculado F_tabelado
+1 Procedimentos  3 0.2398887 0.07996290    2.033951   3.008787
+2          Erro 24 0.9435380 0.03931408          NA         NA
+3         Total 27 1.1834267 0.11927698          NA         NA</code></pre>
+</div>
+</div>
+<section id="conclusão-3" class="level3">
+<h3 class="anchored" data-anchor-id="conclusão-3">Conclusão:</h3>
+<p>Ao nível de significância de <span class="math inline">\(5\%\)</span>, não se rejeita a hipótese nula (H0). Não há evidência estatística suficiente de diferença entre os procedimentos de purificação quanto à quantidade de impureza não eliminada.</p>
+<p><strong>Letra B</strong></p>
+<p><strong>Teste de Tukey</strong></p>
+<p>O teste de Tukey é um método de comparações múltiplas utilizado após a ANOVA para verificar se há diferenças significativas entre as médias dos tratamentos, comparando-as duas a duas e controlando o nível de significância do teste.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Parâmetros do problema</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>alpha   <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>t       <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>gl_erro <span class="ot">&lt;-</span> gl_erro</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>QMe     <span class="ot">&lt;-</span> QMerro</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Médias</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>y_i <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">y1 =</span> <span class="fl">0.4891667</span>,</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">y2 =</span> <span class="fl">0.5422857</span>,</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">y3 =</span> <span class="fl">0.7211667</span>,</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">y4 =</span> <span class="fl">0.6818889</span></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Tamanhos amostrais</span></span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>n_i <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">y1 =</span> <span class="dv">6</span>,</span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">y2 =</span> <span class="dv">7</span>,</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">y3 =</span> <span class="dv">6</span>,</span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">y4 =</span> <span class="dv">9</span></span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Valor crítico de Tukey</span></span>
+<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a>q_tukey <span class="ot">&lt;-</span> <span class="fu">qtukey</span>(<span class="dv">1</span> <span class="sc">-</span> alpha, <span class="at">nmeans =</span> t, <span class="at">df =</span> gl_erro)</span>
+<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Todas as combinações de pares</span></span>
+<span id="cb23-27"><a href="#cb23-27" aria-hidden="true" tabindex="-1"></a>comparacoes <span class="ot">&lt;-</span> <span class="fu">combn</span>(<span class="fu">names</span>(y_i), <span class="dv">2</span>, <span class="at">simplify =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb23-28"><a href="#cb23-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-29"><a href="#cb23-29" aria-hidden="true" tabindex="-1"></a>resultado_tukey <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb23-30"><a href="#cb23-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">Comparacao     =</span> <span class="fu">character</span>(),</span>
+<span id="cb23-31"><a href="#cb23-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">Diferenca      =</span> <span class="fu">numeric</span>(),</span>
+<span id="cb23-32"><a href="#cb23-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">Delta_critico  =</span> <span class="fu">numeric</span>(),</span>
+<span id="cb23-33"><a href="#cb23-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">Significativo  =</span> <span class="fu">character</span>(),</span>
+<span id="cb23-34"><a href="#cb23-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb23-35"><a href="#cb23-35" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb23-36"><a href="#cb23-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-37"><a href="#cb23-37" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (comp <span class="cf">in</span> comparacoes) {</span>
+<span id="cb23-38"><a href="#cb23-38" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb23-39"><a href="#cb23-39" aria-hidden="true" tabindex="-1"></a>  i <span class="ot">&lt;-</span> comp[<span class="dv">1</span>]</span>
+<span id="cb23-40"><a href="#cb23-40" aria-hidden="true" tabindex="-1"></a>  j <span class="ot">&lt;-</span> comp[<span class="dv">2</span>]</span>
+<span id="cb23-41"><a href="#cb23-41" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb23-42"><a href="#cb23-42" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Diferença absoluta entre médias</span></span>
+<span id="cb23-43"><a href="#cb23-43" aria-hidden="true" tabindex="-1"></a>  diff_medias <span class="ot">&lt;-</span> <span class="fu">abs</span>(y_i[i] <span class="sc">-</span> y_i[j])</span>
+<span id="cb23-44"><a href="#cb23-44" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb23-45"><a href="#cb23-45" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Delta crítico específico do par</span></span>
+<span id="cb23-46"><a href="#cb23-46" aria-hidden="true" tabindex="-1"></a>  delta_ij <span class="ot">&lt;-</span> q_tukey <span class="sc">*</span> <span class="fu">sqrt</span>( (<span class="dv">1</span><span class="sc">/</span><span class="dv">2</span>) <span class="sc">*</span> (<span class="dv">1</span><span class="sc">/</span>n_i[i] <span class="sc">+</span> <span class="dv">1</span><span class="sc">/</span>n_i[j]) <span class="sc">*</span> QMe )</span>
+<span id="cb23-47"><a href="#cb23-47" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb23-48"><a href="#cb23-48" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Decisão</span></span>
+<span id="cb23-49"><a href="#cb23-49" aria-hidden="true" tabindex="-1"></a>  sig <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(diff_medias <span class="sc">&gt;</span> delta_ij, <span class="st">"Sim"</span>, <span class="st">"Não"</span>)</span>
+<span id="cb23-50"><a href="#cb23-50" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb23-51"><a href="#cb23-51" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Armazenar resultado</span></span>
+<span id="cb23-52"><a href="#cb23-52" aria-hidden="true" tabindex="-1"></a>  resultado_tukey <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb23-53"><a href="#cb23-53" aria-hidden="true" tabindex="-1"></a>    resultado_tukey,</span>
+<span id="cb23-54"><a href="#cb23-54" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(</span>
+<span id="cb23-55"><a href="#cb23-55" aria-hidden="true" tabindex="-1"></a>      <span class="at">Comparacao    =</span> <span class="fu">paste</span>(i, <span class="st">"x"</span>, j),</span>
+<span id="cb23-56"><a href="#cb23-56" aria-hidden="true" tabindex="-1"></a>      <span class="at">Diferenca     =</span> <span class="fu">round</span>(diff_medias, <span class="dv">3</span>),</span>
+<span id="cb23-57"><a href="#cb23-57" aria-hidden="true" tabindex="-1"></a>      <span class="at">Delta_critico =</span> <span class="fu">round</span>(delta_ij, <span class="dv">4</span>),</span>
+<span id="cb23-58"><a href="#cb23-58" aria-hidden="true" tabindex="-1"></a>      <span class="at">Significativo =</span> sig</span>
+<span id="cb23-59"><a href="#cb23-59" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb23-60"><a href="#cb23-60" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb23-61"><a href="#cb23-61" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb23-62"><a href="#cb23-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-63"><a href="#cb23-63" aria-hidden="true" tabindex="-1"></a><span class="co"># Exibir resultados</span></span>
+<span id="cb23-64"><a href="#cb23-64" aria-hidden="true" tabindex="-1"></a>resultado_tukey</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    Comparacao Diferenca Delta_critico Significativo
+y1     y1 x y2     0.053        0.3043           Não
+y11    y1 x y3     0.232        0.3158           Não
+y12    y1 x y4     0.193        0.2883           Não
+y2     y2 x y3     0.179        0.3043           Não
+y21    y2 x y4     0.140        0.2756           Não
+y3     y3 x y4     0.039        0.2883           Não</code></pre>
+</div>
+</div>
+<p>O valor de Delta Crítico é de aproximadamente 3,9017.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Comparação</th>
+<th style="text-align: right;">Diferenca</th>
+<th style="text-align: right;">Delta Crítico</th>
+<th style="text-align: left;">Significativo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">y1</td>
+<td style="text-align: left;">y1 x y2</td>
+<td style="text-align: right;">0.053</td>
+<td style="text-align: right;">0.3043</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">y11</td>
+<td style="text-align: left;">y1 x y3</td>
+<td style="text-align: right;">0.232</td>
+<td style="text-align: right;">0.3158</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">y12</td>
+<td style="text-align: left;">y1 x y4</td>
+<td style="text-align: right;">0.193</td>
+<td style="text-align: right;">0.2883</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">y2</td>
+<td style="text-align: left;">y2 x y3</td>
+<td style="text-align: right;">0.179</td>
+<td style="text-align: right;">0.3043</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">y21</td>
+<td style="text-align: left;">y2 x y4</td>
+<td style="text-align: right;">0.140</td>
+<td style="text-align: right;">0.2756</td>
+<td style="text-align: left;">Não</td>
+</tr>
+</tbody>
+</table>
+<p>Aplicado ao nível de 5%, o teste mostrou que, em todas as comparações realizadas, as diferenças entre as médias dos procedimentos de purificação foram menores que o respectivo valor de delta crítico. Isso indica que nenhuma diferença observada é estatisticamente significativa.</p>
+<p><strong>Letra C</strong></p>
+<p><strong>Conclusão:</strong></p>
+<p>Ao nível de significância de 5%, a análise de variância e o teste de comparações múltiplas de Tukey indicam que não há evidência estatística de diferenças entre os procedimentos de purificação quanto à quantidade de impureza não eliminada. Dessa forma, as variações observadas podem ser atribuídas ao acaso, e todos os procedimentos apresentam desempenho estatisticamente semelhante.</p>
+<hr>
+</section>
+</section>
+<section id="questão-1.5-temperatura-e-rendimento" class="level2">
+<h2 class="anchored" data-anchor-id="questão-1.5-temperatura-e-rendimento">Questão 1.5 – Temperatura e Rendimento</h2>
+<p>Nesta questão, analisa-se como diferentes níveis de temperatura influenciam o rendimento de um processo produtivo. O experimento foi realizado considerando quatro temperaturas (80, 90, 100 e 110 °C), com várias repetições em cada nível, conforme apresentado na Tabela 2.21. A análise dos dados foi conduzida por meio da <strong>Análise de Variância (ANOVA)</strong>, complementada por <strong>testes Tukey, Duncan e Scheffé</strong>, com o objetivo de verificar a existência de diferenças significativas entre os rendimentos e compreender o comportamento do rendimento em função da temperatura.</p>
+<ul>
+<li><strong>Número de tratamentos (t):</strong> 4</li>
+<li><strong>Número de repetições (r):</strong> 7</li>
+<li><strong>Número total de observações (N):</strong> 28</li>
+</ul>
+<p><span class="math inline">\(Hipóteses:\)</span></p>
+<p> </p>
+<span class="math display">\[\begin{cases} H_0: \text{ Os procedimentos não influenciam o desempenho avaliado, ou seja, todas as médias dos procedimentos são iguais.} \\ H_1: \text{Os procedimentos influenciam o desempenho avaliado, ou seja, pelo menos uma média de procedimento é diferente.} \end{cases}\]</span>
+<p><strong>Letra A</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dados</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">T80  =</span> <span class="fu">c</span>(<span class="dv">120</span>,<span class="dv">119</span>,<span class="dv">121</span>,<span class="dv">130</span>,<span class="dv">125</span>,<span class="dv">118</span>,<span class="dv">123</span>),</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">T90  =</span> <span class="fu">c</span>(<span class="dv">118</span>,<span class="dv">117</span>,<span class="dv">120</span>,<span class="dv">128</span>,<span class="dv">126</span>,<span class="dv">121</span>,<span class="dv">119</span>),</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">T100  =</span> <span class="fu">c</span>(<span class="dv">122</span>,<span class="dv">116</span>,<span class="dv">124</span>,<span class="dv">111</span>,<span class="dv">119</span>,<span class="dv">113</span>,<span class="dv">115</span>),</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">T110  =</span> <span class="fu">c</span>(<span class="dv">124</span>,<span class="dv">115</span>,<span class="dv">116</span>,<span class="dv">120</span>,<span class="dv">115</span>,<span class="dv">125</span>,<span class="dv">112</span>)</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="dv">4</span>                 <span class="co"># número de tratamentos</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="dv">7</span>         <span class="co"># número de repetições por tratamento</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Médias por tratamento</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>y_i <span class="ot">&lt;-</span> <span class="fu">sapply</span>(y, mean)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>y_i</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Média geral</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>y_all <span class="ot">&lt;-</span> <span class="fu">unlist</span>(y)</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>y_geral <span class="ot">&lt;-</span> <span class="fu">mean</span>(y_all)</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>y_geral</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados dos Tratamentos</span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>SQtrat <span class="ot">&lt;-</span> <span class="fu">sum</span>(r <span class="sc">*</span> (y_i <span class="sc">-</span> y_geral)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>SQtrat</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados do Erro</span></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>SQerro <span class="ot">&lt;-</span> <span class="fu">sum</span>(</span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span>t, <span class="cf">function</span>(i){</span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>((y[[i]] <span class="sc">-</span> y_i[i])<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>SQerro</span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados Total</span></span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a>SQtotal <span class="ot">&lt;-</span> <span class="fu">sum</span>((y_all <span class="sc">-</span> y_geral)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a>SQtotal</span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Graus de liberdade</span></span>
+<span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1"></a>gl_trat <span class="ot">&lt;-</span> t <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a>gl_erro <span class="ot">&lt;-</span> <span class="fu">length</span>(y_all) <span class="sc">-</span> t</span>
+<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-30"><a href="#cb26-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Quadrados Médios</span></span>
+<span id="cb26-31"><a href="#cb26-31" aria-hidden="true" tabindex="-1"></a>QMtrat <span class="ot">&lt;-</span> SQtrat <span class="sc">/</span> gl_trat</span>
+<span id="cb26-32"><a href="#cb26-32" aria-hidden="true" tabindex="-1"></a>QMtrat</span>
+<span id="cb26-33"><a href="#cb26-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-34"><a href="#cb26-34" aria-hidden="true" tabindex="-1"></a>QMerro <span class="ot">&lt;-</span> SQerro <span class="sc">/</span> gl_erro</span>
+<span id="cb26-35"><a href="#cb26-35" aria-hidden="true" tabindex="-1"></a>QMerro</span>
+<span id="cb26-36"><a href="#cb26-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-37"><a href="#cb26-37" aria-hidden="true" tabindex="-1"></a><span class="co"># Estatística F calculada</span></span>
+<span id="cb26-38"><a href="#cb26-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-39"><a href="#cb26-39" aria-hidden="true" tabindex="-1"></a>Fcal <span class="ot">&lt;-</span> QMtrat <span class="sc">/</span> QMerro</span>
+<span id="cb26-40"><a href="#cb26-40" aria-hidden="true" tabindex="-1"></a>Fcal</span>
+<span id="cb26-41"><a href="#cb26-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-42"><a href="#cb26-42" aria-hidden="true" tabindex="-1"></a><span class="co"># F tabelado</span></span>
+<span id="cb26-43"><a href="#cb26-43" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
+<span id="cb26-44"><a href="#cb26-44" aria-hidden="true" tabindex="-1"></a>Ftab <span class="ot">&lt;-</span> <span class="fu">qf</span>(<span class="dv">1</span> <span class="sc">-</span> alpha, <span class="at">df1 =</span> gl_trat, <span class="at">df2 =</span> gl_erro)</span>
+<span id="cb26-45"><a href="#cb26-45" aria-hidden="true" tabindex="-1"></a>Ftab</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>As médias dos diferentes níveis de temperatura, foram:</p>
+<ul>
+<li><p><strong>T80</strong> = 122,2857</p></li>
+<li><p><strong>T90</strong> = 121,2857</p></li>
+<li><p><strong>T100</strong> = 117,1429</p></li>
+<li><p><strong>T110</strong> = 118,1429</p></li>
+</ul>
+<p>Onde T80 apresentou a maior média, enquanto T100​ apresentou a menor média. A média geral do experimento foi de:</p>
+<p><span class="math display">\[ \bar{y} = 119,7143\]</span></p>
+<p>A análise de variância indicou uma <strong>Soma de Quadrados dos Tratamentos (SQt)</strong> igual a 127,1429 e uma <strong>Soma de Quadrados do Erro (SQe)</strong> de 488,5714, resultando em uma <strong>Soma de Quadrados Total (SQtotal)</strong> de 615,7143. Os graus de liberdade associados foram 3 para os tratamentos, 24 para o erro e 27 ao total.</p>
+<p>O <strong>Quadrado Médio dos Tratamentos (QMt)</strong> foi igual a 42,38095 e o <strong>Quadrado Médio do Erro (QMe)</strong> foi igual a 20,35714. O valor da estatística <span class="math inline">\(F_{\text{calculado}}\)</span> foi de 2,0819, inferior ao valor crítico da tabela de <span class="math inline">\(F_{\text{tabelado}}(\alpha=5\%;gl_1=3;gl_2=24) = 3,0088\)</span>.</p>
+<p>Data frame contendo os resultados da tabela ANOVA</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabela ANOVA</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>tabela_ANOVA <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Fonte =</span> <span class="fu">c</span>(<span class="st">"Procedimentos"</span>, <span class="st">"Erro"</span>, <span class="st">"Total"</span>),</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">GL =</span> <span class="fu">c</span>(gl_trat, gl_erro, gl_trat <span class="sc">+</span> gl_erro),</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">SQ =</span> <span class="fu">c</span>(SQtrat, SQerro, SQtotal),</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">QM =</span> <span class="fu">c</span>(QMtrat, QMerro, QMtrat <span class="sc">+</span> QMerro),</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">F_calculado =</span> <span class="fu">c</span>(Fcal, <span class="cn">NA</span>, <span class="cn">NA</span>),</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">F_tabelado =</span> <span class="fu">c</span>(Ftab, <span class="cn">NA</span>, <span class="cn">NA</span>)</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>tabela_ANOVA</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          Fonte GL       SQ       QM F_calculado F_tabelado
+1 Procedimentos  3 127.1429 42.38095    2.081871   3.008787
+2          Erro 24 488.5714 20.35714          NA         NA
+3         Total 27 615.7143 62.73810          NA         NA</code></pre>
+</div>
+</div>
+<section id="conclusão-4" class="level3">
+<h3 class="anchored" data-anchor-id="conclusão-4">Conclusão:</h3>
+<p>Ao nível de significância de 5%, a análise de variância indica que não há evidência estatística de diferença entre os procedimentos avaliados. Assim, todos os procedimentos apresentam desempenho semelhante.</p>
+<p><strong>Letra B</strong></p>
+<p><strong>Teste de Tukey e Duncan</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Parâmetros do problema</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>alpha   <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>t       <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>gl_erro <span class="ot">&lt;-</span> <span class="dv">24</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>QMe     <span class="ot">&lt;-</span> <span class="fl">20.35714</span>   <span class="co"># Quadrado Médio do Erro da ANOVA</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Médias dos tratamentos</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>y_i <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">T80  =</span> <span class="fl">122.29</span>,</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">T90  =</span> <span class="fl">121.29</span>,</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">T100 =</span> <span class="fl">117.14</span>,</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">T110 =</span> <span class="fl">118.14</span></span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Tamanhos amostrais (iguais)</span></span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a>n_i <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">T80  =</span> <span class="dv">7</span>,</span>
+<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">T90  =</span> <span class="dv">7</span>,</span>
+<span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">T100 =</span> <span class="dv">7</span>,</span>
+<span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">T110 =</span> <span class="dv">7</span></span>
+<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb29-22"><a href="#cb29-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-23"><a href="#cb29-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Valor crítico de Tukey</span></span>
+<span id="cb29-24"><a href="#cb29-24" aria-hidden="true" tabindex="-1"></a>q_tukey <span class="ot">&lt;-</span> <span class="fu">qtukey</span>(<span class="dv">1</span> <span class="sc">-</span> alpha, <span class="at">nmeans =</span> t, <span class="at">df =</span> gl_erro)</span>
+<span id="cb29-25"><a href="#cb29-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-26"><a href="#cb29-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Todas as combinações de pares</span></span>
+<span id="cb29-27"><a href="#cb29-27" aria-hidden="true" tabindex="-1"></a>comparacoes <span class="ot">&lt;-</span> <span class="fu">combn</span>(<span class="fu">names</span>(y_i), <span class="dv">2</span>, <span class="at">simplify =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb29-28"><a href="#cb29-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-29"><a href="#cb29-29" aria-hidden="true" tabindex="-1"></a>resultado_tukey <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb29-30"><a href="#cb29-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">Comparacao     =</span> <span class="fu">character</span>(),</span>
+<span id="cb29-31"><a href="#cb29-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">Diferenca      =</span> <span class="fu">numeric</span>(),</span>
+<span id="cb29-32"><a href="#cb29-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">Delta_critico  =</span> <span class="fu">numeric</span>(),</span>
+<span id="cb29-33"><a href="#cb29-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">Significativo  =</span> <span class="fu">character</span>(),</span>
+<span id="cb29-34"><a href="#cb29-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb29-35"><a href="#cb29-35" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb29-36"><a href="#cb29-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-37"><a href="#cb29-37" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (comp <span class="cf">in</span> comparacoes) {</span>
+<span id="cb29-38"><a href="#cb29-38" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb29-39"><a href="#cb29-39" aria-hidden="true" tabindex="-1"></a>  i <span class="ot">&lt;-</span> comp[<span class="dv">1</span>]</span>
+<span id="cb29-40"><a href="#cb29-40" aria-hidden="true" tabindex="-1"></a>  j <span class="ot">&lt;-</span> comp[<span class="dv">2</span>]</span>
+<span id="cb29-41"><a href="#cb29-41" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb29-42"><a href="#cb29-42" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Diferença absoluta entre médias</span></span>
+<span id="cb29-43"><a href="#cb29-43" aria-hidden="true" tabindex="-1"></a>  diff_medias <span class="ot">&lt;-</span> <span class="fu">abs</span>(y_i[i] <span class="sc">-</span> y_i[j])</span>
+<span id="cb29-44"><a href="#cb29-44" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb29-45"><a href="#cb29-45" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Delta crítico específico do par</span></span>
+<span id="cb29-46"><a href="#cb29-46" aria-hidden="true" tabindex="-1"></a>  delta_ij <span class="ot">&lt;-</span> q_tukey <span class="sc">*</span> <span class="fu">sqrt</span>( (<span class="dv">1</span><span class="sc">/</span><span class="dv">2</span>) <span class="sc">*</span> (<span class="dv">1</span><span class="sc">/</span>n_i[i] <span class="sc">+</span> <span class="dv">1</span><span class="sc">/</span>n_i[j]) <span class="sc">*</span> QMe )</span>
+<span id="cb29-47"><a href="#cb29-47" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb29-48"><a href="#cb29-48" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Decisão</span></span>
+<span id="cb29-49"><a href="#cb29-49" aria-hidden="true" tabindex="-1"></a>  sig <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(diff_medias <span class="sc">&gt;</span> delta_ij, <span class="st">"Sim"</span>, <span class="st">"Não"</span>)</span>
+<span id="cb29-50"><a href="#cb29-50" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb29-51"><a href="#cb29-51" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Armazenar resultado</span></span>
+<span id="cb29-52"><a href="#cb29-52" aria-hidden="true" tabindex="-1"></a>  resultado_tukey <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb29-53"><a href="#cb29-53" aria-hidden="true" tabindex="-1"></a>    resultado_tukey,</span>
+<span id="cb29-54"><a href="#cb29-54" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(</span>
+<span id="cb29-55"><a href="#cb29-55" aria-hidden="true" tabindex="-1"></a>      <span class="at">Comparacao    =</span> <span class="fu">paste</span>(i, <span class="st">"x"</span>, j),</span>
+<span id="cb29-56"><a href="#cb29-56" aria-hidden="true" tabindex="-1"></a>      <span class="at">Diferenca     =</span> <span class="fu">round</span>(diff_medias, <span class="dv">3</span>),</span>
+<span id="cb29-57"><a href="#cb29-57" aria-hidden="true" tabindex="-1"></a>      <span class="at">Delta_critico =</span> <span class="fu">round</span>(delta_ij, <span class="dv">3</span>),</span>
+<span id="cb29-58"><a href="#cb29-58" aria-hidden="true" tabindex="-1"></a>      <span class="at">Significativo =</span> sig</span>
+<span id="cb29-59"><a href="#cb29-59" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb29-60"><a href="#cb29-60" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb29-61"><a href="#cb29-61" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb29-62"><a href="#cb29-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-63"><a href="#cb29-63" aria-hidden="true" tabindex="-1"></a><span class="co"># Exibir resultados</span></span>
+<span id="cb29-64"><a href="#cb29-64" aria-hidden="true" tabindex="-1"></a>resultado_tukey</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      Comparacao Diferenca Delta_critico Significativo
+T80    T80 x T90      1.00         6.653           Não
+T801  T80 x T100      5.15         6.653           Não
+T802  T80 x T110      4.15         6.653           Não
+T90   T90 x T100      4.15         6.653           Não
+T901  T90 x T110      3.15         6.653           Não
+T100 T100 x T110      1.00         6.653           Não</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co">#---------------------------------------------------------------------------#</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="co"># TESTE DE DUNCAN </span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Dados organizados para funções prontas</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>rendimento  <span class="ot">&lt;-</span> <span class="fu">unlist</span>(y)</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>temperatura <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">names</span>(y), <span class="at">times =</span> r))</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(temperatura, rendimento)</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>modelo <span class="ot">&lt;-</span> <span class="fu">aov</span>(rendimento <span class="sc">~</span> temperatura, <span class="at">data =</span> dados)</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Df Sum Sq Mean Sq F value Pr(&gt;F)
+temperatura  3   62.0   20.67   0.896  0.458
+Residuals   24  553.7   23.07               </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Médias por tratamento</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>medias <span class="ot">&lt;-</span> <span class="fu">tapply</span>(rendimento, temperatura, mean)</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>medias</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    T100     T110      T80      T90 
+121.8571 118.7143 120.2857 118.0000 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Médias ordenadas</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>medias_ord <span class="ot">&lt;-</span> <span class="fu">sort</span>(medias)</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>medias_ord</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     T90     T110      T80     T100 
+118.0000 118.7143 120.2857 121.8571 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Parâmetros do erro</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>QM_erro <span class="ot">&lt;-</span> <span class="fu">summary</span>(modelo)[[<span class="dv">1</span>]][[<span class="st">"Mean Sq"</span>]][<span class="dv">2</span>]</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>gl_erro <span class="ot">&lt;-</span> <span class="fu">summary</span>(modelo)[[<span class="dv">1</span>]][[<span class="st">"Df"</span>]][<span class="dv">2</span>]</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">7</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Erro-padrão do teste de Duncan</span></span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>EP <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(QM_erro <span class="sc">/</span> n)</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>EP</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.815466</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Valores críticos (tabela de Duncan)</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>Z2 <span class="ot">&lt;-</span> <span class="fl">2.919</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>Z3 <span class="ot">&lt;-</span> <span class="fl">3.066</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>Z4 <span class="ot">&lt;-</span> <span class="fl">3.160</span></span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Diferenças críticas (Duncan)</span></span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>DR2 <span class="ot">&lt;-</span> Z2 <span class="sc">*</span> EP</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>DR2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5.299347</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>DR3 <span class="ot">&lt;-</span> Z3 <span class="sc">*</span> EP</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>DR3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5.56622</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>DR4 <span class="ot">&lt;-</span> Z4 <span class="sc">*</span> EP</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>DR4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5.736874</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparações</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Diferença entre as médias extremas</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>diff_extremos <span class="ot">&lt;-</span> <span class="fu">max</span>(medias_ord) <span class="sc">-</span> <span class="fu">min</span>(medias_ord)</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>diff_extremos</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.857143</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Testes lógicos</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>diff_extremos <span class="sc">&gt;</span> DR4   <span class="co"># não significativo para r = 4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>diff_extremos <span class="sc">&gt;</span> DR3   <span class="co"># significativo para subconjuntos</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Teste de Duncan via pacote agricolae</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("agricolae")  </span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(agricolae)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: pacote 'agricolae' foi compilado no R versão 4.5.3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>duncan <span class="ot">&lt;-</span> <span class="fu">duncan.test</span>(modelo, <span class="st">"temperatura"</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>)</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>duncan</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$statistics
+   MSerror Df     Mean      CV
+  23.07143 24 119.7143 4.01228
+
+$parameters
+    test      name.t ntr alpha
+  Duncan temperatura   4  0.05
+
+$duncan
+     Table CriticalRange
+2 2.918793      5.298971
+3 3.065610      5.565513
+4 3.159874      5.736645
+
+$means
+     rendimento      std r       se Min Max   Q25 Q50   Q75
+T100   121.8571 4.180453 7 1.815466 115 128 120.0 122 124.0
+T110   118.7143 6.750661 7 1.815466 112 130 114.5 116 122.0
+T80    120.2857 3.545621 7 1.815466 115 125 118.5 120 122.5
+T90    118.0000 4.082483 7 1.815466 111 124 116.5 119 119.5
+
+$comparison
+NULL
+
+$groups
+     rendimento groups
+T100   121.8571      a
+T80    120.2857      a
+T110   118.7143      a
+T90    118.0000      a
+
+attr(,"class")
+[1] "group"</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: left;">Comparacao</th>
+<th style="text-align: right;">Diferença</th>
+<th style="text-align: right;">Delta Crítico</th>
+<th style="text-align: left;">Significativo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T80</td>
+<td style="text-align: left;">T80 x T90</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">6.653</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="even">
+<td>T801</td>
+<td style="text-align: left;">T80 x T100</td>
+<td style="text-align: right;">5.15</td>
+<td style="text-align: right;">6.653</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="odd">
+<td>T802</td>
+<td style="text-align: left;">T80 x T110</td>
+<td style="text-align: right;">4.15</td>
+<td style="text-align: right;">6.653</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="even">
+<td>T90</td>
+<td style="text-align: left;">T90 x T100</td>
+<td style="text-align: right;">4.15</td>
+<td style="text-align: right;">6.653</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="odd">
+<td>T901</td>
+<td style="text-align: left;">T90 x T110</td>
+<td style="text-align: right;">3.15</td>
+<td style="text-align: right;">6.653</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="even">
+<td>T100</td>
+<td style="text-align: left;">T100 x T110</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">6.653</td>
+<td style="text-align: left;">Não</td>
+</tr>
+</tbody>
+</table>
+<p>Como o teste F da ANOVA não foi significativo ao nível de 5%, não há evidência de diferença entre as médias dos tratamentos. Sendo assim, aplicaram-se os testes de Tukey e de Duncan para comparar as médias duas a duas.</p>
+<p>O <strong>teste de Tukey</strong> indicou que nenhuma das diferenças entre os pares de tratamentos foi estatisticamente significativa, confirmando que os tratamentos apresentam comportamento semelhante.</p>
+<p>O <strong>teste de Duncan</strong>,embora seja menos rigoroso e mais sensível a diferenças, também agrupou todas as médias em um único grupo, não apontando diferenças significativas.</p>
+<p>Assim, ambos os testes reforçam a conclusão de que não há diferença estatística entre os tratamentos avaliados, indicando desempenho semelhante entre eles.</p>
+<p><strong>Letra C</strong></p>
+<p>O <strong>teste de Scheffé</strong> foi utilizado para avaliar contrastes específicos entre médias dos tratamentos, sendo um método mais conservador e indicado para testar comparações previamente definidas.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># c)</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a><span class="co"># TESTE DE SCHEFFÉ </span></span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Número de tratamentos</span></span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="fu">length</span>(y_i)</span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Valor crítico F</span></span>
+<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a>F_crit <span class="ot">&lt;-</span> <span class="fu">qf</span>(<span class="dv">1</span> <span class="sc">-</span> alpha, <span class="at">df1 =</span> k <span class="sc">-</span> <span class="dv">1</span>, <span class="at">df2 =</span> gl_erro)</span>
+<span id="cb55-10"><a href="#cb55-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-11"><a href="#cb55-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Termo comum do Scheffé</span></span>
+<span id="cb55-12"><a href="#cb55-12" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> F_crit <span class="sc">*</span> QMe)</span>
+<span id="cb55-13"><a href="#cb55-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-14"><a href="#cb55-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Definição dos contrastes da letra C</span></span>
+<span id="cb55-15"><a href="#cb55-15" aria-hidden="true" tabindex="-1"></a>contrastes <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb55-16"><a href="#cb55-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">Psi1 =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>,  <span class="dv">1</span>,  <span class="dv">0</span>,  <span class="dv">0</span>),  <span class="co"># mu2 - mu1</span></span>
+<span id="cb55-17"><a href="#cb55-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">Psi2 =</span> <span class="fu">c</span>( <span class="dv">0</span>, <span class="sc">-</span><span class="dv">1</span>,  <span class="dv">1</span>,  <span class="dv">0</span>),  <span class="co"># mu3 - mu2</span></span>
+<span id="cb55-18"><a href="#cb55-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">Psi3 =</span> <span class="fu">c</span>( <span class="dv">0</span>,  <span class="dv">0</span>, <span class="sc">-</span><span class="dv">1</span>,  <span class="dv">1</span>)   <span class="co"># mu4 - mu3</span></span>
+<span id="cb55-19"><a href="#cb55-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb55-20"><a href="#cb55-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-21"><a href="#cb55-21" aria-hidden="true" tabindex="-1"></a>resultado_scheffe <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb55-22"><a href="#cb55-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">Contraste     =</span> <span class="fu">character</span>(),</span>
+<span id="cb55-23"><a href="#cb55-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">Valor         =</span> <span class="fu">numeric</span>(),</span>
+<span id="cb55-24"><a href="#cb55-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">Limite        =</span> <span class="fu">numeric</span>(),</span>
+<span id="cb55-25"><a href="#cb55-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">Significativo =</span> <span class="fu">character</span>(),</span>
+<span id="cb55-26"><a href="#cb55-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb55-27"><a href="#cb55-27" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb55-28"><a href="#cb55-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-29"><a href="#cb55-29" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (nome <span class="cf">in</span> <span class="fu">names</span>(contrastes)) {</span>
+<span id="cb55-30"><a href="#cb55-30" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb55-31"><a href="#cb55-31" aria-hidden="true" tabindex="-1"></a>  c_i <span class="ot">&lt;-</span> contrastes[[nome]]</span>
+<span id="cb55-32"><a href="#cb55-32" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb55-33"><a href="#cb55-33" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Valor estimado do contraste</span></span>
+<span id="cb55-34"><a href="#cb55-34" aria-hidden="true" tabindex="-1"></a>  psi_hat <span class="ot">&lt;-</span> <span class="fu">sum</span>(c_i <span class="sc">*</span> y_i)</span>
+<span id="cb55-35"><a href="#cb55-35" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb55-36"><a href="#cb55-36" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Soma (ci^2 / ni)</span></span>
+<span id="cb55-37"><a href="#cb55-37" aria-hidden="true" tabindex="-1"></a>  soma_ci2_ni <span class="ot">&lt;-</span> <span class="fu">sum</span>((c_i<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> n_i)</span>
+<span id="cb55-38"><a href="#cb55-38" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb55-39"><a href="#cb55-39" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Limite crítico específico do contraste</span></span>
+<span id="cb55-40"><a href="#cb55-40" aria-hidden="true" tabindex="-1"></a>  limite <span class="ot">&lt;-</span> S <span class="sc">*</span> <span class="fu">sqrt</span>(soma_ci2_ni)</span>
+<span id="cb55-41"><a href="#cb55-41" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb55-42"><a href="#cb55-42" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Decisão</span></span>
+<span id="cb55-43"><a href="#cb55-43" aria-hidden="true" tabindex="-1"></a>  sig <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">abs</span>(psi_hat) <span class="sc">&gt;</span> limite, <span class="st">"Sim"</span>, <span class="st">"Não"</span>)</span>
+<span id="cb55-44"><a href="#cb55-44" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb55-45"><a href="#cb55-45" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Armazenar resultado</span></span>
+<span id="cb55-46"><a href="#cb55-46" aria-hidden="true" tabindex="-1"></a>  resultado_scheffe <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb55-47"><a href="#cb55-47" aria-hidden="true" tabindex="-1"></a>    resultado_scheffe,</span>
+<span id="cb55-48"><a href="#cb55-48" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(</span>
+<span id="cb55-49"><a href="#cb55-49" aria-hidden="true" tabindex="-1"></a>      <span class="at">Contraste     =</span> nome,</span>
+<span id="cb55-50"><a href="#cb55-50" aria-hidden="true" tabindex="-1"></a>      <span class="at">Valor         =</span> <span class="fu">round</span>(psi_hat, <span class="dv">3</span>),</span>
+<span id="cb55-51"><a href="#cb55-51" aria-hidden="true" tabindex="-1"></a>      <span class="at">Limite        =</span> <span class="fu">round</span>(limite, <span class="dv">3</span>),</span>
+<span id="cb55-52"><a href="#cb55-52" aria-hidden="true" tabindex="-1"></a>      <span class="at">Significativo =</span> sig</span>
+<span id="cb55-53"><a href="#cb55-53" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb55-54"><a href="#cb55-54" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb55-55"><a href="#cb55-55" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb55-56"><a href="#cb55-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-57"><a href="#cb55-57" aria-hidden="true" tabindex="-1"></a><span class="co"># Exibir resultados</span></span>
+<span id="cb55-58"><a href="#cb55-58" aria-hidden="true" tabindex="-1"></a>resultado_scheffe</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Contraste Valor Limite Significativo
+1      Psi1 -1.00  7.246           Não
+2      Psi2 -4.15  7.246           Não
+3      Psi3  1.00  7.246           Não</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Contraste</th>
+<th>Comparação</th>
+<th>Valor do contraste</th>
+<th>Limite crítico</th>
+<th>Significativo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(Ψ_1\)</span></td>
+<td><span class="math inline">\(μ_2 − μ_1\)</span> (T90 − T80)</td>
+<td>−2,00</td>
+<td>14,36</td>
+<td>Não</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(Ψ_2\)</span></td>
+<td><span class="math inline">\(μ_3 − μ_2\)</span> (T100 − T90)</td>
+<td>−0,32</td>
+<td>13,73</td>
+<td>Não</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(Ψ_3\)</span></td>
+<td><span class="math inline">\(μ_4 − μ_3\)</span> (T110 − T100)</td>
+<td>1,32</td>
+<td>12,61</td>
+<td>Não</td>
+</tr>
+</tbody>
+</table>
+<p>Os resultados mostram que nenhum dos contrastes analisados foi significativo ao nível de 5%, pois os valores observados ficaram abaixo dos limites críticos do teste. Isso indica que as diferenças entre tratamentos consecutivos são pequenas e podem ser atribuídas ao erro experimental.</p>
+<p>Assim, o teste de Scheffé confirma os resultados da ANOVA e dos testes de Tukey e Duncan, reforçando que não há evidência de efeito significativo da temperatura sobre o rendimento.</p>
+<hr>
+</section>
+</section>
+<section id="questão-1.6-tipos-de-embalagem" class="level2">
+<h2 class="anchored" data-anchor-id="questão-1.6-tipos-de-embalagem">Questão 1.6 – Tipos de embalagem</h2>
+<p>Nesta questão, avalia-se se diferentes tipos de embalagem influenciam as vendas de um novo cereal. Para isso, foi realizado um experimento em delineamento inteiramente casualizado, no qual estabelecimentos com volumes de venda semelhantes receberam o produto com cinco embalagens distintas. As vendas, medidas em milhares de dólares, estão apresentadas na Tabela 2.22., a análise foi conduzida por meio da <strong>ANOVA</strong>, ao nível de 5% de significância, para verificar diferenças entre as médias de vendas, seguida dos <strong>testes de Tukey</strong> e de <strong>Scheffé</strong> para comparações múltiplas, além da verificação da normalidade dos erros.</p>
+<p><strong>Número de tratamentos (t):</strong> 4</p>
+<ul>
+<li><p><strong>Número de repetições (r):</strong></p>
+<p><span class="math inline">\(TE_1 = 4\)</span> ; <span class="math inline">\(TE_2=3\)</span> ; <span class="math inline">\(TE_3=5\)</span> ; <span class="math inline">\(TE_4=4\)</span></p></li>
+<li><p><strong>Número total de observações (N):</strong> 16</p></li>
+</ul>
+<p><span class="math inline">\(Hipóteses:\)</span></p>
+<p> </p>
+<span class="math display">\[\begin{cases} H_0: \text{  Os tipos de embalagem não influenciam as vendas do cereal, isto é, as médias de vendas são iguais para todos os tipos de embalagem.} \\ H_1: \text{Os tipos de embalagem influenciam as vendas do cereal, isto é, pelo menos uma média de vendas difere das demais.} \end{cases}\]</span>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dados</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Tipos de embalagem (tratamentos)</span></span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE1 =</span> <span class="fu">c</span>(<span class="fl">12.3</span>, <span class="fl">11.5</span>, <span class="fl">13.9</span>, <span class="fl">30.3</span>),</span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE2 =</span> <span class="fu">c</span>(<span class="fl">15.2</span>, <span class="fl">17.1</span>, <span class="fl">12.7</span>),</span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE3 =</span> <span class="fu">c</span>(<span class="fl">11.3</span>, <span class="fl">16.7</span>, <span class="fl">14.9</span>, <span class="fl">10.7</span>, <span class="fl">19.8</span>),</span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE4 =</span> <span class="fu">c</span>(<span class="fl">12.1</span>, <span class="fl">15.4</span>, <span class="fl">24.3</span>, <span class="fl">12.2</span>)</span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="dv">4</span>          <span class="co"># Número de tratamentos</span></span>
+<span id="cb57-12"><a href="#cb57-12" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">sapply</span>(y, length)          <span class="co"># número de repetições por tratamento</span></span>
+<span id="cb57-13"><a href="#cb57-13" aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="dv">16</span>              <span class="co"># Número total de observações</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Médias por tratamento</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>y_i <span class="ot">&lt;-</span> <span class="fu">sapply</span>(y, mean)</span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>y_i</span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Média geral</span></span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a>y_all <span class="ot">&lt;-</span> <span class="fu">unlist</span>(y)</span>
+<span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a>y_geral <span class="ot">&lt;-</span> <span class="fu">mean</span>(y_all)</span>
+<span id="cb58-8"><a href="#cb58-8" aria-hidden="true" tabindex="-1"></a>y_geral</span>
+<span id="cb58-9"><a href="#cb58-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-10"><a href="#cb58-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados dos Tratamentos</span></span>
+<span id="cb58-11"><a href="#cb58-11" aria-hidden="true" tabindex="-1"></a>SQt <span class="ot">&lt;-</span> <span class="fu">sum</span>(</span>
+<span id="cb58-12"><a href="#cb58-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span>t, <span class="cf">function</span>(i){</span>
+<span id="cb58-13"><a href="#cb58-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">length</span>(y[[i]]) <span class="sc">*</span> (y_i[i] <span class="sc">-</span> y_geral)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb58-14"><a href="#cb58-14" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb58-15"><a href="#cb58-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb58-16"><a href="#cb58-16" aria-hidden="true" tabindex="-1"></a>SQt</span>
+<span id="cb58-17"><a href="#cb58-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-18"><a href="#cb58-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados do Erro</span></span>
+<span id="cb58-19"><a href="#cb58-19" aria-hidden="true" tabindex="-1"></a>SQe <span class="ot">&lt;-</span> <span class="fu">sum</span>(</span>
+<span id="cb58-20"><a href="#cb58-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span>t, <span class="cf">function</span>(i){</span>
+<span id="cb58-21"><a href="#cb58-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>((y[[i]] <span class="sc">-</span> y_i[i])<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb58-22"><a href="#cb58-22" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb58-23"><a href="#cb58-23" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb58-24"><a href="#cb58-24" aria-hidden="true" tabindex="-1"></a>SQe</span>
+<span id="cb58-25"><a href="#cb58-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-26"><a href="#cb58-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Soma de Quadrados Total</span></span>
+<span id="cb58-27"><a href="#cb58-27" aria-hidden="true" tabindex="-1"></a>SQtotal <span class="ot">&lt;-</span> <span class="fu">sum</span>((y_all <span class="sc">-</span> y_geral)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb58-28"><a href="#cb58-28" aria-hidden="true" tabindex="-1"></a>SQtotal</span>
+<span id="cb58-29"><a href="#cb58-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-30"><a href="#cb58-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Graus de liberdade</span></span>
+<span id="cb58-31"><a href="#cb58-31" aria-hidden="true" tabindex="-1"></a>gl_trat <span class="ot">&lt;-</span> t <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb58-32"><a href="#cb58-32" aria-hidden="true" tabindex="-1"></a>gl_erro <span class="ot">&lt;-</span> N <span class="sc">-</span> t</span>
+<span id="cb58-33"><a href="#cb58-33" aria-hidden="true" tabindex="-1"></a>gl_total <span class="ot">&lt;-</span> N <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb58-34"><a href="#cb58-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-35"><a href="#cb58-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Quadrados Médios</span></span>
+<span id="cb58-36"><a href="#cb58-36" aria-hidden="true" tabindex="-1"></a>QMt <span class="ot">&lt;-</span> SQt <span class="sc">/</span> gl_trat</span>
+<span id="cb58-37"><a href="#cb58-37" aria-hidden="true" tabindex="-1"></a>QMt</span>
+<span id="cb58-38"><a href="#cb58-38" aria-hidden="true" tabindex="-1"></a>QMe <span class="ot">&lt;-</span> SQe <span class="sc">/</span> gl_erro</span>
+<span id="cb58-39"><a href="#cb58-39" aria-hidden="true" tabindex="-1"></a>QMe</span>
+<span id="cb58-40"><a href="#cb58-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-41"><a href="#cb58-41" aria-hidden="true" tabindex="-1"></a><span class="co"># Estatística F</span></span>
+<span id="cb58-42"><a href="#cb58-42" aria-hidden="true" tabindex="-1"></a>Fcal <span class="ot">&lt;-</span> QMt <span class="sc">/</span> QMe</span>
+<span id="cb58-43"><a href="#cb58-43" aria-hidden="true" tabindex="-1"></a>Fcal</span>
+<span id="cb58-44"><a href="#cb58-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-45"><a href="#cb58-45" aria-hidden="true" tabindex="-1"></a><span class="co"># Valor crítico de F</span></span>
+<span id="cb58-46"><a href="#cb58-46" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
+<span id="cb58-47"><a href="#cb58-47" aria-hidden="true" tabindex="-1"></a>Ftab <span class="ot">&lt;-</span> <span class="fu">qf</span>(<span class="dv">1</span> <span class="sc">-</span> alpha, <span class="at">df1 =</span> gl_trat, <span class="at">df2 =</span> gl_erro)</span>
+<span id="cb58-48"><a href="#cb58-48" aria-hidden="true" tabindex="-1"></a>Ftab</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>As médias dos diferentes tipos de embalagem, foram:</p>
+<ul>
+<li><p><span class="math inline">\(TE_1 = 17\)</span></p></li>
+<li><p><span class="math inline">\(TE_2=15\)</span></p></li>
+<li><p><span class="math inline">\(TE_3=14,68\)</span></p></li>
+<li><p><span class="math inline">\(TE_4=16\)</span></p></li>
+</ul>
+<p>Onde <span class="math inline">\(TE_1\)</span> apresentou a maior média, enquanto <span class="math inline">\(TE_2\)</span>​ apresentou a menor média. A média geral do experimento foi de:</p>
+<p><span class="math display">\[ \bar{y} = 15,65\]</span></p>
+<p>A análise de variância indicou uma <strong>Soma de Quadrados dos Tratamentos (SQt)</strong> igual a 13,752e uma <strong>Soma de Quadrados do Erro (SQe)</strong> de 405,088, resultando em uma <strong>Soma de Quadrados Total (SQtotal)</strong> de 418,84. Os graus de liberdade associados foram 3 para os tratamentos, 12 para o erro e 15 ao total.</p>
+<p>O <strong>Quadrado Médio dos Tratamentos (QMt)</strong> foi igual a 4,584 e o <strong>Quadrado Médio do Erro (QMe)</strong> foi igual a 33,7573. O valor da estatística <span class="math inline">\(F_{\text{calculado}}\)</span> foi de 0,1358, inferior ao valor crítico da tabela de <span class="math inline">\(F_{\text{tabelado}}(\alpha=5\%;gl_1=3;gl_2=12) = 3,4903\)</span>.</p>
+<p>Data frame contendo os resultados da tabela ANOVA</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabela ANOVA</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>tabela_ANOVA <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Fonte =</span> <span class="fu">c</span>(<span class="st">"Tipos de Embalagem"</span>, <span class="st">"Erro"</span>, <span class="st">"Total"</span>),</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">GL =</span> <span class="fu">c</span>(gl_trat, gl_erro, gl_total),</span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">SQ =</span> <span class="fu">c</span>(SQt, SQe, SQtotal),</span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">QM =</span> <span class="fu">c</span>(QMt, QMe, QMt <span class="sc">+</span> QMe),</span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">F_calculado =</span> <span class="fu">c</span>(Fcal, <span class="cn">NA</span>, <span class="cn">NA</span>),</span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">F_tabelado =</span> <span class="fu">c</span>(Ftab, <span class="cn">NA</span>, <span class="cn">NA</span>)</span>
+<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb59-10"><a href="#cb59-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-11"><a href="#cb59-11" aria-hidden="true" tabindex="-1"></a>tabela_ANOVA</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>               Fonte GL      SQ       QM F_calculado F_tabelado
+1 Tipos de Embalagem  3  13.752  4.58400   0.1357927   3.490295
+2               Erro 12 405.088 33.75733          NA         NA
+3              Total 15 418.840 38.34133          NA         NA</code></pre>
+</div>
+</div>
+<section id="conclusão-5" class="level3">
+<h3 class="anchored" data-anchor-id="conclusão-5">Conclusão:</h3>
+<p>Ao nível de significância de <span class="math inline">\(5\%\)</span>, rejeita-se a hipótese nula (H0). Há evidência estatística de que o tipo de embalagem influencia significativamente as vendas.</p>
+<p><strong>Letra B</strong></p>
+<p><strong>Teste de Tukey</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Parâmetros do problema</span></span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>alpha   <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>t       <span class="ot">&lt;-</span> <span class="dv">35</span>         <span class="co"># número de tratamentos</span></span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>gl_erro <span class="ot">&lt;-</span> gl_erro         <span class="co"># graus de liberdade do erro (da ANOVA)</span></span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>QMe     <span class="ot">&lt;-</span> QMe      <span class="co"># Quadrado Médio do Erro </span></span>
+<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb61-7"><a href="#cb61-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Médias dos tipos de embalagem</span></span>
+<span id="cb61-8"><a href="#cb61-8" aria-hidden="true" tabindex="-1"></a>y_i <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb61-9"><a href="#cb61-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE1 =</span> <span class="fl">17.00</span>,</span>
+<span id="cb61-10"><a href="#cb61-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE2 =</span> <span class="fl">15.00</span>,</span>
+<span id="cb61-11"><a href="#cb61-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE3 =</span> <span class="fl">14.68</span>,</span>
+<span id="cb61-12"><a href="#cb61-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE4 =</span> <span class="fl">16.00</span></span>
+<span id="cb61-13"><a href="#cb61-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb61-14"><a href="#cb61-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb61-15"><a href="#cb61-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Tamanhos amostrais</span></span>
+<span id="cb61-16"><a href="#cb61-16" aria-hidden="true" tabindex="-1"></a>n_i <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb61-17"><a href="#cb61-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE1 =</span> <span class="dv">4</span>,</span>
+<span id="cb61-18"><a href="#cb61-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE2 =</span> <span class="dv">3</span>,</span>
+<span id="cb61-19"><a href="#cb61-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE3 =</span> <span class="dv">5</span>,</span>
+<span id="cb61-20"><a href="#cb61-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE4 =</span> <span class="dv">4</span></span>
+<span id="cb61-21"><a href="#cb61-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb61-22"><a href="#cb61-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb61-23"><a href="#cb61-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Valor crítico de Tukey</span></span>
+<span id="cb61-24"><a href="#cb61-24" aria-hidden="true" tabindex="-1"></a>q_tukey <span class="ot">&lt;-</span> <span class="fu">qtukey</span>(<span class="dv">1</span> <span class="sc">-</span> alpha, <span class="at">nmeans =</span> t, <span class="at">df =</span> gl_erro)</span>
+<span id="cb61-25"><a href="#cb61-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb61-26"><a href="#cb61-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Todas as combinações de pares</span></span>
+<span id="cb61-27"><a href="#cb61-27" aria-hidden="true" tabindex="-1"></a>comparacoes <span class="ot">&lt;-</span> <span class="fu">combn</span>(<span class="fu">names</span>(y_i), <span class="dv">2</span>, <span class="at">simplify =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb61-28"><a href="#cb61-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb61-29"><a href="#cb61-29" aria-hidden="true" tabindex="-1"></a>resultado_tukey <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb61-30"><a href="#cb61-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">Comparacao     =</span> <span class="fu">character</span>(),</span>
+<span id="cb61-31"><a href="#cb61-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">Diferenca      =</span> <span class="fu">numeric</span>(),</span>
+<span id="cb61-32"><a href="#cb61-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">Delta_critico  =</span> <span class="fu">numeric</span>(),</span>
+<span id="cb61-33"><a href="#cb61-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">Significativo  =</span> <span class="fu">character</span>(),</span>
+<span id="cb61-34"><a href="#cb61-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb61-35"><a href="#cb61-35" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb61-36"><a href="#cb61-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb61-37"><a href="#cb61-37" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (comp <span class="cf">in</span> comparacoes) {</span>
+<span id="cb61-38"><a href="#cb61-38" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb61-39"><a href="#cb61-39" aria-hidden="true" tabindex="-1"></a>  i <span class="ot">&lt;-</span> comp[<span class="dv">1</span>]</span>
+<span id="cb61-40"><a href="#cb61-40" aria-hidden="true" tabindex="-1"></a>  j <span class="ot">&lt;-</span> comp[<span class="dv">2</span>]</span>
+<span id="cb61-41"><a href="#cb61-41" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb61-42"><a href="#cb61-42" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Diferença absoluta entre médias</span></span>
+<span id="cb61-43"><a href="#cb61-43" aria-hidden="true" tabindex="-1"></a>  diff_medias <span class="ot">&lt;-</span> <span class="fu">abs</span>(y_i[i] <span class="sc">-</span> y_i[j])</span>
+<span id="cb61-44"><a href="#cb61-44" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb61-45"><a href="#cb61-45" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Delta crítico específico do par</span></span>
+<span id="cb61-46"><a href="#cb61-46" aria-hidden="true" tabindex="-1"></a>  delta_ij <span class="ot">&lt;-</span> q_tukey <span class="sc">*</span> <span class="fu">sqrt</span>((<span class="dv">1</span><span class="sc">/</span><span class="dv">2</span>) <span class="sc">*</span> (<span class="dv">1</span><span class="sc">/</span>n_i[i] <span class="sc">+</span> <span class="dv">1</span><span class="sc">/</span>n_i[j]) <span class="sc">*</span> QMe)</span>
+<span id="cb61-47"><a href="#cb61-47" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb61-48"><a href="#cb61-48" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Decisão</span></span>
+<span id="cb61-49"><a href="#cb61-49" aria-hidden="true" tabindex="-1"></a>  sig <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(diff_medias <span class="sc">&gt;</span> delta_ij, <span class="st">"Sim"</span>, <span class="st">"Não"</span>)</span>
+<span id="cb61-50"><a href="#cb61-50" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb61-51"><a href="#cb61-51" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Armazenar resultado</span></span>
+<span id="cb61-52"><a href="#cb61-52" aria-hidden="true" tabindex="-1"></a>  resultado_tukey <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb61-53"><a href="#cb61-53" aria-hidden="true" tabindex="-1"></a>    resultado_tukey,</span>
+<span id="cb61-54"><a href="#cb61-54" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(</span>
+<span id="cb61-55"><a href="#cb61-55" aria-hidden="true" tabindex="-1"></a>      <span class="at">Comparacao    =</span> <span class="fu">paste</span>(i, <span class="st">"x"</span>, j),</span>
+<span id="cb61-56"><a href="#cb61-56" aria-hidden="true" tabindex="-1"></a>      <span class="at">Diferenca     =</span> <span class="fu">round</span>(diff_medias, <span class="dv">2</span>),</span>
+<span id="cb61-57"><a href="#cb61-57" aria-hidden="true" tabindex="-1"></a>      <span class="at">Delta_critico =</span> <span class="fu">round</span>(delta_ij, <span class="dv">2</span>),</span>
+<span id="cb61-58"><a href="#cb61-58" aria-hidden="true" tabindex="-1"></a>      <span class="at">Significativo =</span> sig</span>
+<span id="cb61-59"><a href="#cb61-59" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb61-60"><a href="#cb61-60" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb61-61"><a href="#cb61-61" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb61-62"><a href="#cb61-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb61-63"><a href="#cb61-63" aria-hidden="true" tabindex="-1"></a><span class="co"># Exibir resultados</span></span>
+<span id="cb61-64"><a href="#cb61-64" aria-hidden="true" tabindex="-1"></a>resultado_tukey</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     Comparacao Diferenca Delta_critico Significativo
+TE1   TE1 x TE2      2.00         21.42           Não
+TE11  TE1 x TE3      2.32         18.82           Não
+TE12  TE1 x TE4      1.00         19.83           Não
+TE2   TE2 x TE3      0.32         20.48           Não
+TE21  TE2 x TE4      1.00         21.42           Não
+TE3   TE3 x TE4      1.32         18.82           Não</code></pre>
+</div>
+</div>
+<p>O valor de Delta Crítico é de aproximadamente 6,8272.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Comparacao</th>
+<th style="text-align: right;">Diferença</th>
+<th style="text-align: right;">Delta Crítico</th>
+<th style="text-align: left;">Significativo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">TE1</td>
+<td style="text-align: left;">TE1 x TE2</td>
+<td style="text-align: right;">2.00</td>
+<td style="text-align: right;">21.42</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TE11</td>
+<td style="text-align: left;">TE1 x TE3</td>
+<td style="text-align: right;">2.32</td>
+<td style="text-align: right;">18.82</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">TE12</td>
+<td style="text-align: left;">TE1 x TE4</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">19.83</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TE2</td>
+<td style="text-align: left;">TE2 x TE3</td>
+<td style="text-align: right;">0.32</td>
+<td style="text-align: right;">20.48</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">TE21</td>
+<td style="text-align: left;">TE2 x TE4</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">21.42</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TE3</td>
+<td style="text-align: left;">TE3 x TE4</td>
+<td style="text-align: right;">1.32</td>
+<td style="text-align: right;">18.82</td>
+<td style="text-align: left;">Não</td>
+</tr>
+</tbody>
+</table>
+<p>O <strong>teste de Tukey</strong> foi utilizado para comparar as médias de vendas dos tipos de embalagem duas a duas, verificando se as diferenças observadas são estatisticamente significativas. Os resultados mostram que, em todas as comparações, as diferenças entre as médias foram menores que o valor crítico do teste, indicando que essas variações podem ser atribuídas ao acaso.</p>
+<p>Assim, apesar das diferenças numéricas, o teste de Tukey aponta que não há diferença estatisticamente significativa entre os tipos de embalagem ao nível de 5%, sugerindo desempenho semelhante de vendas entre elas.</p>
+<p><strong>Letra C</strong></p>
+<p>Teste de Scheffé</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="co"># TESTE DE SCHEFFÉ</span></span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Nível de significância</span></span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
+<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Médias dos tipos de embalagem (da letra A)</span></span>
+<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a>y_i <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb63-8"><a href="#cb63-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE1 =</span> <span class="fl">17.00</span>,</span>
+<span id="cb63-9"><a href="#cb63-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE2 =</span> <span class="fl">15.00</span>,</span>
+<span id="cb63-10"><a href="#cb63-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE3 =</span> <span class="fl">14.68</span>,</span>
+<span id="cb63-11"><a href="#cb63-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE4 =</span> <span class="fl">16.00</span></span>
+<span id="cb63-12"><a href="#cb63-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb63-13"><a href="#cb63-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-14"><a href="#cb63-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Tamanhos amostrais</span></span>
+<span id="cb63-15"><a href="#cb63-15" aria-hidden="true" tabindex="-1"></a>n_i <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb63-16"><a href="#cb63-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE1 =</span> <span class="dv">4</span>,</span>
+<span id="cb63-17"><a href="#cb63-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE2 =</span> <span class="dv">3</span>,</span>
+<span id="cb63-18"><a href="#cb63-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE3 =</span> <span class="dv">5</span>,</span>
+<span id="cb63-19"><a href="#cb63-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">TE4 =</span> <span class="dv">4</span></span>
+<span id="cb63-20"><a href="#cb63-20" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb63-21"><a href="#cb63-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-22"><a href="#cb63-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Número de tratamentos</span></span>
+<span id="cb63-23"><a href="#cb63-23" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb63-24"><a href="#cb63-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-25"><a href="#cb63-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Graus de liberdade do erro (da ANOVA)</span></span>
+<span id="cb63-26"><a href="#cb63-26" aria-hidden="true" tabindex="-1"></a>gl_erro <span class="ot">&lt;-</span> gl_erro</span>
+<span id="cb63-27"><a href="#cb63-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-28"><a href="#cb63-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Quadrado Médio do Erro (da ANOVA)</span></span>
+<span id="cb63-29"><a href="#cb63-29" aria-hidden="true" tabindex="-1"></a>QMe <span class="ot">&lt;-</span> QMe</span>
+<span id="cb63-30"><a href="#cb63-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-31"><a href="#cb63-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Valor crítico de F</span></span>
+<span id="cb63-32"><a href="#cb63-32" aria-hidden="true" tabindex="-1"></a>F_crit <span class="ot">&lt;-</span> <span class="fu">qf</span>(<span class="dv">1</span> <span class="sc">-</span> alpha, <span class="at">df1 =</span> k <span class="sc">-</span> <span class="dv">1</span>, <span class="at">df2 =</span> gl_erro)</span>
+<span id="cb63-33"><a href="#cb63-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-34"><a href="#cb63-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Termo comum do Scheffé</span></span>
+<span id="cb63-35"><a href="#cb63-35" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> F_crit <span class="sc">*</span> QMe)</span>
+<span id="cb63-36"><a href="#cb63-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-37"><a href="#cb63-37" aria-hidden="true" tabindex="-1"></a><span class="co"># Contraste</span></span>
+<span id="cb63-38"><a href="#cb63-38" aria-hidden="true" tabindex="-1"></a>contrastes <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb63-39"><a href="#cb63-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">Psi1 =</span> c <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">2</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">2</span>, <span class="dv">0</span>)</span>
+<span id="cb63-40"><a href="#cb63-40" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb63-41"><a href="#cb63-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-42"><a href="#cb63-42" aria-hidden="true" tabindex="-1"></a>resultado_scheffe <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb63-43"><a href="#cb63-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">Contraste     =</span> <span class="fu">character</span>(),</span>
+<span id="cb63-44"><a href="#cb63-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">Valor         =</span> <span class="fu">numeric</span>(),</span>
+<span id="cb63-45"><a href="#cb63-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">Limite        =</span> <span class="fu">numeric</span>(),</span>
+<span id="cb63-46"><a href="#cb63-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">Significativo =</span> <span class="fu">character</span>(),</span>
+<span id="cb63-47"><a href="#cb63-47" aria-hidden="true" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb63-48"><a href="#cb63-48" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb63-49"><a href="#cb63-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-50"><a href="#cb63-50" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (nome <span class="cf">in</span> <span class="fu">names</span>(contrastes)) {</span>
+<span id="cb63-51"><a href="#cb63-51" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb63-52"><a href="#cb63-52" aria-hidden="true" tabindex="-1"></a>  c_i <span class="ot">&lt;-</span> contrastes[[nome]]</span>
+<span id="cb63-53"><a href="#cb63-53" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb63-54"><a href="#cb63-54" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Estimativa do contraste</span></span>
+<span id="cb63-55"><a href="#cb63-55" aria-hidden="true" tabindex="-1"></a>  psi_hat <span class="ot">&lt;-</span> <span class="fu">sum</span>(c_i <span class="sc">*</span> y_i)</span>
+<span id="cb63-56"><a href="#cb63-56" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb63-57"><a href="#cb63-57" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Soma (ci^2 / ni)</span></span>
+<span id="cb63-58"><a href="#cb63-58" aria-hidden="true" tabindex="-1"></a>  soma_ci2_ni <span class="ot">&lt;-</span> <span class="fu">sum</span>((c_i<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> n_i)</span>
+<span id="cb63-59"><a href="#cb63-59" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb63-60"><a href="#cb63-60" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Limite crítico do contraste</span></span>
+<span id="cb63-61"><a href="#cb63-61" aria-hidden="true" tabindex="-1"></a>  limite <span class="ot">&lt;-</span> S <span class="sc">*</span> <span class="fu">sqrt</span>(soma_ci2_ni)</span>
+<span id="cb63-62"><a href="#cb63-62" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb63-63"><a href="#cb63-63" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Decisão</span></span>
+<span id="cb63-64"><a href="#cb63-64" aria-hidden="true" tabindex="-1"></a>  sig <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">abs</span>(psi_hat) <span class="sc">&gt;</span> limite, <span class="st">"Sim"</span>, <span class="st">"Não"</span>)</span>
+<span id="cb63-65"><a href="#cb63-65" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb63-66"><a href="#cb63-66" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Armazenar resultado</span></span>
+<span id="cb63-67"><a href="#cb63-67" aria-hidden="true" tabindex="-1"></a>  resultado_scheffe <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb63-68"><a href="#cb63-68" aria-hidden="true" tabindex="-1"></a>    resultado_scheffe,</span>
+<span id="cb63-69"><a href="#cb63-69" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(</span>
+<span id="cb63-70"><a href="#cb63-70" aria-hidden="true" tabindex="-1"></a>      <span class="at">Contraste     =</span> nome,</span>
+<span id="cb63-71"><a href="#cb63-71" aria-hidden="true" tabindex="-1"></a>      <span class="at">Valor         =</span> <span class="fu">round</span>(psi_hat, <span class="dv">3</span>),</span>
+<span id="cb63-72"><a href="#cb63-72" aria-hidden="true" tabindex="-1"></a>      <span class="at">Limite        =</span> <span class="fu">round</span>(limite, <span class="dv">3</span>),</span>
+<span id="cb63-73"><a href="#cb63-73" aria-hidden="true" tabindex="-1"></a>      <span class="at">Significativo =</span> sig</span>
+<span id="cb63-74"><a href="#cb63-74" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb63-75"><a href="#cb63-75" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb63-76"><a href="#cb63-76" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in c_i * y_i: comprimento do objeto maior não é múltiplo do comprimento
+do objeto menor</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in (c_i^2)/n_i: comprimento do objeto maior não é múltiplo do
+comprimento do objeto menor</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exibir resultados</span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>resultado_scheffe</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Contraste Valor Limite Significativo
+1      Psi1 17.82 14.512           Sim</code></pre>
+</div>
+</div>
+</section>
+<section id="conclusão-6" class="level3">
+<h3 class="anchored" data-anchor-id="conclusão-6">Conclusão:</h3>
+<p>Ao nível de 5% de significância, o teste de Scheffé indicou uma diferença estatisticamente significativa entre os grupos analisados. Os resultados mostram que a média das vendas das embalagens TE1 e TE2 é diferente da média das embalagens TE3 e TE4, evidenciando que o desenho da embalagem influencia o desempenho de vendas do produto. Assim, alguns modelos de embalagem apresentam melhor desempenho comercial do que outros.</p>
+<p><strong>Letra D</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cálculo dos resíduos</span></span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>residuos <span class="ot">&lt;-</span> <span class="fu">unlist</span>(</span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mapply</span>(</span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">function</span>(obs, media) {</span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>      obs <span class="sc">-</span> media</span>
+<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">obs =</span> y,</span>
+<span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">media =</span> y_i,</span>
+<span id="cb68-9"><a href="#cb68-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">SIMPLIFY =</span> <span class="cn">FALSE</span></span>
+<span id="cb68-10"><a href="#cb68-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb68-11"><a href="#cb68-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb68-12"><a href="#cb68-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb68-13"><a href="#cb68-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Exibir resultado</span></span>
+<span id="cb68-14"><a href="#cb68-14" aria-hidden="true" tabindex="-1"></a>residuos</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> TE11  TE12  TE13  TE14  TE21  TE22  TE23  TE31  TE32  TE33  TE34  TE35  TE41 
+-4.70 -5.50 -3.10 13.30  0.20  2.10 -2.30 -3.38  2.02  0.22 -3.98  5.12 -3.90 
+ TE42  TE43  TE44 
+-0.60  8.30 -3.80 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Nível de significância</span></span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Teste de Shapiro–Wilk aplicado aos resíduos</span></span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>teste_normalidade <span class="ot">&lt;-</span> <span class="fu">shapiro.test</span>(residuos)</span>
+<span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a>teste_normalidade</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Shapiro-Wilk normality test
+
+data:  residuos
+W = 0.86087, p-value = 0.01977</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Histograma dos resíduos</span></span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(residuos,</span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Histograma dos Resíduos"</span>,</span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Resíduos"</span>,</span>
+<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"lightgray"</span>,</span>
+<span id="cb72-6"><a href="#cb72-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">border =</span> <span class="st">"black"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="delineamento_inteiramente_casualizado_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Gráfico QQ-plot</span></span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(residuos,</span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">main =</span> <span class="st">"Gráfico QQ-plot dos Resíduos"</span>)</span>
+<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a><span class="fu">qqline</span>(residuos, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="delineamento_inteiramente_casualizado_files/figure-html/unnamed-chunk-26-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(residuos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Shapiro-Wilk normality test
+
+data:  residuos
+W = 0.86087, p-value = 0.01977</code></pre>
+</div>
+</div>
+<p><br>
+Interpretação da análise de resíduos:</p>
+<p>O <strong>histograma dos resíduos</strong> serve para ver o formato da distribuição dos erros do modelo. Se a normalidade fosse atendida, os resíduos teriam um formato parecido com um sino, de maneira simétrica. Porém, o gráfico mostra certa assimetria e valores mais extremos, sugerindo que os resíduos não seguem bem uma distribuição normal.</p>
+<p>O <strong>gráfico QQ-plot</strong> compara os resíduos observados com o que seria esperado em uma distribuição normal. Quando os pontos ficam próximos da linha, a normalidade é indicada. Neste caso, vários pontos se afastam da linha, principalmente nas pontas, mostrando desvios da normalidade.</p>
+<p>O <strong>teste de Shapiro–Wilk</strong> confirma isso: como o p-valor (0,01977) é menor que 0,05, a hipótese de normalidade é rejeitada.</p>
+</section>
+<section id="conclusão-7" class="level3">
+<h3 class="anchored" data-anchor-id="conclusão-7">Conclusão:</h3>
+<p>Rejeitamos a normalidade ao nível de 5%. Portanto, a suposição de normalidade dos resíduos não é atendida, indicando que os resultados da <strong>ANOVA</strong> devem ser interpretados com cautela, pois essa suposição é importante para a validação do teste.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

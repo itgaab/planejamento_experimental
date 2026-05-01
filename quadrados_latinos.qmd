@@ -1,0 +1,1577 @@
+---
+title: "Lista 2 - Análise Completa de Experimento em Quadrados Latinos (DQL)"
+author: "Ítalo Gabriel da Silva"
+format: pdf
+editor: visual
+---
+
+# **Introdução**
+
+Este relatório apresenta a resolução completa e comentada da Lista 2 da II unidade da disciplina de Planejamento e Análise de Experimentos I, para o conteúdo de Delineamento em Quadrados Latinos (DQL). As análises foram feitas tanto manualmente quanto com o auxílio do software R, da primeira até a terceira questão, e da quarta até a sexta quetsão feita somente com software R. Nesse relatório está incluido a Análise de Variância (ANOVA), teste de comparação de médias e a avaliação dos resíduos, para cada questão com o objetivo de interpretar adequadamente os efeitos dos tratamentos e a influência das colunas e linhas no experimento.
+
+# **Questão 1**
+
+## Contextualização do problema 1
+
+O desempenho de propelentes utilizados em sistemas de escape está diretamente relacionado à sua velocidade de combustão, uma característica essencial para a eficiência e segurança desses sistemas. Nesse contexto, diferentes formulações químicas podem apresentar comportamentos distintos, sendo necessário avaliar experimentalmente qual delas proporciona melhor desempenho.
+
+Entretanto, a velocidade de combustão não depende apenas da formulação utilizada. Fatores externos, como variações nos lotes de matéria-prima e diferenças na habilidade ou experiência dos operadores responsáveis pela preparação das misturas, também podem influenciar significativamente os resultados obtidos. Essas fontes de variabilidade podem mascarar ou distorcer o efeito real das formulações, dificultando conclusões confiáveis.
+
+Para contornar esse problema, foi adotado um delineamento em quadrado latino, que permite controlar simultaneamente duas fontes de variação: os lotes de matéria-prima (linhas) e os operadores (colunas). Nesse experimento, foram avaliadas cinco formulações distintas de propelente (A, B, C, D e E), distribuídas de forma balanceada em uma estrutura 5×5, garantindo que cada formulação apareça exatamente uma vez em cada linha e em cada coluna.
+
+Dessa forma, o experimento possibilita uma análise mais precisa do efeito das formulações sobre a velocidade de combustão, minimizando a interferência de fatores externos. A partir dos dados obtidos, é possível ajustar um modelo estatístico adequado, avaliar a significância dos efeitos e verificar se existem diferenças relevantes entre as formulações testadas Hipóteses para Tratamentos:
+
+## Hipóteses
+
+**Tratamentos (formulações):**
+
+$$ \begin{cases} H_0: \tau_A = \tau_B =\tau_C = \tau_D = \tau_E = 0 \\ H_{1}: \tau_i \neq \tau_{i'}, \text{Pelo menos uma formulação difere}\end{cases} $$
+
+**Lotes (linhas):**
+
+$$ \begin{cases} H_0: \gamma_1 = \gamma_2 = \gamma_3 = \gamma_4 = \gamma_5 \\ H_{1}: \gamma_j \neq \gamma_{j'}, \text{existe diferença entre os lotes}\end{cases} $$
+
+**Operadores (colunas):**
+
+$$ \begin{cases} H_0: \beta_1 = \beta_2 = \beta_3 =\beta_4 = \beta_5 \\ H_{1}: \beta_j \neq \beta_{j'}, \text{existe diferença entre os operadores}\end{cases} $$
+
+# Dados
+
+![](images/clipboard-3959833409.png)
+
+```{r}
+# Fatores
+lote <- factor(rep(paste0("L", 1:5), each = 5))
+operador <- factor(rep(paste0("C", 1:5), times = 5))
+
+# Tratamentos (formulações)
+tratamento <- factor(c(
+  "A","B","C","D","E",
+  "B","C","D","E","A",
+  "C","D","E","A","B",
+  "D","E","A","B","C",
+  "E","A","B","C","D"
+))
+
+# Resposta (velocidade de combustão)
+y <- c(
+  24,20,19,24,24,
+  17,24,30,27,36,
+  18,38,26,27,21,
+  26,31,26,23,22,
+  22,30,20,29,31
+)
+
+# Data frame
+dados <- data.frame(lote, operador, tratamento, y)
+```
+
+# a) Diagnóstico de resíduos
+
+**Análise de Variância:**
+
+```{r}
+modelo <- aov(y ~ lote + operador + tratamento, data = dados)
+summary(modelo)
+```
+
+A análise de variância mostra que o fator tratamento tem um efeito estatisticamente significativo sobre a variável resposta (p = 0,00254). Isso confirma o que já era esperado na análise exploratória: os tratamentos realmente influenciam os resultados.
+
+O fator operador também apresentou efeito significativo (p = 0,04037), indicando que quem executa o processo interfere nos resultados, embora com menor intensidade que os tratamentos.
+
+Já o fator lote não foi significativo (p = 0,23906), ou seja, não há evidências de que os lotes tenham influência relevante.
+
+### Resíduos
+
+```{r}
+# Resíduos
+residuos <- residuals(modelo); residuos
+```
+
+Os resíduos estão bem distribuídos entre valores po sitivos e negativos, o que indica que o modelo não apresenta tendência de superestimar ou subestimar os dados. A maior parte deles está próxima de zero, sugerindo que o ajuste foi bom para a maioria das observações.
+
+Embora existam alguns valores mais elevados, como próximos de 4,6 e 5,0, eles ainda não são extremos a ponto de comprometer a análise. Além disso, não se observa nenhum padrão claro nos resíduos.
+
+### Valores Ajustados
+
+```{r}
+# Valores ajustados
+ajustados <- fitted(modelo)  ; ajustados
+```
+
+Os valores ajustados apresentam boa distribuição e não sugerem a presença de padrões sistemáticos quando comparados aos valores observados. Isso indica que os resíduos tendem a se comportar de forma aleatória, sem evidência de tendências ou estruturas não explicadas pelo modelo.
+
+### Gráfico de Resíduos vs Valores Ajustados:
+
+```{r}
+# Gráfico de Resíduos vs Valores Ajustados 
+plot(ajustados, residuos,    
+     xlab = "Valores ajustados",   
+     ylab = "Resíduos",    
+     main = "Resíduos vs Ajustados") 
+abline(h = 0)
+```
+
+O gráfico de resíduos versus valores ajustados mostra que os pontos estão distribuídos de forma relativamente aleatória em torno da linha zero, sem apresentar um padrão claro, como curvas ou tendências específicas. Isso indica que o modelo está, de maneira geral, bem ajustado aos dados. Além disso, a dispersão dos resíduos se mantém aproximadamente constante ao longo dos valores ajustados, o que sugere que a suposição de homogeneidade de variâncias é atendida.
+
+### Resíduos Padronizados:
+
+```{r}
+# Resíduos 
+residuos <- residuals(modelo)  
+
+# Desvio padrão dos resíduos 
+QMRes <- 10.67                    
+
+# Resíduos padronizados
+residuos_padronizados <- residuos / sqrt(QMRes) 
+
+# Mostrar resultados 
+residuos_padronizados
+```
+
+Os resíduos padronizados mostram que o modelo está se ajustando bem aos dados. A maioria dos valores está próxima de zero e dentro de uma faixa considerada normal, sem indicar problemas sérios. Existem alguns resíduos um pouco maiores, mas ainda assim não são extremos a ponto de serem considerados outliers preocupantes.
+
+Além disso, não se percebe nenhum padrão claro nesses resíduos, o que indica que eles estão distribuídos de forma aleatória. Isso é um bom sinal, pois mostra que o modelo conseguiu captar bem a estrutura dos dados.
+
+De forma geral, os resultados indicam que os pressupostos da ANOVA estão sendo atendidos e que o modelo pode ser considerado adequado e confiável para a análise.
+
+**QQ-plot dos Resíduos:**
+
+```{r}
+# QQ-plot dos Resíduos  
+qqnorm(residuals(modelo),        
+       main = "QQ-plot dos resíduos") 
+qqline(residuals(modelo))
+```
+
+O gráfico QQ-plot dos resíduos indica que, em grande parte, os pontos seguem a linha de referência, o que sugere que a distribuição dos resíduos se aproxima da normalidade. No entanto, observa-se um leve desvio nas extremidades, principalmente na cauda superior, onde alguns pontos se afastam mais da linha. Isso indica que pode haver pequenas violações da normalidade, possivelmente associadas à presença de valores mais extremos.
+
+# b) Análise exploratoria dos dados
+
+A análise exploratória dos dados busca verificar possíveis diferenças entre os fatores do experimento, avaliando também se os pressupostos da ANOVA são atendidos, como normalidade, homogeneidade e independência dos erros.
+
+```{r}
+## Estatísticas descritivas 
+# Média por tratamento (formulações) 
+tapply(dados$y, dados$tratamento, mean)
+
+# Média por lote (linhas)
+tapply(dados$y, dados$lote, mean) 
+
+# Média por operador (colunas)
+tapply(dados$y, dados$operador, mean)
+
+# Resumo geral 
+summary(dados) 
+
+# Desvio padrão por tratamento 
+tapply(dados$y, dados$tratamento, sd)   
+```
+
+A análise exploratória mostra que os dados têm uma variação razoável, com valores entre 17 e 38 e média de 25,4. A média um pouco maior que a mediana indica uma leve tendência de valores altos puxando os resultados.
+
+Entre os tratamentos, há diferenças claras: o tratamento D teve o melhor desempenho (maior média), enquanto o B apresentou o pior. Isso já sugere que o tipo de tratamento influencia bastante os resultados.
+
+Nos lotes e operadores, também existe alguma variação, mas bem menor. O lote L1 e o operador C1, por exemplo, tiveram médias mais baixas, indicando que esses fatores podem ter um pequeno efeito.
+
+No geral, dá pra perceber que:
+
+-   Os tratamentos são a principal fonte de diferença;
+
+-   Lotes e operadores têm influência menor;
+
+-   Alguns tratamentos (como D) têm resultados mais altos, mas também mais variáveis.
+
+```{r}
+# Boxplot por tratamento
+boxplot(y ~ tratamento, data = dados,    
+        main = "Boxplot por Tratamento",        
+        xlab = "Tratamentos",    
+        ylab = "Resposta (y)")
+```
+
+O boxplot por tratamento mostra que há diferenças entre os grupos, tanto nas medianas quanto na variabilidade dos dados. Alguns tratamentos apresentam maior dispersão e possíveis valores atípicos. De modo geral, o gráfico indica que os tratamentos podem ter efeitos distintos, sendo necessário confirmar essas diferenças com uma análise estatística.
+
+```{r}
+# Boxplot por lote
+boxplot(y ~ lote, data = dados,
+        main = "Boxplot por Lote", 
+        xlab = "Lotes",     
+        ylab = "Resposta (y)")
+```
+
+O boxplot por lote mostra que há variação entre os lotes, tanto nas medianas quanto na dispersão dos dados. Alguns lotes apresentam valores mais altos e maior variabilidade, enquanto outros são mais homogêneos. Também há indícios de possíveis valores atípicos. De forma geral, o gráfico sugere que os lotes influenciam a resposta, o que justifica sua consideração na análise.
+
+```{r}
+# Boxplot por operador 
+boxplot(y ~ operador, data = dados,
+        main = "Boxplot por Operador",     
+        xlab = "Operadores",  
+        ylab = "Resposta (y)")
+```
+
+O boxplot por operador indica que há diferenças entre os operadores, tanto nas medianas quanto na variabilidade dos dados. Alguns apresentam valores mais altos e maior dispersão, enquanto outros são mais consistentes. De forma geral, o gráfico sugere que o operador pode influenciar a resposta, sendo um fator relevante na análise.
+
+### Teste de Normalidade (Shapiro-Wilk)
+
+```{r}
+shapiro.test(residuos)
+```
+
+O teste de Shapiro-Wilk foi utilizado para verificar se os resíduos seguem uma distribuição normal. O valor de p obtido foi 0,05811, que é maior que 0,05.
+
+Isso indica que não há evidências para rejeitar a normalidade dos resíduos e os resíduos podem ser considerados aproximadamente normais.
+
+De forma geral, esse resultado sugere que a suposição de normalidade do modelo está sendo atendida, o que reforça a confiabilidade da análise realizada.
+
+### Teste de Homogeneidade (Bartlett)
+
+```{r}
+# Teste de Bartlett para tratamentos
+bartlett.test(y ~ tratamento, data = dados)
+
+# Teste de Bartlett para lotes (linhas)
+bartlett.test(y ~ lote, data = dados)
+
+# Teste de Bartlett para operadores (colunas)
+bartlett.test(y ~ operador, data = dados)
+```
+
+O teste de Bartlett foi aplicado para verificar se as variâncias são iguais entre os tratamentos, colunas e linhas. O p-valor obtido foi por todos, é maior que 0,05, sendo o p-valor dos tratamentos 0,5443, o p-valor dos lotes 0,2335 e o p-valor do operador 0,3546.
+
+Isso indica que não há evidências para rejeitar as hipóteses de homogeneidade de variâncias. Ou seja, as variâncias entre os tratamentos, colunas e linhas podem ser consideradas iguais.
+
+### Teste de Independência dos Resíduos (Dubin-Watson)
+
+```{r}
+library(car) 
+durbinWatsonTest(modelo)
+```
+
+O teste de Durbin-Watson foi utilizado para verificar a presença de autocorrelação nos resíduos. O valor da estatística foi 2,2734, com p-valor de 0,938.
+
+Como o p-valor é maior que 0,05, não há evidências suficientes para rejeitar a hipótese de ausência de autocorrelação. Ou seja, os resíduos podem ser considerados independentes.
+
+### Teste de Tukey para Tratamentos
+
+```{r}
+# Tukey para tratamentos
+TukeyHSD(modelo, "tratamento")
+```
+
+O teste de Tukey mostra, de forma mais detalhada, onde estão as diferenças entre os tratamentos. Dá pra perceber que o tratamento B teve um desempenho claramente pior, sendo diferente de forma significativa dos tratamentos A e principalmente do D.
+
+O tratamento D, por outro lado, se destaca como um dos melhores, apresentando resultados superiores ao B e também ao C.
+
+Já entre os outros tratamentos, as diferenças não são tão claras assim — eles acabam tendo desempenhos parecidos do ponto de vista estatístico.
+
+### Teste de Tukey para Lotes
+
+```{r}
+# Tukey para lotes (linhas)
+TukeyHSD(modelo, "lote")
+```
+
+O teste de Tukey mostra que não há diferenças significativas entre os lotes. Todas as comparações apresentaram valores de p altos, indicando que as variações observadas entre eles podem ser explicadas apenas pelo acaso.
+
+Mesmo que alguns lotes apresentem médias um pouco maiores que outros, essas diferenças não são grandes o suficiente para serem consideradas relevantes do ponto de vista estatístico.
+
+### Teste de Tukey para Operadores
+
+```{r}
+# Tukey para operadores (colunas)
+TukeyHSD(modelo, "operador")
+```
+
+O teste de Tukey mostra que, entre os operadores, apenas uma diferença foi realmente significativa: o operador C2 apresentou resultados superiores ao C1.
+
+Para os demais pares de operadores, não foram encontradas diferenças significativas, o que indica que seus desempenhos são bastante parecidos do ponto de vista estatístico.
+
+# **Questão 2**
+
+## Contextualização do problema 2
+
+O rendimento de grãos de milho é um fator de grande importância para a agricultura, pois está diretamente relacionado à produtividade e à rentabilidade da produção. Entre os diversos fatores que podem influenciar esse rendimento, destaca-se o tipo de híbrido utilizado no cultivo, uma vez que diferentes híbridos podem apresentar desempenhos distintos em função de suas características genéticas.
+
+Com o objetivo de avaliar se o tipo de híbrido influencia o rendimento de grãos, foi conduzido um experimento considerando três híbridos promissores (A, B e D) e um tratamento controle (C), utilizado como referência.
+
+O experimento foi realizado em um campo agrícola que pode apresentar variações naturais, como diferenças de solo, fertilidade e condições ambientais ao longo da área. Para controlar essa variabilidade entre as unidades experimentais, adotou-se o delineamento em Quadrado Latino, no qual a área foi organizada em linhas e colunas, permitindo o controle simultâneo de duas fontes de variação.
+
+Dessa forma, cada tratamento foi alocado de modo que aparecesse exatamente uma vez em cada linha e em cada coluna, garantindo maior precisão na comparação entre os híbridos.
+
+A variável analisada foi o rendimento de grãos de milho, expresso em toneladas por hectare (t/ha), obtido em cada parcela experimental após a colheita.
+
+A utilização do delineamento em Quadrado Latino tem como finalidade reduzir a influência das variações existentes no campo experimental, assegurando que as diferenças observadas sejam atribuídas, principalmente, aos híbridos avaliados.
+
+## **Hipóteses**
+
+**Tratamentos (híbridos):**
+
+$$ \begin{cases} H_0: \tau_A = \tau_B =\tau_C = \tau_D = 0 \\ H_{1}: \tau_i \neq \tau_{i'}, \text{Pelo menos um tratamento difere}\end{cases} $$
+
+**Linhas:**
+
+$$ \begin{cases} H_0: \gamma_1 = \gamma_2 = \gamma_3 = \gamma_4  \\ H_{1}: \gamma_j \neq \gamma_{j'}, \text{existe diferença entre os lotes}\end{cases} $$
+
+**Colunas:**
+
+$$ \begin{cases} H_0: \beta_1 = \beta_2 = \beta_3 =\beta_4  \\ H_{1}: \beta_j \neq \beta_{j'}, \text{existe diferença entre os operadores}\end{cases} $$
+
+## Hipótese do contraste (Scheffé)
+
+$$\begin{cases} H_0: \Psi = 0 \\
+H_1: \Psi \neq 0\end{cases} $$
+
+Com: $$\Psi = \frac{\mu_A+\mu_B+\mu_D}{3}-\mu_C$$
+
+## Dados
+
+![](images/clipboard-3680210546.png)
+
+```{r}
+# Criando o banco de dados
+dados <- data.frame(
+  linha = factor(rep(1:4, each = 4)),
+  coluna = factor(rep(1:4, times = 4)),
+  tratamento = factor(c("B", "D", "C", "A",
+                    "C", "A", "D", "B",
+                    "A", "C", "B", "D",
+                    "D", "B", "A", "C")),
+y <- c(1.640, 1.210, 1.425, 1.345,
+       1.475, 1.185, 1.400, 1.290,
+       1.670, 0.710, 1.665, 1.180,
+       1.565, 1.290, 1.655, 0.660)
+)
+```
+
+## a) Análise gráfica dos resíduos
+
+Para verificar a validade do modelo ajustado no delineamento em Quadrado Latino, foi realizada a análise gráfica dos resíduos, com o objetivo de avaliar os principais pressupostos da ANOVA: normalidade, homocedasticidade e independência dos erros.
+
+Os gráficos analisados foram:
+
+-   Resíduos versus valores ajustados;
+
+-   Gráfico Q-Q (quantil-quantil);
+
+Criando primeiro a tabela ANOVA e depois os valores ajustados e os resíduos.
+
+```{r, include=FALSE}
+modelo <- aov(y ~ linha + coluna + tratamento, data = dados)
+summary(modelo)
+```
+
+```{r}
+# Residuos
+residuals(modelo)
+```
+
+Os resíduos obtidos representam as diferenças entre os valores observados e os valores ajustados pelo modelo, sendo fundamentais para avaliar sua adequação. Observa-se que esses resíduos estão distribuídos em torno de zero, apresentando tanto valores positivos quanto negativos, o que indica ausência de viés sistemático, ou seja, o modelo não tende a superestimar nem subestimar os dados de forma consistente. Além disso, a magnitude dos resíduos varia aproximadamente entre -0,41 e 0,25, não havendo valores extremamente elevados, o que sugere que os erros são relativamente pequenos e que o ajuste do modelo é satisfatório.
+
+```{r}
+# Valores Ajustados
+fitted(modelo)
+```
+
+Os valores ajustados representam as estimativas do modelo para cada observação. Eles variam de forma equilibrada, sem mudanças bruscas, e ficam dentro de um intervalo esperado para os dados. Além disso, como os resíduos são pequenos, isso mostra que os valores ajustados estão próximos dos valores reais.
+
+### Resíduos Padronizados
+
+```{r}
+# Resíduos
+residuos <- residuals(modelo) 
+
+# Desvio padrão dos resíduos 
+QMRes <- 0.09125                 
+
+# Resíduos padronizados 
+residuos_padronizados <- residuos / sqrt(QMRes)
+
+# Mostrar resultados
+residuos_padronizados
+```
+
+A análise dos resíduos padronizados permite avaliar a presença de possíveis outliers. Observa-se que a maioria dos valores situa-se aproximadamente entre -1,4 e 0,8, permanecendo dentro do intervalo esperado de -2 a 2. Isso indica que não há evidências de outliers nos dados.
+
+### Resíduos vs Valores Ajustados
+
+```{r}
+# Gráfico de Resíduos vs Valores Ajustados 
+plot(fitted(modelo), residuals(modelo),      
+     xlab = "Valores ajustados",   
+     ylab = "Resíduos",       
+     main = "Resíduos vs Ajustados")  
+abline(h = 0)
+```
+
+Esse gráfico de Resíduos vs. Valores Ajustados serve para verificar se o modelo está bem ajustado e se os pressupostos da análise estão sendo atendidos.
+
+Observando o gráfico, os resíduos parecem estar dispersos de forma relativamente aleatória ao redor da linha zero, sem um padrão bem definido (como curva ou funil). Isso é um bom sinal, pois indica que:
+
+-   Não há evidência forte de não linearidade (o modelo parece adequado na forma).
+
+-   A variância dos erros é aproximadamente constante (homocedasticidade), já que não há abertura em forma de cone.
+
+O modelo parece bem ajustado no geral, atendendo aos principais pressupostos.
+
+### QQ-plot dos Resíduos
+
+```{r}
+# QQ-plot dos Resíduos 
+qqnorm(residuals(modelo),       
+       main = "QQ-plot dos resíduos") 
+qqline(residuals(modelo))
+```
+
+O QQ-plot dos resíduos serve para verificar se os resíduos seguem uma distribuição normal.
+
+Onde pela imagem plotada do gráfico observa-se que a maioria dos pontos está bem próxima da linha reta, principalmente na parte central do gráfico. Isso indica que os resíduos estão aproximadamente seguindo uma distribuição normal, que é um dos pressupostos importantes do modelo.
+
+Nas extremidades, dá pra notar um pequeno desvio ccom alguns pontos ficam um pouco afastados da linha. Isso é comum e, nesse caso, não parece ser algo muito forte a ponto de comprometer a análise.
+
+# b) Análise de Variância
+
+As hipóteses coms os dados foram criadas no começo da questão, vamos agora construir a tabela ANOVA para saber se existe diferença significativa entre os tratamentos e se os efeitos de linha e coluna.
+
+```{r}
+# Tabela ANOVA
+modelo <- aov(y ~ linha + coluna + tratamento, data = dados)
+summary(modelo)
+```
+
+A análise de variância foi realizada com o objetivo de verificar se há diferença entre os tratamentos e se os efeitos de linha e coluna influenciam a variável resposta. Observando os resultados, nota-se que o fator tratamento apresentou p-valor de 0,025, sendo menor que 0,05, o que indica que há diferença significativa entre os tratamentos. Dessa forma, rejeita-se a hipótese nula, concluindo que os tratamentos exercem efeito significativo sobre a variável analisada.
+
+Além disso, o fator coluna (p = 0,005) também foi significativo, indicando que influencia de forma relevante a variável resposta. Por outro lado, o fator linha (p = 0,717) não foi significativo, evidenciando que não exerce influência importante sobre a variável.
+
+Assim, de maneira geral, conclui-se que os tratamentos e as colunas apresentam efeito significativo ao nível de 5% de significância, enquanto o efeito de linhas não é significativo.
+
+## Analisando os pressupostos da ANOVA
+
+### Teste de Normalidade (Shapiro-Wilk)
+
+```{r}
+shapiro.test(residuos)
+```
+
+O teste de Shapiro-Wilk foi utilizado para verificar se os resíduos seguem uma distribuição normal. O valor de p obtido foi 0,301, que é maior que 0,05.
+
+Isso indica que não há evidências para rejeitar a normalidade dos resíduos e os resíduos podem ser considerados aproximadamente normais.
+
+De forma geral, esse resultado sugere que a suposição de normalidade do modelo está sendo atendida, o que reforça a confiabilidade da análise realizada.
+
+### Teste de Homogeneidade (Bartlett)
+
+```{r}
+# Teste de Bartlett para tratamentos
+bartlett.test(y ~ tratamento, data = dados) 
+
+# Teste de Bartlett para linhas
+bartlett.test(y ~ linha, data = dados) 
+
+# Teste de Bartlett para colunas
+bartlett.test(y ~ coluna, data = dados)
+```
+
+O teste de Bartlett foi aplicado para verificar se as variâncias são iguais entre os tratamentos, colunas e linhas. O p-valor obtido foi por todos, é maior que 0,05, sendo o p-valor dos tratamentos 0,4231, o p-valor das linhas 0,1409 e o p-valor da coluna 0,2175.
+
+Isso indica que não há evidências para rejeitar as hipóteses de homogeneidade de variâncias. Ou seja, as variâncias entre os tratamentos, colunas e linhas podem ser consideradas iguais.
+
+### Teste de Independência dos Resíduos (Dubin-Watson)
+
+```{r}
+library(car)  
+durbinWatsonTest(modelo)
+```
+
+A análise de autocorrelação dos resíduos, por meio do teste de Durbin-Watson, apresentou estatística D-W igual a 1,629 e p-valor de 0,198. Como o p-valor é maior que 0,05, não se rejeita a hipótese nula de ausência de autocorrelação.
+
+Além disso, o valor da autocorrelação no lag 1 (0,0106) é muito próximo de zero, reforçando a evidência de independência entre os resíduos.
+
+Dessa forma, conclui-se que não há indícios de autocorrelação significativa, indicando que o pressuposto de independência dos erros é atendido.
+
+### Teste de Tukey para Tratamentos
+
+```{r}
+# Tukey para tratamentos 
+TukeyHSD(modelo, "tratamento")
+```
+
+O teste de Tukey, ao nível de 5% de significância, evidenciou diferenças estatisticamente significativas apenas nas comparações entre os tratamentos C-A (p = 0,0336) e C-B (p = 0,0310). Esses resultados indicam que o tratamento C apresenta média significativamente inferior às dos tratamentos A e B.
+
+Por outro lado, as demais comparações não foram significativas (p \> 0,05), o que sugere que não há diferenças estatísticas entre esses pares de tratamentos.
+
+Assim, conclui-se que o tratamento C se destaca por diferir dos tratamentos A e B, enquanto os demais tratamentos apresentam comportamento semelhante entre si ao nível de 5% de significância.
+
+### Teste de Tukey para Linhas
+
+```{r}
+# Tukey para linhas 
+TukeyHSD(modelo, "linha")
+```
+
+O teste de Tukey para o fator linha, ao nível de 5% de significância, indicou que nenhuma das comparações foi significativa (todos os p-valores \> 0,05).
+
+Isso mostra que não há diferença estatística entre as linhas, ou seja, elas apresentam comportamento semelhante em relação à variável resposta.
+
+Assim, conclui-se que o fator linha não exerce influência significativa, corroborando o resultado obtido na ANOVA.Teste de Tukey para Colunas
+
+### Teste de Tukey para colunas
+
+```{r}
+# Tukey para colunas
+TukeyHSD(modelo, "coluna")
+```
+
+O teste de Tukey para o fator coluna, ao nível de 5% de significância, indicou a existência de diferenças estatisticamente significativas entre algumas colunas.
+
+As comparações 2-1 (p = 0,0131) e 4-1 (p = 0,0159) mostram que as colunas 2 e 4 apresentam médias significativamente menores que a coluna 1. Além disso, a comparação 3-2 (p = 0,0218) indica que a coluna 3 possui média superior à coluna 2, enquanto a comparação 4-3 (p = 0,0268) revela que a coluna 4 apresenta média inferior à coluna 3.
+
+Por outro lado, as comparações 3-1 e 4-2 não foram significativas (p \> 0,05), indicando ausência de diferença entre esses pares.
+
+Assim, conclui-se que o fator coluna apresenta diferenças relevantes entre alguns níveis, confirmando sua influência significativa sobre a variável resposta.
+
+# c) Teste de Scheffé
+
+```{r}
+# Médias por tratamento
+medias <- tapply(dados$y, dados$tratamento, mean);medias
+
+# Substituindo
+A_bar <- 1.46375
+B_bar <- 1.47125
+C_bar <- 1.06750
+D_bar <- 1.33875
+
+# Vetor de médias
+m <- c(A = A_bar, B = B_bar, C = C_bar, D = D_bar)
+
+# Coeficientes do contraste: (A + B + D)/3 - C
+c <- c(A = 1/3, B = 1/3, C = -1, D = 1/3)
+
+# Estimativa do contraste
+psi_hat <- sum(c * m)
+
+# Parâmetros
+QM_erro <- 0.02160                      # vindo da ANOVA
+r <- 4
+I <- 4
+gl_trat <- 3
+gl_erro <- 6
+alpha <- 0.05
+
+# Soma dos coeficientes ao quadrado
+sum_c2 <- sum(c^2)
+
+# Variância do contraste
+var_psi <- QM_erro * sum_c2 / r
+
+# Valor crítico F
+F_crit <- qf(1 - alpha, gl_trat, gl_erro)
+
+# Estatística de Scheffé (limite crítico)
+S <- sqrt((I - 1) * var_psi * F_crit)
+
+# Resultados
+psi_hat
+var_psi
+F_crit
+S
+
+# Decisão
+if(abs(psi_hat) > S){
+  print("Contraste significativo (rejeita H0)")
+} else {
+  print("Contraste não significativo")
+}
+```
+
+O contraste considerado é: $\Psi =  \frac{\mu_A + \mu_B + \mu_D}{3} - \mu_C$
+
+Coeficientes: $C_A = C_B = C_D = \frac{1}{3}, \quad C_C = -1$
+
+Estimativa do contraste: $\hat{\Psi} = \sum_{i=1}^{4} c_i \bar{m}_i = \frac{1}{3}(1,46375+1,47125+1,33875)−1,06750 = 0{,}3571$
+
+Variância do contraste: $\text{Var}(\hat{\Psi}) = QM_{erro} \cdot \sum \frac{c_i^2}{r}$
+
+$\sum c_i^2 = 1^2 + 3\left(\frac{1}{3}\right)^2 = \frac{4}{3}$
+
+$\sum \frac{c_i^2}{r} = \frac{4/3}{4} = \frac{1}{3}$
+
+$\text{Var}(\hat{\Psi}) = 0,0216 \cdot \frac{1}{3} = 0{,}0072$
+
+Estatística de Scheffé: $S = \sqrt{(I - 1)\,\text{Var}(\hat{\Psi}) \cdot F_{(v_t, v_e; \alpha)}}$
+
+$S = \sqrt{(4 - 1)\cdot 0{,}0072 \cdot 4{,}76}$
+
+$S = \sqrt{0{,}1028} = 0{,}321$
+
+**Decisão**:
+
+$\hat{\Psi} = 0,3571 > 0,321 = S$
+
+**Conclusão:**
+
+Rejeita-se $H_0$. Há evidência, ao nível de 5% de significância, de que a média dos tratamentos A, B e D difere significativamente da média do tratamento C.
+
+# **Questão 3**
+
+## Contextualização do problema 3
+
+A produção de grãos de milheto é um aspecto importante para a agricultura, pois está relacionada ao desempenho produtivo das culturas e à eficiência do manejo adotado no campo. Entre os fatores que podem influenciar essa produção, destaca-se o espaçamento entre plantas, uma vez que diferentes espaçamentos podem afetar a competição por luz, água e nutrientes, refletindo diretamente no rendimento final da cultura.
+
+Com o objetivo de avaliar se o espaçamento entre plantas influencia a produção de grãos de milheto, foi conduzido um experimento considerando cinco espaçamentos diferentes entre plantas:\
+A = 2", B = 4", C = 6", D = 8" e E = 10".
+
+O experimento foi realizado em uma área experimental onde podem existir variações naturais que afetam os resultados, como diferenças entre lotes de matéria-prima utilizados e também possíveis variações associadas aos operadores responsáveis pelas parcelas. Para controlar essas fontes de variabilidade, adotou-se o delineamento em Quadrado Latino 5 × 5, no qual o experimento foi organizado em linhas e colunas.
+
+Nesse delineamento, cada tratamento (espaçamento entre plantas) aparece exatamente uma vez em cada linha e uma vez em cada coluna, permitindo controlar simultaneamente duas fontes de variação que não são de interesse principal do estudo.
+
+A variável analisada foi a produção de grãos de milheto, expressa em quilogramas por parcela, obtida em cada unidade experimental.
+
+A utilização do delineamento em Quadrado Latino tem como objetivo reduzir a influência das variações existentes no experimento, garantindo que as diferenças observadas estejam associadas principalmente aos espaçamentos entre plantas avaliados.
+
+### Hipóteses
+
+**Tratamentos (espaçamentos):**
+
+$$ \begin{cases} H_0: \tau_A = \tau_B =\tau_C = \tau_D = \tau_E = 0 \\ H_{1}: \tau_i \neq \tau_{i'}, \text{Pelo menos um espaçamento difere}\end{cases} $$
+
+**Linhas (lotes de matéria-prima):**
+
+$$ \begin{cases} H_0: \gamma_1 = \gamma_2 = \gamma_3 = \gamma_4 = \gamma_5 \\ H_{1}: \gamma_j \neq \gamma_{j'}, \text{existe diferença entre os lotes}\end{cases} $$
+
+**Colunas (operadores):**
+
+$$ \begin{cases} H_0: \beta_1 = \beta_2 = \beta_3 =\beta_4 = \beta_5 \\ H_{1}: \beta_j \neq \beta_{j'}, \text{existe diferença entre os operadores}\end{cases} $$
+
+# Dados
+
+![](images/clipboard-1956539733.png)
+
+```{r}
+# Dados do experimento
+linha <- factor(rep(paste0("L", 1:5), each = 5))
+coluna <- factor(rep(paste0("C", 1:5), times = 5))
+
+tratamento <- factor(c(
+  "B","E","A","C","D",
+  "D","A","E","B","C",
+  "E","B","C","D","A",
+  "A","C","D","E","B",
+  "C","D","B","A","E"
+))
+
+producao <- c(
+  257,220,279,287,202,
+  245,283,235,280,260,
+  172,252,280,246,250,
+  203,204,227,183,259,
+  231,271,266,334,328
+)
+
+dados <- data.frame(linha, coluna, tratamento, producao)
+```
+
+# a) Estimação dos parâmetros e dos resíduos do modelo
+
+## Modelo estatístico
+
+No delineamento em Quadrado Latino, o modelo é:
+
+$$
+Y_{ijk} = \mu + L_i + C_j + T_k + \varepsilon_{ij(k)}
+$$
+
+Onde:
+
+-   $L_i$​: efeito das linhas
+
+-   $C_j$: efeito das colunas
+
+-   $T_k$​: efeito dos tratamentos (espaçamento A, B, C, D, E)
+
+-   $\varepsilon_{ij(k)}$​: erro aleatório
+
+**Tabela ANOVA**
+
+```{r}
+modelo <- aov(producao ~ linha + coluna + tratamento, data = dados)
+summary(modelo)
+```
+
+A análise de variância realizada para o delineamento em quadrado latino 5×5 mostrou que não houve efeito significativo dos tratamentos (espaçamentos A, B, C, D e E) sobre a produção de grãos de milheto, ao nível de 5% de significância (p = 0,2850).
+
+Também não foi observado efeito significativo para as colunas (operadores) (p = 0,2758), indicando que estes não influenciaram os resultados.
+
+Por outro lado, o efeito de linhas (lotes) apresentou significância marginal (p = 0,0516), sendo significativo apenas ao nível de 10%, o que sugere uma possível influência dos lotes na produção.
+
+Dessa forma, conclui-se que as diferenças observadas na produção não podem ser atribuídas aos tratamentos, mas possivelmente a variações entre os lotes ou à variabilidade experimental.
+
+### Resíduos
+
+```{r}
+# Resíduos 
+residuos <- residuals(modelo) ; residuos 
+```
+
+Os resíduos apresentaram distribuição aproximadamente centrada em zero, com valores positivos e negativos bem distribuídos, indicando ausência de tendência sistemática no modelo.
+
+Apesar disso, observou-se certa variabilidade, com alguns resíduos de maior magnitude, como 54,92 e -44,68, sugerindo possíveis outliers. No entanto, esses valores são compatíveis com a variabilidade experimental observada nos dados.
+
+De modo geral, os resíduos não indicam violações graves dos pressupostos do modelo, sugerindo que o ajuste é adequado.
+
+### Valores Ajustados
+
+```{r}
+# Valores ajustados
+ajustados <- fitted(modelo)  ; ajustados
+```
+
+Os valores ajustados apresentaram comportamento coerente com os dados observados, variando entre 188,88 e 321,48, dentro da faixa dos valores reais. De modo geral, as estimativas do modelo foram próximas das observações, indicando bom ajuste.
+
+Apesar disso, algumas diferenças mais acentuadas foram observadas, refletidas em resíduos de maior magnitude, o que evidencia a presença de variabilidade experimental não explicada pelo modelo.
+
+Ainda assim, não foram identificados padrões inconsistentes nos valores ajustados, sugerindo que o modelo descreve adequadamente os dados.
+
+### Gráfico de Resíduos vs Valores Ajustados:
+
+```{r}
+# Gráfico de Resíduos vs Valores Ajustados 
+plot(ajustados, residuos, 
+     xlab = "Valores ajustados",    
+     ylab = "Resíduos",  
+     main = "Resíduos vs Ajustados") 
+abline(h = 0)
+```
+
+O gráfico de resíduos versus valores ajustados mostra que os pontos estão distribuídos aleatoriamente em torno da linha zero, sem a presença de padrões definidos. A variabilidade dos resíduos se mantém aproximadamente constante ao longo dos valores ajustados, indicando homocedasticidade.
+
+Embora existam alguns resíduos de maior magnitude, eles não apresentam estrutura sistemática. Dessa forma, não há evidências de violação dos pressupostos do modelo, indicando que o ajuste é adequado.
+
+### Resíduos Padronizados:
+
+```{r}
+# Resíduos
+residuos <- residuals(modelo) 
+
+# Desvio padrão dos resíduos 
+QMRes <- 1056                               
+
+# Resíduos padronizados 
+residuos_padronizados <- residuos / sqrt(QMRes)
+
+# Mostrar resultados 
+residuos_padronizados
+```
+
+Os resíduos padronizados apresentaram valores entre -1,37 e 1,69, estando todos dentro do intervalo de -2 a +2. Isso indica que não há observações discrepantes ou outliers.
+
+Além disso, não se percebe nenhum padrão claro nesses resíduos, o que indica que eles estão distribuídos de forma aleatória. Isso é um bom sinal, pois mostra que o modelo conseguiu captar bem a estrutura dos dados.
+
+De forma geral, os resultados indicam que os pressupostos da ANOVA estão sendo atendidos e que o modelo pode ser considerado adequado e confiável para a análise.
+
+**QQ-plot dos Resíduos:**
+
+```{r}
+# QQ-plot dos Resíduos  
+qqnorm(residuals(modelo),   
+       main = "QQ-plot dos resíduos") 
+qqline(residuals(modelo))
+```
+
+O QQ-plot dos resíduos serve para verificar se os resíduos seguem uma distribuição normal.
+
+Onde pela imagem plotada do gráfico observa-se que a maioria dos pontos está bem próxima da linha reta, principalmente na parte central do gráfico. Isso indica que os resíduos estão aproximadamente seguindo uma distribuição normal, que é um dos pressupostos importantes do modelo.
+
+Na extremidade superior, dá pra notar um pequeno desvio com um ponto um pouco afastados da linha. Isso é comum e, nesse caso, não parece ser algo muito forte a ponto de comprometer a análise.
+
+# b) Análise exploratoria dos dados
+
+```{r}
+## Estatísticas descritivas 
+# Média por tratamento 
+tapply(dados$producao, dados$tratamento, mean)
+
+# Média por linhas
+tapply(dados$producao, dados$linha, mean)
+
+# Média por colunas
+tapply(dados$producao, dados$coluna, mean)
+
+# Resumo geral 
+summary(dados) 
+
+# Desvio padrão por tratamento 
+tapply(dados$producao, dados$tratamento, sd)   
+```
+
+Ao analisar os resultados, observa-se que as médias de produção variaram entre os tratamentos, com o espaçamento A apresentando a maior média (269,8) e o espaçamento E a menor (227,6). Os demais tratamentos apresentaram valores intermediários (B = 262,8; C = 252,4; D = 238,2), sugerindo, à primeira vista, uma possível diferença entre eles.
+
+Entretanto, essa diferença não se confirmou estatisticamente. A análise de variância indicou que o efeito dos tratamentos não foi significativo (p = 0,2850), mostrando que essas variações podem ter ocorrido ao acaso.
+
+Além disso, foi observada uma variabilidade considerável nos dados, com desvios padrão relativamente altos, especialmente nos tratamentos A (48,05) e E (61,79), o que contribui para dificultar a identificação de diferenças reais.
+
+As médias das linhas variaram de 215,2 a 286,0, com valor de p = 0,0516, indicando uma leve influência dos lotes. Já as colunas apresentaram médias entre 221,6 e 266,0, sem efeito significativo (p = 0,2758).
+
+De forma geral, conclui-se que, apesar das diferenças observadas nas médias, não há evidências estatísticas de que os espaçamentos influenciem a produção, sendo as variações atribuídas principalmente à variabilidade experimental.
+
+### BoxPlot dos dados
+
+```{r}
+# Boxplot por tratamento
+boxplot(producao ~ tratamento, data = dados,  
+        main = "Boxplot por Tratamento",        
+        xlab = "Tratamentos",        
+        ylab = "Resposta (Produção)")
+```
+
+O boxplot por tratamento observa-se que os tratamentos A e B apresentaram maiores medianas de produção. O tratamento B mostrou menor dispersão dos dados, indicando maior estabilidade. O tratamento E apresentou a menor mediana e maior variabilidade, sugerindo menor desempenho produtivo em comparação aos demais tratamentos.
+
+```{r}
+boxplot(producao ~ linha, data = dados,  
+        main = "Boxplot por linha",        
+        xlab = "Linhas",        
+        ylab = "Resposta (Produção)")
+```
+
+O boxplot por linha mostra que as linhas L2 e L5 apresentaram maiores medianas de produção. A linha L2 exibiu menor dispersão dos dados, indicando maior estabilidade. Por outro lado, a linha L4 apresentou a menor mediana, enquanto a L5 demonstrou maior variabilidade, sugerindo maior oscilação na produção em comparação às demais linhas.
+
+```{r}
+boxplot(producao ~ coluna, data = dados,  
+        main = "Boxplot por coluna",        
+        xlab = "Colunas",        
+        ylab = "Resposta (Produção)")
+```
+
+O boxplot por coluna mostra que as colunas C3 e C4 apresentaram maiores medianas de produção. A coluna C3 exibiu menor dispersão dos dados, indicando maior estabilidade. Por outro lado, a coluna C1 apresentou a menor mediana, enquanto a coluna C4 demonstrou maior variabilidade, sugerindo maior oscilação na produção em comparação às demais colunas.
+
+# **Questão 4**
+
+## Contextualização do problema 4
+
+A avaliação da dureza de materiais metálicos, como as ligas de alumínio, é fundamental na engenharia de materiais, pois essa propriedade está diretamente relacionada à resistência ao desgaste, à deformação e à durabilidade do material em aplicações industriais.
+
+Entre os fatores que podem influenciar os valores de dureza obtidos em ensaios experimentais, destacam-se não apenas o tipo de liga analisada, mas também possíveis variações associadas aos equipamentos utilizados no ensaio e aos operadores responsáveis pelas medições. Essas fontes de variação podem interferir nos resultados e dificultar a identificação do real efeito do material.
+
+Com o objetivo de avaliar se existem diferenças na dureza entre cinco ligas de alumínio distintas (A, B, C, D e E), foi conduzido um experimento considerando essas ligas como tratamentos de interesse.
+
+O experimento foi realizado utilizando diferentes prensas (linhas) e diferentes operadores (colunas), os quais podem introduzir variabilidade nos resultados. Para controlar essas duas fontes de variação, adotou-se o delineamento em Quadrado Latino 5 × 5.
+
+Nesse delineamento, cada liga aparece exatamente uma vez em cada linha e uma vez em cada coluna, permitindo controlar simultaneamente os efeitos das prensas e dos operadores, isolando de forma mais precisa o efeito das ligas sobre a dureza medida.
+
+A variável analisada foi a dureza Brinell, obtida em cada unidade experimental.
+
+A utilização do delineamento em Quadrado Latino tem como principal objetivo reduzir a influência de variações externas ao fator de interesse, garantindo que as diferenças observadas nos resultados estejam associadas, principalmente, às ligas de alumínio avaliadas.
+
+### Hipóteses
+
+**Tratamentos (ligas):**
+
+$$ \begin{cases} H_0: \tau_A = \tau_B =\tau_C = \tau_D = \tau_E = 0 \\ H_{1}: \tau_i \neq \tau_{i'}, \text{Pelo menos um tratamento difere}\end{cases} $$
+
+**Linhas (prensas):**
+
+$$ \begin{cases} H_0: \gamma_1 = \gamma_2 = \gamma_3 = \gamma_4 = \gamma_5 \\ H_{1}: \gamma_j \neq \gamma_{j'}, \text{existe diferença entre os lotes}\end{cases} $$
+
+**Colunas (operadores):**
+
+$$ \begin{cases} H_0: \beta_1 = \beta_2 = \beta_3 =\beta_4 = \beta_5 \\ H_{1}: \beta_j \neq \beta_{j'}, \text{existe diferença entre os operadores}\end{cases} $$
+
+# Dados
+
+![](images/clipboard-2307512500.png)
+
+# a)​ Estimção dos parâmetros e dos resíduos do modelo
+
+```{r}
+# Fatores
+linha <- factor(rep(1:5, each = 5))      # Prensas (linhas)
+coluna <- factor(rep(1:5, times = 5))    # Operadores (colunas)
+
+# Tratamentos (ligas)
+trat <- factor(c(
+  "A","B","C","D","E",
+  "B","C","D","E","A",
+  "C","D","E","A","B",
+  "D","E","A","B","C",
+  "E","A","B","C","D"
+))
+
+# Valores de dureza
+y <- c(
+  75,70,69,74,74,
+  67,74,80,77,86,
+  68,88,71,77,73,
+  76,79,76,70,79,
+  72,80,68,72,81
+)
+
+# Data frame
+dados <- data.frame(linha, coluna, trat, y)
+```
+
+```{r, include=FALSE}
+modelo <- aov(y ~ linha + coluna + trat, data = dados)
+summary(modelo)
+```
+
+## Resíduos
+
+```{r}
+residuos <- residuals(modelo)
+residuos
+```
+
+Os resíduos obtidos apresentam valores distribuídos tanto positivos quanto negativos, com magnitudes relativamente pequenas e centradas em torno de zero. Isso indica que o modelo ajustado foi capaz de explicar bem a variação dos dados, não havendo tendência sistemática de superestimação ou subestimação dos valores observados.
+
+Além disso, não se observam resíduos extremamente elevados (outliers) que possam comprometer a análise, embora exista um valor um pouco mais alto (como o 4,68), que ainda assim não se mostra suficientemente discrepante para indicar problema sério no ajuste.
+
+De forma geral, os resíduos apresentam comportamento aleatório e equilibrado, sugerindo que o modelo é adequado e que as suposições da análise de variância não foram violadas de maneira relevante.
+
+## Valores Ajustados
+
+```{r}
+# Valores Ajustados
+ajustados <- fitted(modelo) ; ajustados
+```
+
+Os valores ajustados representam as estimativas da variável resposta (dureza) obtidas a partir do modelo, considerando os efeitos de linhas, colunas e tratamentos. Observa-se que esses valores estão próximos da faixa dos dados observados, variando de aproximadamente 66,92 a 84,12, o que indica coerência com os resultados experimentais.
+
+De modo geral, os valores ajustados não apresentam variações abruptas ou incoerentes, sugerindo que o modelo conseguiu captar adequadamente o comportamento dos dados. Além disso, quando analisados em conjunto com os resíduos (que são relativamente pequenos), percebe-se que há boa concordância entre os valores observados e os estimados.
+
+Assim, pode-se concluir que o modelo apresenta um bom ajuste aos dados, sendo adequado para descrever a variabilidade da dureza em função dos fatores analisados.
+
+## Resíduos Padronizados
+
+```{r}
+# Resíduos
+residuos <- residuals(modelo) 
+
+# Desvio padrão dos resíduos 
+QMRes <- 6.64                                      
+
+# Resíduos padronizados 
+residuos_padronizados <- residuos / sqrt(QMRes)
+
+# Mostrar resultados
+residuos_padronizados
+```
+
+Os resíduos padronizados apresentaram valores entre -1,29 e 1,82, estando todos dentro do intervalo de -2 a +2. Isso indica que não há observações discrepantes ou outliers.
+
+Além disso, não se percebe nenhum padrão claro nesses resíduos, o que indica que eles estão distribuídos de forma aleatória. Isso é um bom sinal, pois mostra que o modelo conseguiu captar bem a estrutura dos dados.
+
+De forma geral, os resultados indicam que os pressupostos da ANOVA estão sendo atendidos e que o modelo pode ser considerado adequado e confiável para a análise.
+
+# b) Análise de Variância (ANOVA)
+
+```{r}
+modelo <- aov(y ~ linha + coluna + trat, data = dados)
+summary(modelo)
+```
+
+A análise de variância realizada para o delineamento em quadrado latino 5×5 mostrou que houve efeito significativo dos tratamentos (ligas A, B, C, D e E) sobre a dureza Brinell, ao nível de 5% de significância (p = 0,000189), indicando que pelo menos uma liga difere das demais quanto à dureza.
+
+Também foi observado efeito significativo para as colunas (operadores) (p = 0,002665), evidenciando que os operadores influenciaram os resultados obtidos no experimento.
+
+Por outro lado, não foi observado efeito significativo para as linhas (prensas) (p = 0,1397), indicando que esse fator não teve influência relevante sobre os valores de dureza.
+
+Dessa forma, conclui-se que as diferenças observadas na dureza estão associadas principalmente aos tratamentos (ligas de alumínio), embora exista também influência dos operadores, enquanto as prensas não contribuíram significativamente para a variabilidade dos resultados.
+
+# c) Suposições de normalidade e homogeneidade de variâncias através de análise gráfica
+
+### Normalidade dos dados pelo QQ-Plot
+
+```{r}
+qqnorm(residuos)
+qqline(residuos)
+```
+
+A verificação da suposição de normalidade dos resíduos foi realizada por meio do gráfico Q-Q (quantil-quantil). Observa-se que a maior parte dos pontos está aproximadamente alinhada à reta de referência, indicando que os resíduos seguem, de forma geral, uma distribuição aproximadamente normal.
+
+Entretanto, nota-se um leve afastamento dos pontos nas extremidades (caudas), especialmente nos valores mais altos, o que pode indicar pequenas desvios da normalidade. Apesar disso, tais desvios não são acentuados.
+
+Dessa forma, conclui-se que a suposição de normalidade dos resíduos é razoavelmente atendida, não havendo evidências fortes que comprometam a validade da análise de variância realizada.
+
+Fazendo o teste de Shapiro-Wilk para confirmar se existe noramlidade:
+
+```{r}
+shapiro.test(residuos)
+```
+
+O teste de Shapiro-Wilk foi utilizado para verificar se os resíduos seguem uma distribuição normal. O valor de p obtido foi 0,3604, que é maior que 0,05.
+
+Isso indica que não há evidências para rejeitar a normalidade dos resíduos e os resíduos podem ser considerados aproximadamente normais.
+
+### homogeneidade dos dados pelo gráfico de Resíduos vs Valores Ajustados
+
+```{r}
+plot(fitted(modelo), residuos)
+abline(h = 0)
+```
+
+A verificação da suposição de homogeneidade das variâncias foi realizada por meio do gráfico de resíduos em função dos valores ajustados. Observa-se que os resíduos estão distribuídos de forma relativamente aleatória em torno da linha horizontal zero, sem a presença de padrões claros, como formato de funil ou tendência sistemática.
+
+Além disso, a dispersão dos resíduos se mantém aproximadamente constante ao longo dos valores ajustados, indicando que a variabilidade dos erros não aumenta nem diminui de forma relevante.
+
+Dessa forma, conclui-se que a suposição de homogeneidade das variâncias é atendida, não havendo indícios de heterocedasticidade que comprometam a validade da análise realizada.
+
+Fazendo o teste de Bartlett para confirmar se existe homogeneidade:
+
+```{r}
+# Teste de Bartlett para tratamentos
+bartlett.test(y ~ trat, data = dados) 
+
+# Teste de Bartlett para linhas
+bartlett.test(y ~ linha, data = dados) 
+
+# Teste de Bartlett para colunas
+bartlett.test(y ~ coluna, data = dados)
+```
+
+O teste de Bartlett foi aplicado para verificar se as variâncias são iguais entre os tratamentos, colunas e linhas. O p-valor obtido foi por todos, é maior que 0,05, sendo o p-valor dos tratamentos 0,6064, o p-valor das linhas 0,2953 e o p-valor da coluna 0,6564.
+
+Isso indica que não há evidências para rejeitar as hipóteses de homogeneidade de variâncias. Ou seja, as variâncias entre os tratamentos, colunas e linhas podem ser consideradas iguais.
+
+# d) Teste de Tukey
+
+### Teste de Tukey para Tratamentos
+
+```{r}
+# Tukey para tratamentos
+TukeyHSD(modelo, "trat")
+```
+
+O teste de Tukey mostrou que existem diferenças importantes entre as ligas quanto à dureza. De modo geral, a liga D se destacou por apresentar valores mais altos, sendo significativamente superior às ligas B e C, além de também diferir da liga E. Por outro lado, a liga B apresentou os menores valores de dureza, ficando abaixo de A e D. Já a liga A apresentou comportamento semelhante ao da liga D, sem diferença significativa entre elas. As demais ligas ficaram em uma posição intermediária, sem diferenças marcantes entre si. Assim, pode-se dizer que a liga D apresenta o melhor desempenho, enquanto a liga B apresenta o pior.
+
+### Teste de Tukey para Linhas
+
+```{r}
+# Tukey para linhas  
+TukeyHSD(modelo, "linha")
+```
+
+O teste de Tukey aplicado às linhas (prensas) mostrou que não há diferenças significativas entre elas ao nível de 5% de significância, já que todos os valores de p são maiores que 0,05.
+
+Apesar de pequenas variações nas médias entre algumas prensas, essas diferenças não são estatisticamente relevantes, indicando que o tipo de prensa utilizado não influenciou de forma significativa os valores de dureza observados no experimento.
+
+Assim, pode-se concluir que as prensas apresentaram comportamento semelhante, reforçando o resultado obtido na ANOVA de que esse fator não teve impacto significativo sobre a variável resposta.
+
+### Teste de Tukey para Colunas
+
+```{r}
+# Tukey para colunas 
+TukeyHSD(modelo, "coluna")
+```
+
+O teste de Tukey aplicado às colunas (operadores) indicou que existem algumas diferenças significativas entre eles quanto aos valores de dureza obtidos. Observa-se que o operador 2 apresentou resultados significativamente maiores que o operador 1, assim como o operador 5 também apresentou valores superiores ao operador 1. Além disso, o operador 2 diferiu do operador 3, e o operador 5 também apresentou diferença em relação ao operador 3.
+
+Por outro lado, nem todas as comparações foram significativas, indicando que alguns operadores apresentaram resultados semelhantes entre si.
+
+De forma geral, conclui-se que houve influência dos operadores nos resultados do experimento, o que reforça o resultado da ANOVA e indica que esse fator contribuiu para a variabilidade observada nos valores de dureza.
+
+# **Questão 5**
+
+## Contextualização do problema 5
+
+A avaliação do tempo de resposta de sensores eletrônicos é essencial na indústria de componentes, uma vez que essa característica está diretamente relacionada à eficiência, precisão e confiabilidade dos sistemas em que esses dispositivos são aplicados.
+
+Entretanto, os valores observados em ensaios experimentais podem ser influenciados não apenas pelo tipo de sensor utilizado, mas também por fatores externos, como as condições físicas das bancadas de teste e variações ambientais ao longo do dia, especialmente temperatura. Essas fontes de variação podem introduzir vieses nos resultados, dificultando a identificação do real desempenho dos sensores.
+
+Com o objetivo de verificar se existem diferenças no tempo de resposta entre quatro tipos de sensores (A, B, C e D), foi conduzido um experimento considerando esses sensores como tratamentos de interesse.
+
+O experimento foi realizado em diferentes bancadas de teste (linhas) e em diferentes períodos do dia (colunas), fatores que podem influenciar os resultados. Para controlar simultaneamente essas duas fontes de variação, adotou-se o delineamento em Quadrado Latino 4 × 4.
+
+Nesse delineamento, cada sensor aparece exatamente uma vez em cada bancada e em cada período, permitindo isolar de forma mais precisa o efeito dos sensores sobre o tempo de resposta.
+
+A variável analisada foi o tempo de resposta, medido em milissegundos, para cada combinação de bancada, período e sensor.
+
+A utilização do delineamento em Quadrado Latino tem como principal objetivo reduzir a influência de fatores externos ao tratamento de interesse, garantindo que as diferenças observadas estejam associadas, principalmente, ao desempenho dos sensores avaliados.
+
+### Hipóteses
+
+**Tratamentos (ligas):**
+
+$$ \begin{cases} H_0: \tau_A = \tau_B =\tau_C = \tau_D = 0 \\ H_{1}: \tau_i \neq \tau_{i'}, \text{Pelo menos um tratamento difere}\end{cases} $$
+
+**Linhas (prensas):**
+
+$$ \begin{cases} H_0: \gamma_1 = \gamma_2 = \gamma_3 = \gamma_4  \\ H_{1}: \gamma_j \neq \gamma_{j'}, \text{existe diferença entre os lotes}\end{cases} $$
+
+**Colunas (operadores):**
+
+$$ \begin{cases} H_0: \beta_1 = \beta_2 = \beta_3 =\beta_4  \\ H_{1}: \beta_j \neq \beta_{j'}, \text{existe diferença entre os operadores}\end{cases} $$
+
+# Dados
+
+![](images/clipboard-1089175241.png)
+
+```{r}
+# Fatores
+bancada <- factor(rep(c("B1","B2","B3","B4"), each = 4))
+periodo <- factor(rep(c("Per1","Per2","Per3","Per4"), times = 4))
+
+# Tratamentos (sensores)
+sensor <- factor(c(
+  "B","D","C","A",
+  "C","A","D","B",
+  "A","C","B","D",
+  "D","B","A","C"
+))
+
+# Resposta (tempo em ms)
+tempo <- c(
+  10.2, 8.5, 9.4, 9.1,
+  9.3, 8.2, 9.1, 8.7,
+  10.5, 5.6, 10.3, 8.2,
+  9.8, 8.8, 10.2, 5.4
+)
+
+# Criando o data frame
+dados <- data.frame(bancada, periodo, sensor, tempo)
+
+# Modelo para o Quadrado Latino
+modelo <- aov(tempo ~ bancada + periodo + sensor, data = dados)
+
+# Somas de Quadrados da ANOVA
+anova_sq <- anova(modelo)
+
+# data.frame apenas com as Somas de Quadrados 
+somas_quadrados <- data.frame(
+  Fonte_de_Variacao = c("Bancadas (Linhas)", "Períodos (Colunas)", "Sensores (Tratamentos)", "Erro (Resíduo)"),
+  Soma_de_Quadrados_SQ = round(anova_sq$`Sum Sq`, 4)
+)
+
+# Adicionando a Soma de Quadrados Total
+sq_total <- sum(somas_quadrados$Soma_de_Quadrados_SQ)
+somas_quadrados <- rbind(somas_quadrados, c("Total", round(sq_total, 4)))
+
+
+print(somas_quadrados)
+```
+
+# a) Somas de Quadrados
+
+O experimento segue um delineamento em Quadrado Latino $4 \times 4$, com $N = 16$ observações e soma total $y_{...} = 141{,}3$.
+
+Fator de Correção
+
+$C = \frac{(y_{...})^2}{N} = \frac{(141{,}3)^2}{16} = 1247{,}8556$
+
+Soma de Quadrados Total
+
+$SQT = \sum y_{ijk}^2 - C$
+
+$\sum y_{ijk}^2 = 1281,3101$
+
+$SQT = 1281,3101 - 1247{,}8556 = 33,4545$
+
+Soma de Quadrados das Linhas (Bancadas)
+
+$SQL = \frac{1}{4}(37{,}2^2 + 35{,}3^2 + 34{,}6^2 + 34{,}2^2) - C$
+
+$SQL = 1249,1825 - 1247{,}8556 = 1,3269$
+
+Soma de Quadrados das Colunas (Períodos)
+
+$SQC = \frac{1}{4}(39{,}8^2 + 31{,}1^2 + 39{,}0^2 + 31{,}4^2) - C$
+
+$SQC = 1264{,}5525 - 1247{,}8556 = 16{,}6969$
+
+Soma de Quadrados dos Tratamentos (Sensores)
+
+Totais dos tratamentos: $A = 37{,}8,\quad B = 37{,}2,\quad C = 29{,}7,\quad D = 36{,}6$
+
+$SQ_{Trat} = \frac{1}{4}(37{,}8^2 + 37{,}2^2 + 29{,}7^2 + 36{,}6^2) - C$
+
+$SQ_{Trat} = 1259{,}3625 - 1247{,}8556 = 11{,}5069$
+
+Soma de Quadrados do Erro
+
+$SQE = SQT - SQL - SQC - SQ_{Trat}$
+
+$SQE = 33,4545 - 1,3269 - 16,6969 - 11,5069 = 3,9238$
+
+```{r}
+modelo <- aov(tempo ~ bancada + periodo + sensor, data = dados)
+summary(modelo)
+```
+
+# b) Erro padrão da média e o coeficiente de variação (CV) do experimento
+
+O quadrado médio do erro obtido na ANOVA foi $QM_{Erro} = 0{,}654$ e o número de repetições por tratamento foi $r = 4$.
+
+Erro padrão da média
+
+$EP = \sqrt{\frac{QM_{Erro}}{r}} = \sqrt{\frac{0{,}654}{4}} = \sqrt{0{,}1635} = 0{,}4043$
+
+Coeficiente de variação
+
+A média geral é: $\bar{y} = \frac{141{,}3}{16} = 8{,}83125$
+
+$CV = \frac{\sqrt{QM_{Erro}}}{\bar{y}} \times 100 = \frac{0{,}8087}{8{,}83125} \times 100 = 9{,}16\%$
+
+```{r}
+# Ajuste do modelo (caso ainda não tenha feito)
+modelo <- aov(tempo ~ bancada + periodo + sensor, data = dados)
+
+# Extraindo o QM do erro (residual)
+qm_erro <- summary(modelo)[[1]]["Residuals", "Mean Sq"]
+
+# Número de repetições (Quadrado Latino: t = 4)
+r <- 4
+
+# Média geral
+media_geral <- mean(dados$tempo)
+
+# Erro padrão da média (EPM)
+epm <- sqrt(qm_erro / r)
+
+# Coeficiente de variação (CV)
+cv <- (sqrt(qm_erro) / media_geral) * 100
+
+# Resultados
+epm
+cv
+```
+
+# c) Teste F para os fatores de bloqueio (Bancada e Período)
+
+```{r}
+# Ajuste do modelo
+modelo <- aov(tempo ~ bancada + periodo + sensor, data = dados)
+
+# Tabela ANOVA
+anova <- summary(modelo)[[1]]
+anova
+
+# Extraindo valores
+F_bancada <- anova["bancada", "F value"]
+p_bancada <- anova["bancada", "Pr(>F)"]
+
+F_periodo <- anova["periodo", "F value"]
+p_periodo <- anova["periodo", "Pr(>F)"]
+
+# Nível de significância
+alpha <- 0.05
+
+# Teste para bancada
+if(p_bancada < alpha){
+  cat("Bancadas: efeito significativo (bloqueio eficiente)\n")
+} else {
+  cat("Bancadas: não significativo (bloqueio não eficiente)\n")
+}
+
+# Teste para período
+if(p_periodo < alpha){
+  cat("Períodos: efeito significativo (bloqueio eficiente)\n")
+} else {
+  cat("Períodos: não significativo (bloqueio não eficiente)\n")
+}
+```
+
+Com base nos resultados da ANOVA ao nível de significância de 5%, obtêm-se as seguintes conclusões:
+
+-   **Bancadas:** não apresentaram efeito significativo (p = 0,59755 \> 0,05), indicando que não há evidências de diferenças entre as bancadas. Portanto, esse fator de bloqueio não foi eficiente para explicar a variabilidade dos dados, sugerindo que as bancadas são homogêneas.
+
+-   **Períodos:** apresentaram efeito significativo (p = 0,01395 \< 0,05), indicando que existem diferenças entre os períodos. Assim, esse fator de bloqueio foi eficiente, contribuindo para a redução da variabilidade experimental.
+
+-   **Sensores (tratamentos):** também apresentaram efeito significativo (p = 0,03234 \< 0,05), evidenciando que há diferenças no tempo de resposta entre os sensores avaliados.
+
+# d) Melhor sensor em termos de velocidade
+
+```{r}
+# Executando o Teste de Tukey para as médias dos sensores
+tukey<- TukeyHSD(modelo, "sensor")
+
+print("Teste de Tukey: Comparação de Tempo de Resposta")
+print(tukey)
+
+# Médias por sensor
+medias <- tapply(dados$tempo, dados$sensor, mean)
+print("Médias de Tempo de Resposta por Sensor ")
+print(sort(medias))
+
+# Variância por sensor
+variancias <- tapply(dados$tempo, dados$sensor, var);variancias
+print("Variância de Tempo de Resposta por Sensor ")
+print(sort(variancias))
+```
+
+Com base no teste de Tukey ao nível de 5% de significância, conclui-se que o sensor C apresenta o menor tempo médio de resposta (7,43 ms), diferindo significativamente dos sensores A e B, o que indica melhor desempenho em termos de rapidez.
+
+Por outro lado, os sensores A e B não diferem entre si, apresentando tempos de resposta estatisticamente equivalentes. O sensor D não apresenta diferença significativa em relação aos demais, posicionando-se de forma intermediária.
+
+Entretanto, ao considerar a variabilidade dos dados, observa-se que o sensor D apresentou a menor variância (0,5), indicando maior consistência e estabilidade nas medições. Em contrapartida, o sensor C apresentou a maior variabilidade, sugerindo menor uniformidade em seu desempenho.
+
+Assim, o sensor C é o mais eficiente em termos de rapidez, pois apresenta o menor tempo de resposta e diferença significativa em relação aos sensores A e B. No entanto, o sensor D se destaca pela maior estabilidade, enquanto os sensores A e B apresentam desempenho inferior e equivalente entre si.
+
+# **Questão 6**
+
+## Contextualização do problema 6
+
+O experimento foi realizado para avaliar o efeito de quatro tratamentos no controle de uma praga em plantações de soja: três inseticidas (A, B e C) e um controle sem aplicação (D). Foi utilizado um Quadrado Latino 4 × 4, permitindo que cada tratamento apareça exatamente uma vez em cada linha e coluna. Isso garante que a influência de fatores externos, como gradiente de infestação (linhas) e direção do vento no momento da aplicação (colunas), seja minimizada, isolando de forma mais precisa o efeito dos tratamentos sobre a população de insetos.
+
+A variável de interesse é o número de insetos vivos após 48 horas, contada em cada parcela experimental para cada combinação de linha, coluna e tratamento.
+
+A utilização do delineamento em Quadrado Latino tem como principal objetivo reduzir a influência de fatores externos, garantindo que as diferenças observadas estejam associadas principalmente ao efeito dos inseticidas.
+
+### Hipóteses
+
+**Tratamentos (inseticidas e controle):**
+
+$$ \begin{cases} H_0: \tau_A = \tau_B =\tau_C = \tau_D  = 0 \\ H_{1}: \tau_i \neq \tau_{i'}, \text{Pelo menos um tratamento difere}\end{cases} $$
+
+**Linhas (gradiente de infestação):**
+
+$$ \begin{cases} H_0: \gamma_1 = \gamma_2 = \gamma_3 = \gamma_4\\ H_{1}: \gamma_j \neq \gamma_{j'}, \text{existe diferença entre os lotes}\end{cases} $$
+
+**Colunas (direção do vento):**
+
+$$ \begin{cases} H_0: \beta_1 = \beta_2 = \beta_3 =\beta_4 \\ H_{1}: \beta_j \neq \beta_{j'}, \text{existe diferença entre os operadores}\end{cases} $$
+
+### Hipóteses do contraste (Scheffé)
+
+$$\begin{cases} H_0: \Psi = 0 \\ H_1: \Psi \neq 0\end{cases} $$
+
+Com: $$\Psi = \mu_C-\frac{\mu_A+\mu_B+\mu_D}{3}$$
+
+# Dados
+
+![](images/clipboard-4256120779.png)
+
+```{r}
+# Dados conforme a tabela fornecida
+linha <- factor(rep(c("L1","L2","L3","L4"), each = 4))
+coluna <- factor(rep(c("C1","C2","C3","C4"), times = 4))
+tratamento <- factor(c("A", "D", "B", "C",
+                       "D", "A", "C", "B",
+                       "B", "C", "A", "D",
+                       "C", "B", "D", "A"))
+
+insetos <- c(18, 25, 20, 22, # L1
+             26, 15, 24, 19, # L2
+             21, 23, 14, 27, # L3
+             22, 19, 28, 16) # L4
+
+dados <- data.frame(linha, coluna, tratamento, insetos)
+```
+
+# a) ANOVA para 1% de significância
+
+```{r}
+# ANOVA do Quadrado Latino com tratamento
+modelo <- aov(insetos ~ linha + coluna + tratamento, data=dados)
+summary(modelo)
+```
+
+O teste de ANOVA mostrou que o efeito dos tratamentos (inseticidas A, B, C e controle D) é significativo, ou seja, o p-valor do fator tratamento é menor que 0,01. Portanto, rejeitamos a hipótese nula $H_0$ de que todos os tratamentos tem o mesmo efeito sobre a população de insetos.
+
+Isso significa que pelo menos um dos inseticidas difere do controle ou dos demais inseticidas na redução do número de insetos vivos após 48 horas.
+
+Além disso:
+
+-   **Linhas (gradiente de infestação):**\
+    Não apresentaram efeito significativo (p = 0,99430 \> 0,01), indicando que o gradiente de infestação não influenciou os resultados.
+
+-   **Colunas (direção do vento):**\
+    Também não apresentaram efeito significativo (p = 0,70821 \> 0,01), sugerindo que a direção do vento não teve influência relevante no experimento.
+
+Os fatores de bloqueio (linhas e colunas) não foram significativos, indicando que o controle dessas fontes de variação não foi necessário neste experimento.
+
+# b) Estimativa do contraste
+
+**Contraste:**
+
+$\Psi = \mu_D - \frac{\mu_A + \mu_B + \mu_C}{3}$
+
+**Estimando pelas médias:** $\bar{A} = \frac{63}{4} = 15{,}75$ $\bar{B} = \frac{79}{4} = 19{,}75$ $\bar{C} = \frac{91}{4} = 22{,}75$ $\bar{D} = \frac{106}{4} = 26{,}5$
+
+**Cálculo:** $\hat{\Psi} = 26{,}5 - \frac{15{,}75 + 19{,}75 + 22{,}75}{3}$
+
+$=26{,}5 - 19{,}416$
+
+$=7{,}083$
+
+**Interpretação:**
+
+O controle (D) apresenta, em média, 7,083 insetos a mais que a média dos inseticidas (A, B e C).
+
+```{r}
+# Totais por tratamento
+insetos_A <- c(18, 15, 14, 16)
+insetos_B <- c(20, 19, 21, 19)
+insetos_C <- c(22, 24, 23, 22)
+insetos_D <- c(25, 26, 27, 28)
+
+# Somatórios
+sum(insetos_A)
+sum(insetos_B)
+sum(insetos_C)
+sum(insetos_D)
+
+# Número de repetições (Quadrado Latino 4x4)
+r <- 4
+
+# Médias
+A_bar <- sum(insetos_A) / r
+B_bar <- sum(insetos_B) / r
+C_bar <- sum(insetos_C) / r
+D_bar <- sum(insetos_D) / r
+
+# Exibir médias
+A_bar; B_bar; C_bar; D_bar
+
+# Cálculo do contraste
+Psi <- D_bar - (A_bar + B_bar + C_bar) / 3;Psi
+```
+
+# c) Aplicando o teste de Scheffé para o contraste
+
+O contraste considerado é: $\Psi = \mu_D - \frac{\mu_A + \mu_B + \mu_C}{3}$
+
+Coeficientes: $C_A = C_B = C_C = -\frac{1}{3}, \quad C_D = 1$
+
+Estimativa do contraste: $\hat{\Psi} = \sum_{i=1}^{4} c_i \bar{m}_i = 7{,}083$
+
+Variância do contraste: $\text{Var}(\hat{\Psi}) = QM_{erro} \cdot \sum \frac{c_i^2}{r}$
+
+$\sum c_i^2 = 1^2 + 3\left(\frac{1}{3}\right)^2 = \frac{4}{3}$
+
+$\sum \frac{c_i^2}{r} = \frac{4/3}{4} = \frac{1}{3}$
+
+$\text{Var}(\hat{\Psi}) = 2{,}56 \cdot \frac{1}{3} = 0{,}853$
+
+Estatística de Scheffé: $S = \sqrt{(I - 1)\,\text{Var}(\hat{\Psi}) \cdot F_{(v_t, v_e; \alpha)}}$
+
+$S = \sqrt{(4 - 1)\cdot 0{,}853 \cdot 9{,}78}$
+
+$S = \sqrt{3 \cdot 0{,}853 \cdot 9{,}78} = \sqrt{25{,}02} = 5{,}00$
+
+**Decisão**:
+
+$\hat{\Psi} = 7{,}083 > 5{,}00 = S$
+
+```{r}
+
+# Vetor de médias
+m <- c(A = A_bar, B = B_bar, C = C_bar, D = D_bar)
+
+# Coeficientes do contraste
+c <- c(A = -1/3, B = -1/3, C = -1/3, D = 1)
+
+# Estimativa do contraste
+psi_hat <- sum(c * m)
+
+# Parâmetros
+QM_erro <- 2.56
+r <- 4
+I <- 4
+gl_trat <- 3
+gl_erro <- 6
+alpha <- 0.01
+
+# Soma dos coeficientes ao quadrado
+sum_c2 <- sum(c^2)
+
+# Variância do contraste
+var_psi <- QM_erro * sum_c2 / r
+
+# Valor crítico F
+F_crit <- qf(1 - alpha, gl_trat, gl_erro)
+
+# Estatística de Scheffé (limite crítico)
+S <- sqrt((I - 1) * var_psi * F_crit)
+
+# Resultados
+psi_hat
+var_psi
+F_crit
+S
+
+# Decisão
+if(abs(psi_hat) > S){
+  print("Contraste significativo (rejeita H0)")
+} else {
+  print("Contraste não significativo")
+}
+```
+
+**Conclusão:**
+
+Ao nível de $1\%$ de significância, rejeita-se a hipótese nula $H_0$. Há evidências estatísticas de que o contraste considerado é significativo, indicando que o tratamento controle (D) difere da média dos inseticidas (A, B e C). Em particular, o controle apresenta, em média, um número significativamente maior de insetos vivos, evidenciando menor eficácia no combate à praga.
+
+# d) Validade do modelo por meio dos resíduos padronizados
+
+### Resíduos
+
+```{r}
+# Resíduos 
+residuos <- residuals(modelo) ; residuos 
+```
+
+Os resíduos representam a diferença entre os valores observados e os valores ajustados pelo modelo. Observa-se que os resíduos variam aproximadamente entre $-2{,}125$ e $1{,}625$, apresentando tanto valores positivos quanto negativos.
+
+Essa alternância de sinais indica que o modelo não apresenta tendência sistemática de superestimar ou subestimar os dados, o que é desejável em um bom ajuste.
+
+Além disso, os resíduos estão relativamente próximos de zero e não apresentam valores extremamente elevados em magnitude, sugerindo ausência de discrepâncias severas entre os valores observados e ajustados.
+
+A dispersão dos resíduos aparenta ser homogênea, sem evidência de aumento ou diminuição da variabilidade ao longo das observações, o que indica comportamento consistente do erro.
+
+### Valores Ajustados
+
+```{r}
+# Valores ajustados 
+ajustados <- fitted(modelo)  ; ajustados
+```
+
+Os valores ajustados variam aproximadamente entre 14,875 e 26,875, refletindo as estimativas do modelo para o número de insetos em cada unidade experimental.
+
+Observa-se que esses valores estão coerentes com a variação dos dados observados, indicando que o modelo consegue captar adequadamente as diferenças entre os tratamentos, linhas e colunas do experimento.
+
+Além disso, não há concentração excessiva de valores ajustados em uma faixa específica, sugerindo boa distribuição das previsões ao longo do intervalo analisado.
+
+Esses valores são fundamentais para a análise de resíduos, pois permitem verificar a presença de padrões quando comparados aos resíduos. Como não há indicação de comportamento anômalo, os valores ajustados reforçam a adequação do modelo.
+
+### Gráfico de Resíduos vs Valores Ajustados:
+
+```{r}
+# Gráfico de Resíduos vs Valores Ajustados 
+plot(ajustados, residuos,    
+     xlab = "Valores ajustados",   
+     ylab = "Resíduos",     
+     main = "Resíduos vs Ajustados")  
+abline(h = 0)
+```
+
+Pelo gráfico de Resíduos vs Valores Ajustados, os resíduos estão distribuídos aleatoriamente em torno de zero, sem padrões evidentes, e com variância aproximadamente constante. Isso indica que o modelo é adequado e atende aos pressupostos de homocedasticidade e independência dos erros.
+
+### QQ-plot dos Resíduos:
+
+```{r}
+# QQ-plot dos Resíduos 
+qqnorm(residuals(modelo),  
+       main = "QQ-plot dos resíduos") 
+qqline(residuals(modelo))
+```
+
+Os pontos do QQ-plot estão aproximadamente alinhados à reta de referência, indicando que os resíduos seguem, de forma aproximada, uma distribuição normal. Portanto, o pressuposto de normalidade dos erros também é atendido.
+
+### Resíduos Padronizados:
+
+```{r}
+# Resíduos
+residuos <- residuals(modelo)  
+
+# Desvio padrão dos resíduos
+QMRes <- 2.56                                    
+
+# Resíduos padronizados 
+residuos_padronizados <- residuos / sqrt(QMRes) 
+
+# Mostrar resultados 
+residuos_padronizados
+```
+
+Os resíduos padronizados permitem avaliar a presença de possíveis outliers e verificar a adequação do modelo. Observa-se que os valores variam aproximadamente entre $-1{,}33$ e $1{,}02$. Como todos os resíduos estão dentro do intervalo $[-2, 2]$, não há indícios da presença de outliers nos dados, indicando que validade do modelo é adequado, não apresentando possíveis outliers nem violações aparentes dos pressupostos, como normalidade e homogeneidade da variância.

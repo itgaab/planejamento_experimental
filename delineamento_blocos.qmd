@@ -1,0 +1,1897 @@
+---
+title: "Lista 1 - Análise Completa de Experimento em Blocos Casualizados (DBC)"
+author: "Ítalo Gabriel da Silva"
+format: pdf
+editor: visual
+---
+
+# **Introdução**
+
+Este relatório apresenta a resolução completa e comentada da Lista 1 da II unidade da disciplina de Planejamento e Análise de Experimentos I, para o conteúdo de Delineamento em Blocos Casualizados (DBC). As análises foram feitas tanto manualmente quanto com o auxílio do software R, da primeira até a quarta questão, e da quinta até a oitava quetsão feita somente com software R. Nesse relatório está incluido a Análise de Variância (ANOVA), teste de comparação de médias e a avaliação dos resíduos, para cada questão com o objetivo de interpretar adequadamente os efeitos dos tratamentos e a influência dos blocos no experimento.
+
+# **Questão 1**
+
+## Contextualização do problema 1
+
+O rendimento das sementes de algodão é um fator de grande importância para a indústria algodoeira, pois está diretamente relacionado à produtividade e à rentabilidade da produção agrícola. Entre os diversos fatores que podem influenciar esse rendimento, destaca-se o tipo de fertilizante utilizado no cultivo, uma vez que diferentes formulações podem afetar o crescimento e o desenvolvimento das plantas de maneiras distintas.
+
+Com o objetivo de avaliar se o tipo de fertilizante influencia o rendimento das sementes de algodão, foi conduzido um experimento considerando cinco tipos de fertilizantes (F1, F2, F3, F4 e F5).
+
+O experimento foi realizado em um terreno agrícola que pode apresentar variações naturais, como diferenças de solo, umidade e outros fatores ambientais que podem afetar o rendimento da cultura. Para controlar essa variabilidade entre as unidades experimentais, adotou-se o delineamento em blocos casualizados (DBC), em que o terreno foi dividido em quatro blocos. Dessa forma, cada fertilizante foi aplicado uma vez em cada bloco, permitindo uma comparação mais precisa entre os tratamentos.
+
+A variável analisada foi o rendimento das sementes de algodão em cada parcela após a colheita.
+
+A utilização dos blocos tem como finalidade reduzir a influência das diferenças existentes no terreno, garantindo que os efeitos observados sejam atribuídos principalmente aos fertilizantes avaliados.
+
+Os resultados observados foram:
+
+$N = I \times J$
+
+$N = 5 \times 4 = 20$
+
+$N = 20$
+
+### Hipóteses para Tratamentos:
+
+$$ \begin{cases} H_0^{\mu_i}: \mu_1 = \mu_2 = \mu_3 = \mu_4 = \mu_5 \\ H_{1}^{(\mu_i)}: \mu_i \neq \mu_{i'}, \text{ para pelo menos um par } (\mu_i,\mu_{i'}), \; i \neq i' \end{cases} $$
+
+### Hipóteses para Blocos:
+
+$$ \begin{cases} H_0^{\mu_j}: \mu_1 = \mu_2 = \mu_3 = \mu_4 \\ H_{1}^{(\mu_j)}: \mu_j \neq \mu_{j'}, \text{ para pelo menos um par } (\mu_j,\mu_{j'}), \; j \neq j' \end{cases} $$
+
+# Dados
+
+```{r}
+# Fatores
+tratamento <- factor(rep(c("F1","F2","F3","F4","F5"), each = 4))
+bloco <- factor(rep(c("B1","B2","B3","B4"), times = 5))
+
+# Respostas (rendimentos)
+y <- c(
+  87, 86, 88, 83,   # F1
+  85, 87, 95, 85,   # F2
+  90, 92, 95, 90,   # F3
+  89, 97, 98, 88,   # F4
+  99, 96, 91, 90    # F5
+)
+
+# Data frame
+dados <- data.frame(tratamento, bloco, y)
+```
+
+## Análise exploratória dos dados
+
+```{r}
+## Estatísticas descritivas 
+# Média por tratamento 
+tapply(dados$y, dados$tratamento, mean)  
+
+# Média por bloco 
+tapply(dados$y, dados$bloco, mean)  
+
+# Resumo geral 
+summary(dados) 
+
+# Desvio padrão por lubrificante 
+tapply(dados$y, dados$tratamento, sd)
+```
+
+Olhando primeiro para as médias dos tratamentos, dá pra perceber diferença entre eles. O F1 teve o pior desempenho, com média de 86, enquanto o F5 apresentou o melhor, chegando a 94. O F4 também teve um valor alto (93), e os tratamentos F2 e F3 ficaram como o segundo e terceiro pior respectivamente. Isso sugere que alguns tratamentos são mais eficientes que outros, principalmente o F5 e o F4.
+
+Quando se observa os blocos, também aparece uma variação. O bloco B3 teve a maior média (93,4), enquanto o B4 teve a menor (87,2). Isso indica que a área experimental não é totalmente uniforme, ou seja, existem diferenças no ambiente (como solo ou fertilidade) que acabam influenciando os resultados. Por isso, faz sentido usar blocos no experimento, já que eles ajudam a controlar essa variação.
+
+Sobre os dados no geral, os valores vão de 83 até 99, com uma média de 90,55. A mediana é bem próxima disso (90), o que mostra que os dados estão bem equilibrados, sem distorções grandes. A maioria dos valores fica entre 87 e 95, indicando uma variação moderada.
+
+Por fim, olhando a variabilidade dentro de cada tratamento, dá pra ver que alguns são mais consistentes que outros. O F1 e o F3 têm resultados mais estáveis, enquanto o F2 e o F4 apresentam maior variação entre as repetições.
+
+### Boxplots dos dados
+
+```{r}
+# Boxplot por taratmento
+boxplot(y ~ tratamento, data = dados,    
+        main = "Tratamento",       
+        xlab = "",   
+        ylab = "") 
+```
+
+**Boxplot por tratamento:**
+
+Dá pra ver que os tratamentos realmente se comportam de forma diferente. O F5 e o F4 se destacam, com valores mais altos na maior parte do tempo. O F3 também vai bem, mas um pouco abaixo deles. Já o F1 e principalmente o F2 ficam com os resultados mais baixos. Além disso, o F2 e o F4 variam mais entre si, enquanto o F1 é mais constante.
+
+```{r}
+# Boxplot por bloco 
+boxplot(y ~ bloco, data = dados,    
+        main = "Bloco",     
+        xlab = "",       
+        ylab = "")
+```
+
+**Boxplot por bloco:**
+
+Nos blocos, também aparece diferença. O B3 e o B2 parecem ter melhores condições, com valores mais altos. Já o B4 fica com os piores resultados, indicando que aquela parte da área pode ser menos favorável. O B1 é mais estável, mas tem um valor mais alto isolado que chama atenção. No geral, isso mostra que o ambiente influenciou os resultados.
+
+## **Cálculo da ANOVA**
+
+Fator de correção:
+
+$C = \frac{(y_{..})^2}{IJ}$
+
+$C = \frac{1811^2}{20} = \frac{3279721}{20} = 163986,05$\
+\
+Soma de Quadrados Total
+
+$SQ_{Total} = \sum\sum y_{ij}^2 - C$
+
+$SQ_{Total} =164407-163986,05$
+
+$SQ_{Total} = 420,95$
+
+Soma de quadrados dos tratamentos
+
+$SQ_{Trat.} = \frac{1}{J}\sum y_{i.}^2 - C$
+
+$SQ_{Trat.} = \frac{(344^2 + 352^2 + 367^2 + 372^2+376^2)}{4} - 163986,05$
+
+$SQ_{Trat.} = \frac{1157,29}{4} - 163986,05$
+
+$SQ_{Trat.} = 186,2$
+
+Soma de quadrados dos blocos
+
+$SQ_{Blocos} = \frac{1}{I}\sum y_{.j}^2 - C$
+
+$SQ_{Blocos} = \frac{(450^2 + 458^2 + 467^2 + 436^2)}{5} - 163986,05$
+
+$SQ_{Blocos} = \frac{820449}{5} - 163986,05$
+
+$SQ_{Blocos} = 103,75$
+
+Soma de quadrados do resíduo
+
+$SQ_{Res.} = SQ_{Total} - SQ_{Trat.} - SQ_{Blocos}$
+
+$SQ_{Res.} = 420,95 - 186,2 - 103,75$
+
+$SQ_{Res.} = 131$
+
+Graus de liberdade
+
+$gl_{Trat.} = I - 1 = 5 - 1 = 4$
+
+$gl_{blocos} = J - 1 = 4 - 1 = 3$
+
+$gl_{Res.} = (I-1)(J-1) = 4 \times 3 = 12$
+
+$gl_{Total} = IJ - 1 = 20 - 1 = 19$
+
+Quadrados Médios
+
+$QM_{Trat.} = \frac{SQ_{Trat.}}{gl_{Trat.}} = \frac{186,2}{4} = 46,55$
+
+$QM_{blocos} = \frac{SQ_{blocos}}{gl_{blocos}} = \frac{34,58}{3} = 34,58$
+
+$QM_{Res.} = \frac{SQ_{Res.}}{gl_{Res.}} = \frac{131}{12} = 10,92$
+
+Estatística F
+
+$F_{Trat} = \frac{QM_{Trat.}}{QM_{Res.}}= \frac{46,55}{10,92} = 4,26$
+
+$F_{blocos} = \frac{QM_{blocos}}{QM_{Res.}} = \frac{34,58}{10,92} = 3,17$
+
+```{r}
+modelo <- aov(y ~ tratamento + bloco, data = dados)
+summary(modelo)
+```
+
+Pelo teste F ao nível de 5%, compara-se o valor calculado com o valor tabelado. Para tratamentos, tem-se $Ftab(4,12;0,05)\approx3,26$. Como $4,26>3,26$, rejeita-se $H_0$, concluindo que os fertilizantes diferem significativamente quanto ao rendimento.
+
+Para blocos, $Ftab(3,12;0,05)\approx 3,49$. Como $3,17<3,49$, não se rejeita $H_0$​, indicando que não há diferença significativa entre os blocos.
+
+De forma geral, conclui-se que o tipo de fertilizante afeta o rendimento das sementes, enquanto os blocos não apresentam efeito significativo ao nível de 5%.
+
+### Teste de Tukey para Tratamentos
+
+```{r}
+TukeyHSD(modelo, "tratamento")
+```
+
+O teste de Tukey mostrou que, apesar da ANOVA indicar diferença geral entre os fertilizantes, apenas o fertilizante F5 difere significativamente do F1 ao nível de 5%, pois apresenta $p=0,033$ e intervalo de confiança que não inclui zero.
+
+As demais comparações entre os fertilizantes não foram significativas, indicando que não há evidências suficientes para afirmar diferença entre os outros pares.
+
+Assim, de forma mais prática, pode-se dizer que o F5 se destaca em relação ao F1, enquanto os demais fertilizantes apresentam desempenhos estatisticamente semelhantes entre si.
+
+### Teste de Tukey para blocos
+
+```{r}
+TukeyHSD(modelo, "bloco")
+```
+
+O teste de Tukey para os blocos mostra que nenhuma comparação foi significativa ao nível de 5%, pois todos os valores são maiores que 0,05.
+
+A comparação entre B4 e B3 ficou muito próxima da significância $(p \approx 0{,}0502)$, indicando apenas uma leve tendência de diferença, mas ainda assim não suficiente para afirmar diferença estatística.
+
+Assim, de forma geral, conclui-se que os blocos são homogêneos, ou seja, não apresentam diferenças significativas entre si, confirmando o resultado da ANOVA.
+
+### Resíduos
+
+```{r}
+# Resíduos 
+residuos <- residuals(modelo); residuos
+```
+
+Os resíduos representam a diferença entre os valores observados e os valores ajustados pelo modelo. Nesse caso, observa-se que eles estão distribuídos de forma equilibrada entre valores positivos e negativos, o que indica que o modelo não apresenta tendência sistemática de superestimar ou subestimar os dados.
+
+Além disso, a maioria dos resíduos possui valores relativamente pequenos, concentrados próximos de zero, sugerindo um bom ajuste do modelo. Existem alguns valores um pouco mais extremos (como 5,55 e -5,85), mas não são excessivamente discrepantes a ponto de indicar problemas graves.
+
+### Valores Ajustados
+
+```{r}
+# Valores Ajustados 
+ajustados <- fitted(modelo); ajustados
+```
+
+Os valores ajustados representam as estimativas do modelo para cada observação. Observa-se que eles estão muito próximos dos valores reais do experimento, o que indica que o modelo conseguiu captar bem a variação dos dados.
+
+Além disso, os valores seguem um padrão coerente com os tratamentos e blocos, refletindo as diferenças médias entre eles. Como os resíduos (diferenças entre observado e ajustado) foram, em sua maioria, pequenos, isso reforça que os valores ajustados estão bem calibrados.
+
+### Resíduos vs Valores Ajustados
+
+```{r}
+# Gráficos de Resíduos vs Valores Ajustados 
+plot(ajustados, residuos,    
+     xlab = "Valores ajustados",   
+     ylab = "Resíduos",    
+     main = "Resíduos vs Ajustados") 
+abline(h = 0)
+```
+
+O gráfico de Resíduos vs Valores Ajustados mostra que os resíduos estão distribuídos de forma relativamente aleatória em torno da linha zero. Isso indica que o modelo ajustado representa bem os dados e que não há um padrão evidente de erro.
+
+Além disso, a dispersão dos pontos é parecida ao longo do gráfico, sugerindo que a variância dos erros é aproximadamente constante. Embora exista um ponto mais distante dos demais, no geral o comportamento dos resíduos não indica problemas sérios no ajuste do modelo.
+
+Assim, o modelo parece adequado para analisar os efeitos dos tratamentos no experimento.
+
+### Resíduos Padronizados
+
+```{r}
+# Resíduos 
+residuos <- residuals(modelo)  
+
+# Desvio padrão dos resíduos 
+QMRes <- 10.92 
+
+# Resíduos padronizados
+residuos_padronizados <- residuos / sqrt(QMRes) 
+
+# Mostrar resultados 
+residuos_padronizados
+```
+
+A análise dos resíduos padronizados mostra que a maior parte das observações encontra-se dentro do intervalo de -2 a 2, indicando um bom ajuste geral do modelo. No entanto, as observações 12, 13 e 18 apresentam resíduos superiores a 2, sugerindo possíveis outliers.
+
+### QQ-plot dos Resíduos
+
+```{r}
+# QQ-plot dos Resíduos  
+qqnorm(residuals(modelo),        
+       main = "QQ-plot dos resíduos") 
+qqline(residuals(modelo))
+```
+
+O QQ-plot dos resíduos é usado para verificar se os resíduos do modelo seguem aproximadamente uma distribuição normal.
+
+Observando o gráfico, a maioria dos pontos está próxima da linha de referência, o que indica que os resíduos seguem, em geral, um comportamento próximo da normalidade. No entanto, nas extremidades do gráfico há alguns pontos um pouco mais afastados da linha, sugerindo pequenas diferenças nos valores mais extremos.
+
+Mesmo assim, de forma geral, o gráfico indica que a suposição de normalidade dos resíduos é razoavelmente atendida, não havendo evidências fortes de violação dessa condição no modelo.
+
+### Teste de Normalidade (Shapiro-Wilk)
+
+```{r}
+# Teste de Normalidade (Shapiro-Wilk) 
+shapiro.test(residuos)
+```
+
+O teste de Shapiro-Wilk apresentou $p-value=0,9887$, que é muito maior que 0,05. Assim, não se rejeita a hipótese nula de normalidade dos resíduos.
+
+Isso indica que os dados seguem aproximadamente uma distribuição normal, atendendo a um dos principais pressupostos da ANOVA. Portanto, do ponto de vista da normalidade, o modelo é adequado e confiável para as inferências realizadas.
+
+### Teste de Homogeneidade de Variâncias (Bartlett)
+
+```{r}
+# Teste de Homogeneidade de Variâncias (Bartlett) 
+bartlett.test(y ~ tratamento, data = dados)
+```
+
+No teste de Bartlett foi obtido p-valor = 0.5405. Como esse valor é maior que 0,05, não rejeitamos a hipótese nula.
+
+Isso indica que as variâncias dos tratamentos podem ser consideradas homogêneas, ou seja, a suposição de homogeneidade das variâncias é atendida para a ANOVA.
+
+### Teste de Independência dos Resíduos (Dubin-Watson)
+
+```{r}
+library(car)
+durbinWatsonTest(modelo)
+```
+
+O teste de Durbin-Watson apresentou estatística $DW=2,31$ e $p-value=0,81$. Como o valor de DW está próximo de 2 e o p-valor é bem maior que 0,05, não se rejeita a hipótese nula de ausência de autocorrelação.
+
+Isso indica que os resíduos são independentes, ou seja, não há correlação entre eles ao longo das observações. Portanto, o pressuposto de independência da ANOVA está atendido, reforçando que o modelo é adequado.
+
+# **Questão 2**
+
+## Contextualização do problema 2
+
+A qualidade dos enxertos vasculares produzidos a partir de resina de politetrafluoretileno (PTFE) é essencial para garantir a eficiência e a segurança dos dispositivos médicos. Durante o processo de fabricação, que ocorre por meio da extrusão da resina combinada com lubrificante em forma de tubos, podem surgir pequenos defeitos na superfície externa chamados de *flicks*. A presença desses defeitos faz com que os tubos sejam rejeitados, reduzindo o aproveitamento da produção.
+
+Com o objetivo de avaliar se a pressão de extrusão influencia na ocorrência desses defeitos, foi conduzido um experimento considerando quatro níveis de pressão de extrusão (P1, P2, P3 e P4).
+
+A resina utilizada no processo é fornecida em diferentes lotes, que podem apresentar variações em características importantes do material, como peso molecular, tamanho médio das partículas e outras propriedades físicas. Essas diferenças podem afetar o processo de produção e, consequentemente, a qualidade dos tubos fabricados. Para controlar essa variabilidade entre os lotes, adotou-se o delineamento em blocos casualizados (DBC), em que cada lote foi considerado um bloco do experimento. Dessa forma, cada nível de pressão foi testado em todos os lotes, permitindo uma comparação mais precisa entre os tratamentos.
+
+A variável analisada foi a porcentagem de tubos produzidos sem defeitos (flicks) em cada ciclo de produção.
+
+A utilização dos blocos tem como finalidade reduzir a influência das diferenças entre os lotes de resina, garantindo que os efeitos observados sejam atribuídos principalmente aos níveis de pressão de extrusão avaliados.
+
+Os resultados observados foram:
+
+$N = I \times J$
+
+$N = 4 \times 5 = 20$
+
+$N = 20$
+
+### Hipóteses para Tratamentos:
+
+$$ \begin{cases} H_0^{\mu_i}: \mu_1 = \mu_2 = \mu_3 = \mu_4 \\ H_{1}^{(\mu_i)}: \mu_i \neq \mu_{i'}, \text{ para pelo menos um par } (\mu_i,\mu_{i'}), \; i \neq i' \end{cases} $$
+
+### Hipóteses para Blocos:
+
+$$ \begin{cases} H_0^{\mu_j}: \mu_1 = \mu_2 = \mu_3 = \mu_4 = \mu_5 \\ H_{1}^{(\mu_j)}: \mu_j \neq \mu_{j'}, \text{ para pelo menos um par } (\mu_j,\mu_{j'}), \; j \neq j' \end{cases} $$
+
+# Dados
+
+```{r}
+# Pressões de extrusão (tratamentos)
+tratamento <- factor(rep(c("T1_8500", "T2_8700", "T3_8900", "T4_9100"), each = 6))
+
+# Blocos (lotes de resina)
+bloco <- factor(rep(c("B1","B2","B3","B4","B5","B6"), times = 4))
+
+# Percentual de tubos sem defeitos
+y <- c(
+  90.3, 89.2, 98.2, 93.9, 87.4, 97.9,  # T1
+  92.5, 89.5, 90.6, 94.7, 87.0, 95.8,  # T2
+  85.5, 90.8, 89.6, 86.2, 88.0, 93.4,  # T3
+  82.5, 89.5, 85.6, 87.4, 78.9, 90.7   # T4
+)
+
+# Criando o data frame
+dados <- data.frame(tratamento, bloco, y)
+```
+
+## Análise exploratória dos dados
+
+```{r}
+## Estatísticas descritivas 
+# Média por tratamento 
+tapply(dados$y, dados$tratamento, mean) 
+
+# Média por bloco 
+tapply(dados$y, dados$bloco, mean) 
+
+# Resumo geral  
+summary(dados)   
+
+# Desvio padrão por tratamento
+tapply(dados$y, dados$tratamento, sd)
+```
+
+O T1_8500 foi o que apresentou melhor desempenho, seguido de T2_8700. Já o T3_8900 ficou no meio, e o T4_9100 teve o pior resultado. Ou seja, aumentar o nível até 9100 não melhorou, na verdade, acabou reduzindo o desempenho.
+
+Também dá pra ver que os blocos influenciaram bastante. O B6 teve os maiores valores, enquanto o B5 foi o mais baixo, mostrando que o ambiente interferiu nos resultados.
+
+### Boxplots dos dados
+
+```{r}
+# Boxplot por taratmento 
+boxplot(y ~ tratamento, data = dados,   
+        main = "Tratamento",      
+        xlab = "",     
+        ylab = "")  
+```
+
+**Boxplot por tratamento:**
+
+Olhando o gráfico, dá pra perceber que o T1_8500 se destaca como o melhor, com valores mais altos na maior parte das repetições. O T2_8700 também apresenta um bom desempenho, ficando logo atrás. Já o T3_8900 aparece em um nível intermediário, enquanto o T4_9100 tem os piores resultados. No geral, parece que aumentar o nível até 9100 não ajudou — pelo contrário, acabou reduzindo o desempenho. Além disso, o T1 varia mais (resultados mais espalhados), enquanto o T3 é mais estável.
+
+```{r}
+# Boxplot por bloco 
+boxplot(y ~ bloco, data = dados, 
+        main = "Bloco",        
+        xlab = "",         
+        ylab = "")
+```
+
+**Boxplot por bloco:**
+
+No caso dos blocos, também dá pra notar diferenças. O B6 tem os maiores valores, indicando uma área mais favorável, enquanto o B5 apresenta os menores, sugerindo uma condição menos favorável. Os demais blocos ficam entre esses dois extremos. Isso mostra que o ambiente influenciou os resultados, reforçando a importância de considerar essa variação no experimento.
+
+## **Cálculo da ANOVA**
+
+Fator de correção:
+
+$C = \frac{(y_{..})^2}{IJ}$
+
+$C = \frac{2155,1^2}{24} = 193519$\
+\
+Soma de Quadrados Total
+
+$SQ_{Total} = \sum\sum y_{ij}^2 - C$
+
+$SQ_{Total} =193999,31-193519$
+
+$SQ_{Total} = 480,31$
+
+Soma de quadrados dos tratamentos
+
+$SQ_{Trat.} = \frac{1}{J}\sum y_{i.}^2 - C$
+
+$SQ_{Trat.} = \frac{(556,9^2 + 550,1^2 + 533,5^2 + 514,6^2)}{6} - 193519$
+
+$SQ_{Trat.} = 178,2$
+
+Soma de quadrados dos blocos
+
+$SQ_{Blocos} = \frac{1}{I}\sum y_{.j}^2 - C$
+
+$SQ_{Blocos} = \frac{(350,8^2 + 359^2 + 364^2 + 362,2^2+341,3^2+377,8^2)}{4} - 193519$
+
+$SQ_{Blocos} = 192,3$
+
+Soma de quadrados do resíduo
+
+$SQ_{Res.} = SQ_{Total} - SQ_{Trat.} - SQ_{Blocos}$
+
+$SQ_{Res.} = 480,31- 178,2- 192,3$
+
+$SQ_{Res.} = 109,9$
+
+Graus de liberdade
+
+$gl_{Trat.} = I - 1 = 4 - 1 = 3$
+
+$gl_{blocos} = J - 1 = 6 - 1 = 5$
+
+$gl_{Res.} = (I-1)(J-1) = 3 \times 5 = 15$
+
+$gl_{Total} = IJ - 1 = 24 - 1 = 23$
+
+Quadrados Médios
+
+$QM_{Trat.} = \frac{SQ_{Trat.}}{gl_{Trat.}} = \frac{178,2}{3} = 59,4$
+
+$QM_{blocos} = \frac{SQ_{blocos}}{gl_{blocos}} = \frac{192,3}{5} = 38,5$
+
+$QM_{Res.} = \frac{SQ_{Res.}}{gl_{Res.}} = \frac{109,9}{15} = 7,33$
+
+Estatística F
+
+$F_{Trat} = \frac{QM_{Trat.}}{QM_{Res.}}= \frac{59,4}{7,33} = 8,104$
+
+$F_{blocos} = \frac{QM_{blocos}}{QM_{Res.}} = \frac{38,5}{7,33} = 5,252$
+
+```{r}
+modelo <- aov(y ~ tratamento + bloco, data = dados) 
+summary(modelo)
+```
+
+A ANOVA indica que tanto os tratamentos quanto os blocos apresentam efeito significativo sobre a variável resposta.
+
+Para os tratamentos, temos $F_{calc​}=8,104$ e $F_{tab}(3,15; 0,05) \approx 3,29$. Como $8,104>3,29$, rejeita-se $H_0$​, concluindo que há diferença significativa entre os tratamentos, ou seja, pelo menos um deles se comporta de forma diferente dos outros.
+
+Para os blocos, temos $F_{calc​}=5,252$ e $F_{tab}(5,15; 0{,}05) \approx 2{,}90$. Como $5,252>2,90$, também rejeita-se $H_0$​, indicando que também há diferença significativa entre os blocos. Isso sugere que a variabilidade entre blocos foi relevante e que o uso do delineamento em blocos foi adequado.
+
+Em resumo, tanto os tratamentos quanto os blocos influenciam significativamente a resposta, sendo necessário, no caso dos tratamentos, aplicar um teste de comparação de médias (como Tukey) para identificar quais diferem entre si.
+
+### Teste de Tukey para Tratamentos
+
+```{r}
+TukeyHSD(modelo, "tratamento")
+```
+
+O teste de Tukey mostra que nem todos os tratamentos diferem entre si, apesar da ANOVA ter indicado diferença geral.
+
+Observa-se que o tratamento T4 (9100) apresenta diferença significativa em relação a T1 (8500) e também em relação a T2 (8700), indicando que ele tem um comportamento distinto (e, nesse caso, inferior, pois as diferenças são negativas).
+
+Por outro lado, não há diferenças significativas entre os demais pares de tratamentos, já que seus p-valores são maiores que 0,05.
+
+Assim, de forma geral, conclui-se que o tratamento T4 se destaca dos tratamentos T1 e T2, enquanto os demais tratamentos apresentam resultados estatisticamente semelhantes entre si.
+
+### Teste de Tukey para blocos
+
+```{r}
+TukeyHSD(modelo, "bloco")
+```
+
+O teste de Tukey para os blocos mostra que existem algumas diferenças significativas entre eles, confirmando o resultado da ANOVA.
+
+Em especial, o bloco B6 difere significativamente de B1 e de B5, indicando que esse bloco apresenta comportamento distinto em relação a esses dois.
+
+As demais comparações não foram significativas, pois possuem $p>0,05$, sugerindo que a maioria dos blocos apresenta resultados semelhantes entre si.
+
+Assim, de forma geral, conclui-se que o bloco B6 se destaca dos blocos B1 e B5, enquanto os demais blocos não diferem estatisticamente.
+
+### Resíduos
+
+```{r}
+# Resíduos  
+residuos <- residuals(modelo); residuos
+```
+
+Os resíduos apresentados estão distribuídos de forma equilibrada entre valores positivos e negativos, o que indica que o modelo não apresenta tendência sistemática de erro (ou seja, não está superestimando nem subestimando consistentemente os dados).
+
+Além disso, a maior parte dos resíduos possui valores relativamente próximos de zero, sugerindo um bom ajuste do modelo aos dados. Existem alguns valores um pouco mais extremos (como aproximadamente 4,18 e -3,57), mas ainda dentro de uma faixa aceitável, sem indicar presença clara de outliers severos.
+
+De modo geral, esses resíduos indicam que o modelo está bem ajustado, sem evidências aparentes de violações importantes dos pressupostos, como falta de ajuste ou padrões estruturais nos erros.
+
+### Valores Ajustados
+
+```{r}
+# Valores Ajustados 
+ajustados <- fitted(modelo); ajustados
+```
+
+Os valores apresentados correspondem aos valores ajustados (ou estimados) pelo modelo, e observa-se que eles estão em uma faixa bastante coerente (aproximadamente entre 81 e 97), sem variações bruscas ou inconsistentes.
+
+De modo geral, esses valores seguem um padrão esperado de acordo com os tratamentos e blocos, indicando que o modelo conseguiu representar bem a estrutura dos dados. Além disso, como não há valores extremamente discrepantes, isso sugere que não existem problemas evidentes como má especificação do modelo ou presença de observações influentes.
+
+Assim, os valores ajustados reforçam que o modelo apresenta bom desempenho e ajuste adequado, sendo confiável para explicar a variação da variável resposta.
+
+### Resíduos vs Valores Ajustados
+
+```{r}
+# Gráficos de Resíduos vs Valores Ajustados
+plot(ajustados, residuos,      
+     xlab = "Valores ajustados",   
+     ylab = "Resíduos",  
+     main = "Resíduos vs Ajustados")  
+abline(h = 0)
+```
+
+O gráfico de Resíduos vs Valores Ajustados mostra como os erros do modelo estão distribuídos. Observando o gráfico, os pontos aparecem espalhados de forma relativamente aleatória em torno da linha zero, sem um padrão claro.
+
+Isso indica que o modelo está bem ajustado aos dados e que a variância dos resíduos parece aproximadamente constante ao longo dos valores ajustados. Apesar de alguns pontos um pouco mais afastados, no geral não há indícios fortes de problemas no ajuste.
+
+Assim, o gráfico sugere que as suposições do modelo estão sendo razoavelmente atendidas.
+
+### Resíduos Padronizados
+
+```{r}
+# Resíduos 
+residuos <- residuals(modelo)   
+
+# Desvio padrão dos resíduos  
+QMRes <- 7.33
+
+# Resíduos padronizados 
+residuos_padronizados <- residuos / sqrt(QMRes)   
+
+# Mostrar resultados 
+residuos_padronizados
+```
+
+A análise dos resíduos padronizados indica que todos os valores estão contidos no intervalo de -2 a 2, não havendo evidências de observações atípicas. Isso sugere que o modelo apresenta um bom ajuste aos dados, sem a presença de outliers que possam comprometer as inferências realizadas.
+
+### QQ-plot dos Resíduos
+
+```{r}
+# QQ-plot dos Resíduos 
+qqnorm(residuals(modelo),    
+       main = "QQ-plot dos resíduos") 
+qqline(residuals(modelo))
+```
+
+O QQ-plot dos resíduos mostra que a maioria dos pontos está próxima da linha de referência, indicando que a normalidade é aproximadamente atendida. Há pequenos desvios nas extremidades, sugerindo leve afastamento nas caudas, mas não de forma acentuada. Assim, a suposição de normalidade pode ser considerada aceitável.
+
+### Teste de Normalidade (Shapiro-Wilk)
+
+```{r}
+# Teste de Normalidade (Shapiro-Wilk) 
+shapiro.test(residuos)
+```
+
+O teste de Shapiro-Wilk apresentou $p-value=0,3689$, que é maior que $0,05$. Assim, não se rejeita a hipótese nula de normalidade dos resíduos.
+
+Isso indica que os resíduos seguem aproximadamente uma distribuição normal, atendendo ao pressuposto de normalidade da ANOVA. Portanto, o modelo pode ser considerado adequado nesse aspecto e confiável para as inferências realizadas.
+
+### Teste de Homogeneidade de Variâncias (Bartlett)
+
+```{r}
+# Teste de Homogeneidade de Variâncias (Bartlett) 
+bartlett.test(y ~ tratamento, data = dados)
+```
+
+O teste de Bartlett apresentou $p-value=0,7424$, que é bem maior que 0,05. Assim, não se rejeita a hipótese nula de homogeneidade das variâncias.
+
+Isso indica que as variâncias dos tratamentos podem ser consideradas iguais (homogêneas), atendendo a um dos principais pressupostos da ANOVA. Portanto, não há evidências de heterocedasticidade, e o modelo é adequado e confiável nesse aspecto.
+
+### Teste de Independência dos Resíduos (Dubin-Watson)
+
+```{r}
+library(car) 
+durbinWatsonTest(modelo)
+```
+
+O teste de Durbin-Watson apresentou $DW=2,83$ e $p-value=0,166$. Como o p-valor é maior que 0,05, não se rejeita a hipótese nula de ausência de autocorrelação.
+
+Apesar do valor de $DW$ estar um pouco acima de 2 (indicando uma leve tendência de autocorrelação negativa), essa evidência não é estatisticamente significativa.
+
+Assim, conclui-se que os resíduos podem ser considerados independentes, atendendo ao pressuposto de independência da ANOVA e reforçando a adequação do modelo.
+
+# **Questão 3**
+
+Na experimentação agrícola, é muito importante planejar bem como os tratamentos serão distribuídos no campo, para garantir resultados confiáveis. Neste caso, a área experimental é formada por 6 canteiros, cada um dividido em 5 parcelas, totalizando 30 unidades experimentais.
+
+O objetivo é avaliar 5 tratamentos, com 6 repetições cada, utilizando toda a área disponível. No entanto, a escolha do delineamento depende das condições do terreno. Se a área for considerada homogênea, pode-se usar Delineamento Inteiramente casualizado (DIC), onde os tratamentos são distribuídos.
+
+Por outro lado, se houver variação no solo, é mais adequado usar Delineamento em blocos casualizados (DBC), que permite controlar essa variação e obter resultados mais precisos.
+
+**a)** No Delineamento Inteiramente casualizado assume-se que a área experimental é homogênea, ou seja, não há variações significativas do solo, relevo ou fertilidade que possam influenciar os resultados. Dessa forma, não é necessário ter o controle das fontes de variação externa.
+
+**b)** A área experimental é composta por 30 parcelas (6 canteiros × 5 parcelas), nas quais serão avaliados 5 tratamentos (T1, T2, T3, T4, T5) com 6 repetições cada, totalizando exatamente 30 unidades experimentais.
+
+Cada parcela representa uma unidade experimental e os tratamentos são distribuídos de forma aleatória.
+
+Montando a tabela:
+
+-   Tratamentos: $I$ = $(T1, T2, T3, T4, T5)$
+
+-   Repetições: $J$ = $6$ para cada tratamento
+
+-   Número de observações = $N$
+
+$N = I \times J$
+
+$N = 5 \times 6 = 30$
+
+$N = 30$
+
+**Montando a tabela:**
+
+| Canteiro | P1  | P2  | P3  | P4  | P5  |
+|----------|-----|-----|-----|-----|-----|
+| 1        | T1  | T3  | T2  | T4  | T5  |
+| 2        | T3  | T2  | T5  | T1  | T4  |
+| 3        | T4  | T5  | T3  | T2  | T1  |
+| 4        | T2  | T1  | T5  | T4  | T3  |
+| 5        | T5  | T3  | T1  | T4  | T2  |
+| 6        | T5  | T4  | T3  | T1  | T2  |
+
+No DIC, a variabilidade experimental não é controlada, sendo incorporada ao erro experimental.
+
+**b)** No Delineamento em blocos casualizados (DBC), considera-se a existência de heterogeneidade na área experimental, como um gradiente de fertilidade entre os canteiros. Para controlar essa variação, os canteiros são utilizados como blocos.
+
+O planejamento tem:
+
+-   Número de blocos: $J$= $6$ canteiros $(B1, B2, B3, B4, B5, B6)$
+
+-   Tratamentos: $I$= $5$ $(T1, T2, T3, T4, T5)$
+
+Cada bloco possui 5 parcelas, onde: P = parcela
+
+Dentro de cada bloco, os 5 tratamentos são distribuídos de forma aleatória.
+
+**Montando a tabela:**
+
+| Blocos (canteiros) | P1  | P2  | P3  | P4  | P5  |
+|--------------------|-----|-----|-----|-----|-----|
+| B1                 | T1  | T3  | T4  | T2  | T5  |
+| B2                 | T2  | T4  | T5  | T3  | T1  |
+| B3                 | T5  | T2  | T1  | T3  | T4  |
+| B4                 | T4  | T2  | T5  | T1  | T3  |
+| B5                 | T3  | T1  | T2  | T4  | T5  |
+| B6                 | T2  | T5  | T3  | T1  | T4  |
+
+O DBC permite controlar a variabilidade entre os canteiros, reduzindo o erro experimental e aumentando a precisão das comparações entre os tratamentos.
+
+# **Questão 4**
+
+Como agora o número de tratamentos reduziu de 5 para 3, o número de repetições irá mudar.
+
+Como o total de parcelas antes era $(N = I \times J = 5 \times 6 = 30)$ de 30, vamos dividir pelo total de tratamentos para saber quantas repetições terá por tratamento.
+
+$N = \frac{30}{3} = 10$ repetições por tratamento $(T1, T2, T3)$
+
+obs: P = parcela
+
+Em seguida para DIC, distribuir aleatoriamente cada tratamento a uma parcela, de modo que cada tratamento se repita 10 vezes.
+
+| Canteiro | P1  | P2  | P3  | P4  | P5  |
+|----------|-----|-----|-----|-----|-----|
+| 1        | T1  | T3  | T2  | T1  | T2  |
+| 2        | T3  | T2  | T1  | T3  | T1  |
+| 3        | T2  | T1  | T3  | T2  | T3  |
+| 4        | T1  | T2  | T3  | T1  | T2  |
+| 5        | T3  | T1  | T2  | T3  | T1  |
+| 6        | T2  | T3  | T1  | T2  | T3  |
+
+No DIC, toda a variabilidade presente na área é incorporada ao erro experimental. Em seguida para o DBC, considera a existência de heterogeneidade entre os canteiros, como um gradiente de fertilidade.
+
+Entretanto, observa-se que o número de tratamentos 3 não divide igualmente o número de parcelas por bloco = 5. Assim, não é possível alocar todos os tratamentos com o mesmo número de repetições para cada bloco.
+
+**Montando a tabela:**
+
+| Bloco (canteiro) | P1  | P2  | P3  | P4  | P5  |
+|------------------|-----|-----|-----|-----|-----|
+| B1               | T1  | T3  | T2  | T2  | T1  |
+| B2               | T3  | T2  | T1  | T3  | T2  |
+| B3               | T2  | T1  | T2  | T3  | T3  |
+| B4               | T3  | T2  | T1  | T1  | T3  |
+| B5               | T1  | T3  | T3  | T2  | T1  |
+| B6               | T1  | T1  | T2  | T3  | T2  |
+
+Com a redução para 3 tratamentos é necessário aumentar o número de repetições para ocupar todas as parcelas que tinha na questão anterior.
+
+-   No DIC, a distribuição é totalmente aleatória sendo mais simples mas com menos eficiência nas áreas heterogêneas.
+
+-   No DBC, mesmo com a limitação do número de parcelas por bloco, é possível ajustar a distribuição dos tratamentos, garantindo o controle da variabilidade.
+
+# **Questão 5**
+
+## Contextualização do problema 5
+
+O consumo de combustível é um dos principais fatores que impactam os custos operacionais no setor de transporte de cargas. Pequenas melhorias na eficiência energética dos veículos podem gerar economias significativas ao longo do tempo, especialmente em frotas de grande porte. Nesse contexto, o uso de lubrificantes sintéticos tem sido amplamente estudado, pois eles podem reduzir o atrito entre as peças do motor, contribuindo para um melhor desempenho e menor consumo de combustível.
+
+Com o objetivo de avaliar a eficiência de diferentes lubrificantes sintéticos na redução do consumo de combustível, foi conduzido um experimento considerando quatro tipos de lubrificantes (L1, L2, L3 e L4).
+
+O experimento foi realizado utilizando cinco caminhões com características distintas, como modelo e ano de fabricação, fatores que influenciam diretamente o consumo de combustível. Para controlar essa variabilidade entre os veículos, adotou-se o delineamento em blocos casualizados (DBC), em que cada caminhão foi considerado um bloco. Dessa forma, cada lubrificante foi testado em todos os caminhões, permitindo uma comparação mais precisa entre os tratamentos.
+
+A variável analisada foi o consumo médio de combustível (em km/l), obtido a partir de um percurso padrão de 500 km realizado sob condições controladas.
+
+A utilização dos blocos tem como finalidade reduzir a influência das diferenças entre os caminhões, garantindo que os efeitos observados sejam atribuídos, principalmente, aos lubrificantes avaliados.
+
+Os resultados observados foram:
+
+$N = I \times J$
+
+$N = 4 \times 5 = 20$
+
+$N = 20$
+
+### Hipóteses para Tratamentos:
+
+$$ \begin{cases} H_0^{\mu_i}: \mu_1 = \mu_2 = \mu_3 = \mu_4 \\ H_{1}^{(\mu_i)}: \mu_i \neq \mu_{i'}, \text{ para pelo menos um par } (\mu_i,\mu_{i'}), \; i \neq i' \end{cases} $$
+
+### Hipóteses para Blocos:
+
+$$ \begin{cases} H_0^{\mu_j}: \mu_1 = \mu_2 = \mu_3 = \mu_4 = \mu_5 \\ H_{1}^{(\mu_j)}: \mu_j \neq \mu_{j'}, \text{ para pelo menos um par } (\mu_j,\mu_{j'}), \; j \neq j' \end{cases} $$
+
+# Dados
+
+```{r}
+# Dados
+lubrificante <- factor(rep(c("L1", "L2", "L3", "L4"), each = 5))
+caminhao <- factor(rep(c("C1", "C2", "C3", "C4", "C5"), times = 4))
+
+consumo <- c(
+  3.2, 2.8, 3.5, 3.0, 3.1,  # L1
+  3.5, 3.1, 3.8, 3.3, 3.4,  # L2
+  3.8, 3.4, 4.1, 3.6, 3.7,  # L3
+  3.4, 3.0, 3.7, 3.2, 3.3   # L4
+)
+
+# Criando o data frame
+dados <- data.frame(lubrificante, caminhao, consumo)
+```
+
+## a) Vantagem do DBC vs DIC
+
+A principal vantagem de usar o Delineamento em Blocos Casualizados (DBC), em vez do Delineamento Inteiramente Casualizado (DIC), nesse contexto da oficina está no fato de que os caminhões são diferentes entre si — e isso influencia diretamente o consumo de combustível.
+
+Na prática, cada caminhão tem suas próprias características, como idade, tipo de motor e nível de desgaste. Essas diferenças podem afetar bastante o desempenho, independentemente do lubrificante utilizado. Se fosse usado o DIC, toda essa variação entre os caminhões seria misturada ao erro do experimento, o que dificultaria perceber se a diferença no consumo é realmente causada pelos lubrificantes ou apenas pelas características dos veículos.
+
+Já no DBC, essa situação é tratada de forma mais inteligente: cada caminhão funciona como um bloco. Isso significa que todos os lubrificantes são testados no mesmo caminhão, permitindo comparações mais justas, já que as condições são praticamente as mesmas dentro de cada veículo.
+
+Com isso, o efeito das diferenças entre caminhões é separado da análise principal, o que traz algumas vantagens importantes:
+
+-   reduz o erro experimental;
+-   aumenta a precisão das estimativas;
+-   eleva o poder do teste estatístico para detectar diferenças entre os lubrificantes.
+
+## b) Modelo estatístico do experimento
+
+Para analisar os dados desse experimento, utiliza-se o modelo estatístico do Delineamento em Blocos Casualizados (DBC), que pode ser representado da seguinte forma:
+
+$$Y_{ij} = \mu + \tau_i + \beta_j + \varepsilon_{ij}$$
+
+onde:
+
+-   $Y_{ij}$​: consumo observado (km/l) do lubrificante i no caminhão j;
+
+-   $\mu:$ média geral do experimento;
+
+-   $\tau_i​:$ efeito do i-ésimo lubrificante (tratamento);
+
+-   $\beta_j:$ efeito do j-ésimo caminhão (bloco);
+
+-   $\varepsilon_{ij}:$ erro aleatório associado à observação, assumido com média zero e variância constante.
+
+De forma mais intuitiva, esse modelo diz que o consumo observado é explicado por três componentes:
+
+1.  uma média geral;
+
+2.  o efeito do lubrificante utilizado;
+
+3.  o efeito específico do caminhão;
+
+4.  além de uma variação aleatória não explicada.
+
+O objetivo principal é avaliar se os efeitos dos lubrificantes $(\tau_i)$ são diferentes entre si, controlando as variações causadas pelos caminhões $(\beta_j​)$.
+
+**Suposições do modelo:**
+
+-   os erros são independentes;
+
+-   possuem distribuição normal;
+
+-   têm variância constante (homocedasticidade).
+
+## c) Análise exploratória dos dados
+
+```{r}
+## Estatísticas descritivas
+
+# Média por lubrificante
+tapply(dados$consumo, dados$lubrificante, mean)
+
+# Média por caminhão
+tapply(dados$consumo, dados$caminhao, mean)
+
+# Resumo geral
+summary(dados)
+
+# Desvio padrão por lubrificante
+tapply(dados$consumo, dados$lubrificante, sd)
+```
+
+Ao analisar os dados, já é possível perceber um padrão claro entre os lubrificantes. O L3 apresentou o melhor desempenho, com média de 3,72 km/l, indicando maior eficiência no consumo. Por outro lado, o L1 teve o menor valor médio (3,12 km/l), sendo o menos eficiente. Os lubrificantes L2 (3,42 km/l) e L4 (3,32 km/l) ficaram em posições intermediárias.
+
+Também é possível notar que os caminhões influenciam os resultados. O caminhão C3 apresentou o maior consumo médio (3,775 km/l), enquanto o C2 teve o menor (3,075 km/l). Os outros caminhões ficaram próximos da média geral, que foi de aproximadamente 3,395 km/l.
+
+De forma geral, os valores variam entre 2,8 e 4,1 km/l, sem presença de valores muito discrepantes, o que indica que os dados são consistentes. Além disso, a variação dentro de cada lubrificante é semelhante, sugerindo estabilidade nas medições.
+
+### Boxplots dos dados
+
+```{r}
+# Boxplot por lubrificante
+boxplot(consumo ~ lubrificante, data = dados,
+        main = "Consumo por Lubrificante",
+        xlab = "Lubrificante",
+        ylab = "km/l")
+```
+
+**Boxplot por lubrificante:**
+
+O boxplot confirma que o lubrificante L3 apresenta o melhor desempenho, com maior consumo médio (km/l), enquanto o L1 tem o pior resultado. Os lubrificantes L2 e L4 ficam em nível intermediário. A variabilidade é semelhante entre todos, indicando que as diferenças observadas são de desempenho médio.
+
+```{r}
+# Boxplot por caminhão (blocos)
+boxplot(consumo ~ caminhao, data = dados,
+        main = "Consumo por Caminhão",
+        xlab = "Caminhão",
+        ylab = "km/l")
+```
+
+**Boxplot por caminhão (blocos):**
+
+O boxplot dos blocos também confrima que o caminhão C3 tem o melhor desempenho, enquanto o C2 apresenta o pior. Os demais ficam em níveis intermediários, com variabilidade semelhante entre eles, mostrando diferenças principalmente nas médias.
+
+## d) Análise de Variância (ANOVA) para DBC
+
+```{r}
+modelo <- aov(consumo ~ lubrificante + caminhao)
+summary(modelo)
+```
+
+**Conclusão da ANOVA:**
+
+Ao nível de significância de $5\%$, vamos comparar o valor de $F_{calculado}$ com o valor de $F_{tabelado}$.
+
+**Para os lubrificantes:**
+
+$F_{calc} = 3{,}248 \times 10^{30} > F_{tab}(3,12;0{,}05) = 3{,}49$
+
+Portanto, rejeita-se $H_0$, concluindo que existem diferenças significativas entre os lubrificantes quanto ao consumo.
+
+Essa decisão também é confirmada pelo p-valor:
+
+$p < 2 \times 10^{-16} < 0{,}05$, indicando evidência estatística de que pelo menos um lubrificante apresenta consumo médio diferente.
+
+**Para os caminhões:**
+
+$F_{calc} = 2{,}786 \times 10^{30} > F_{tab}(4,12;0{,}05) = 3{,}26$
+
+Assim, rejeita-se $H_0$, indicando que há efeito significativo dos caminhões.
+
+De forma equivalente, analisando o p-valor:
+
+$p < 2 \times 10^{-16} < 0{,}05$, há evidência estatística de que os caminhões influenciam o consumo.
+
+Tanto o lubrificante quanto o caminhão apresentam efeito altamente significativo sobre o consumo. No entanto, como o erro residual é praticamente zero, os valores de F ficam extremamente elevados, devendo-se ter cuidado na interpretação, pois isso pode indicar que os dados são muito “perfeitos” ou que há pouca variabilidade, o que nem sempre acontece em situações reais.
+
+## e) Análise dos pressupostos pelos resíduos
+
+### Resíduos
+
+```{r}
+# Resíduos
+residuos <- residuals(modelo); residuos
+```
+
+Os resíduos apresentados são extremamente pequenos, praticamente iguais a zero $(10^{-16})$. Isso indica que os valores observados e os valores ajustados pelo modelo são praticamente idênticos, ou seja, o modelo conseguiu explicar quase toda a variação dos dados.
+
+Na prática, isso mostra que o erro experimental é praticamente inexistente, resultando em um ajuste quase perfeito. Além disso, como não há dispersão relevante nos resíduos, não se observam indícios de violação dos pressupostos, como falta de normalidade ou variâncias diferentes.
+
+Vale destacar que esse tipo de resultado é raro em dados reais e geralmente ocorre quando os dados são muito consistentes ou “perfeitos”.
+
+### Valores Ajustados
+
+```{r}
+# Valores Ajustados
+ajustados <- fitted(modelo); ajustados
+```
+
+Os resíduos são extremamente pequenos, praticamente iguais a zero, o que indica que os valores estimados pelo modelo são quase idênticos aos valores observados
+
+Isso mostra que o modelo conseguiu explicar praticamente toda a variação dos dados, resultando em um erro experimental quase inexistente. Além disso, como não há dispersão nos resíduos, não se observa nenhum padrão que indique problema nos pressupostos.
+
+### Resíduos vs Valores Ajustados
+
+```{r}
+# Gráficos de Resíduos vs Valores Ajustados
+plot(ajustados, residuos,
+     xlab = "Valores ajustados",
+     ylab = "Resíduos",
+     main = "Resíduos vs Ajustados")
+abline(h = 0)
+```
+
+No gráfico de resíduos versus valores ajustados, observa-se que os pontos estão distribuídos de forma aleatória ao redor da linha zero, sem apresentar nenhum padrão definido, como curvas ou formato de funil.
+
+Além disso, os resíduos são extremamente pequenos, praticamente iguais a zero, o que indica que os valores ajustados pelo modelo são muito próximos dos valores observados.
+
+Essa distribuição sugere que não há problemas de heterogeneidade de variâncias e que o modelo se ajusta muito bem aos dados.
+
+### Resíduos Padronizados
+
+Como o valor do $QM_{Res}$ é aproximadamente 0, não é possível calcular os resúdos padronizados.
+
+### QQ-plot dos Resíduos
+
+```{r}
+# QQ-plot dos Resíduos 
+qqnorm(residuals(modelo),
+       main = "QQ-plot dos resíduos")
+qqline(residuals(modelo))
+```
+
+No QQ-plot, observa-se que os pontos estão bem próximos da linha reta de referência, o que indica que os resíduos seguem aproximadamente uma distribuição normal.
+
+Apesar de pequenas variações nas extremidades, elas são muito leves e não comprometem a análise, especialmente porque os resíduos são extremamente pequenos.
+
+### Teste de Normalidade (Shapiro-Wilk)
+
+```{r}
+# Teste de Normalidade (Shapiro-Wilk)
+shapiro.test(residuos)
+```
+
+O teste de Shapiro-Wilk resultou em um valor de p = 0,4229, que é bem maior que o nível de significância de 5%. Isso indica que os dados seguem normalidade.
+
+### Teste de Homogeneidade de Variâncias (Bartlett)
+
+```{r}
+# Teste de Homogeneidade de Variâncias (Bartlett)
+bartlett.test(consumo ~ lubrificante, data = dados)
+```
+
+O teste de Bartlett apresentou um valor de p = 1, que é muito maior que 0,05. Isso indica que não há evidências para rejeitar a hipótese de que as variâncias são iguais entre os lubrificantes.
+
+Embora o teste de Bartlett indique homogeneidade de variâncias, o fato da estatística ser igual a zero e o p-valor ser igual a 1 sugere um cenário de variâncias exatamente iguais entre os grupos, o que é incomum em dados reais. Esse resultado provavelmente está associado à estrutura altamente balanceada ou à ausência de variabilidade nos dados, devendo-se ter cautela na interpretação.
+
+### Teste de Independência dos Resíduos (Dubin-Watson)
+
+```{r}
+library(car)
+
+durbinWatsonTest(modelo)
+```
+
+O teste de Durbin-Watson apresentou estatística DW = 2,81 com p-valor = 0,262, que é maior que 0,05. Embora o valor da estatística sugira uma pequena tendência para autocorrelação negativa, essa evidência não é estatisticamente significativa. Assim, pode-se considerar que os resíduos são independentes, atendendo a uma das premissas do modelo.
+
+## f) Teste de Comparação de Médias Multiplas (Tukey)
+
+### Teste de Tukey para Lubrificante
+
+```{r}
+TukeyHSD(modelo, "lubrificante")
+```
+
+O teste de Tukey mostrou que todas as comparações entre os lubrificantes são significativas. Isso significa que todos os lubrificantes diferem entre si em termos de consumo. O lubrificante L3 apresenta o melhor desempenho, seguido por L2, depois L4, enquanto o L1 é o menos eficiente. As diferenças são bem consistentes (por exemplo, L3 é 0,6 maior que L1), reforçando que o efeito dos lubrificantes é forte e bem definido.
+
+### Teste de Tukey para blocos
+
+```{r}
+TukeyHSD(modelo, "caminhao")
+```
+
+O teste de Tukey indica que todas as comparações entre os caminhões são significativas. Isso mostra que todos os caminhões diferem entre si de forma significativa em relação ao consumo de combustível. O caminhão C3 apresenta o melhor desempenho, enquanto o C2 tem o pior, com os demais ocupando posições intermediárias.
+
+## g) Interpretação dos Resultados
+
+Os resultados da análise mostram que tanto os lubrificantes quanto os caminhões (blocos) tiveram efeito significativo sobre o consumo de combustível, indicando que ambos influenciam os resultados obtidos.
+
+Na comparação entre os lubrificantes, observa-se que o L3 apresentou o melhor desempenho, com maior consumo médio (km/l), destacando-se como o mais eficiente. O L2 também apresentou bons resultados, enquanto o L4 ficou em nível intermediário. Já o L1 (controle) apresentou o menor desempenho, sendo o menos eficiente entre os avaliados.
+
+Em relação aos caminhões, também foram observadas diferenças entre eles. O caminhão C3 apresentou os maiores valores médios de consumo, enquanto o C2 apresentou os menores, com os demais caminhões em níveis intermediários. Isso confirma que as características dos veículos influenciam o consumo de combustível.
+
+Além disso, o erro experimental foi praticamente nulo, indicando alta consistência nos dados e um ótimo ajuste do modelo.
+
+**Conclusão:** Os resultados indicam que o tipo de lubrificante influencia significativamente o consumo de combustível, sendo o lubrificante L3 o mais eficiente. As diferenças entre os caminhões também são relevantes, o que reforça a adequação do uso do delineamento em blocos para garantir uma análise mais precisa e confiável.
+
+# **Questão 6**
+
+## Contextualização do problema 6
+
+A resposta imunológica é um fator essencial para a saúde dos organismos, sendo frequentemente avaliada por meio da contagem de linfócitos no sangue. Substâncias farmacológicas podem influenciar essa resposta, aumentando ou não a atividade do sistema imunológico.
+
+Nesse contexto, o uso de diferentes drogas com potencial imunomodulador tem sido estudado, com o objetivo de verificar sua eficácia em aumentar a contagem de linfócitos. Além disso, a comparação com um grupo controle (placebo) permite avaliar se os efeitos observados são de fato causados pelas drogas.
+
+Para isso, foi conduzido um experimento considerando três tratamentos: placebo, Droga 1 e Droga 2.
+
+O experimento foi realizado utilizando ninhadas de ratos do mesmo sexo, sendo que cada ninhada apresenta características biológicas semelhantes, como fatores genéticos e condições iniciais de desenvolvimento, que podem influenciar diretamente a contagem de linfócitos. Para controlar essa variabilidade, adotou-se o delineamento em blocos casualizados (DBC), em que cada ninhada foi considerada um bloco. Dessa forma, cada tratamento foi aplicado dentro de cada ninhada, permitindo uma comparação mais precisa entre os efeitos das drogas.
+
+A variável analisada foi a contagem média de linfócitos (em 1000/mm³), obtida sob condições controladas.
+
+A utilização dos blocos tem como finalidade reduzir a influência das diferenças entre as ninhadas, garantindo que os efeitos observados sejam atribuídos, principalmente, aos tratamentos avaliados.
+
+Os resultados observados foram:
+
+$N = I \times J$
+
+$N = 3 \times 7 = 21$
+
+$N = 21$
+
+### Hipóteses para Tratamentos:
+
+$$ \begin{cases} H_0^{\mu_i}: \mu_1 = \mu_2 = \mu_3  \\ H_{1}^{(\mu_i)}: \mu_i \neq \mu_{i'}, \text{ para pelo menos um par } (\mu_i,\mu_{i'}), \; i \neq i' \end{cases} $$
+
+### Hipóteses para Blocos:
+
+$$ \begin{cases} H_0^{\mu_j}: \mu_1 = \mu_2 = \mu_3 = \mu_4 = \mu_5 = \mu_6 \\ H_{1}^{(\mu_j)}: \mu_j \neq \mu_{j'}, \text{ para pelo menos um par } (\mu_j,\mu_{j'}), \; j \neq j' \end{cases} $$
+
+# Dados
+
+```{r}
+# Dados
+tratamento <- factor(rep(c("Placebo", "Droga1", "Droga2"), each = 7))
+
+bloco <- factor(rep(c("I","II","III","IV","V","VI","VII"), times = 3))
+
+linfocitos <- c(
+  5.4, 4.0, 7.0, 5.8, 3.5, 7.6, 5.5,   # Placebo
+  6.0, 4.8, 6.9, 6.4, 5.5, 9.0, 6.8,   # Droga 1
+  5.1, 3.9, 6.5, 5.6, 3.9, 7.0, 5.4    # Droga 2
+)
+
+# Criando o data frame
+dados <- data.frame(tratamento, bloco, linfocitos)
+```
+
+## a) Descrição do modelo estatístico considerando para os dados desse experimento.
+
+**Interpretação do Modelo**
+
+O modelo adotado para o experimento é dado por: $Y_{ij} = \mu + \tau_i + \beta_j + \varepsilon{ij}$
+
+A interpretação dos termos do modelo é a seguinte:
+
+-   $Y_{ij}:$ representa a contagem de linfócitos observada para o $i-ésimo$ tratamento no $j-ésimo$ bloco.
+
+-   $\mu:$ corresponde à média geral do experimento, ou seja, o valor médio da contagem de linfócitos considerando todos os tratamentos e blocos.
+
+-   $\tau_i:$ representa o efeito do $i-ésimo$ tratamento (placebo, Droga 1 ou Droga 2), indicando o quanto a média desse tratamento difere da média geral.
+
+-   $\beta_j:$ representa o efeito do (j)-ésimo bloco (ninhada), captando a variação associada às diferenças naturais entre as ninhadas de ratos.
+
+-   $\varepsilon_{ij}:$ é o erro aleatório associado à observação, representando a variabilidade não explicada pelo modelo.
+
+**Suposições do Modelo**
+
+O modelo assume que os erros aleatórios satisfazem: $\varepsilon_{ij} \sim N(0, \sigma^2)$
+
+Além disso, considera-se que:
+
+-   Os erros são independentes;
+
+-   Possuem variância constante (homocedasticidade);
+
+-   Seguem distribuição normal.
+
+**Restrições do Modelo**
+
+Para garantir a identificabilidade dos parâmetros, impõem-se as seguintes restrições: $\sum_{i=1}^{3} \tau_i = 0 \quad \text{e} \quad \sum{j=1}^{7} \beta_j = 0$
+
+**Interpretação Geral**
+
+O modelo permite separar a variabilidade total observada em três componentes:
+
+-   Variação devida aos tratamentos (efeito das drogas);
+
+-   Variação devida aos blocos (diferenças entre ninhadas);
+
+-   Variação residual (erro experimental).
+
+Dessa forma, o delineamento em blocos casualizados possibilita uma avaliação mais precisa dos efeitos dos tratamentos, ao controlar a variabilidade entre os blocos.
+
+## b) Análise exploratória dos dados
+
+```{r}
+## Estatísticas descritivas
+
+# Médias por tratamento
+tapply(dados$linfocitos, dados$tratamento, mean)
+
+# Médias por bloco
+tapply(dados$linfocitos, dados$bloco, mean)
+
+# Desvio padrão por tratamento
+tapply(dados$linfocitos, dados$tratamento, sd)
+
+# Desvio padrão por bloco
+tapply(dados$linfocitos, dados$bloco, sd)
+
+# Médias considerando tratamento e bloco (tabela cruzada)
+with(dados, tapply(linfocitos, list(tratamento, bloco), mean))
+
+# Resumo geral
+summary(dados)
+```
+
+Os resultados indicam que a Droga1 apresenta a maior média de linfócitos (6,49), sugerindo melhor resposta imunológica. Em seguida vem o Placebo (5,54) e, por último, a Droga2 (5,34).
+
+A variabilidade entre os tratamentos é semelhante, embora o Placebo apresente ligeiramente maior dispersão. Já entre os blocos (indivíduos I a VII), observa-se variação considerável, com destaque para o indivíduo VI, que apresentou valores mais altos, e o II e V, com valores mais baixos.
+
+De forma geral, os dados sugerem que a Droga1 é a mais eficaz, enquanto a Droga2 apresenta o menor desempenho, e há influência dos blocos, justificando seu controle no experimento.
+
+### Boxplots dos dados
+
+```{r}
+boxplot(linfocitos ~ tratamento, data = dados,
+        main = "Boxplot da contagem de linfócitos por tratamento",
+        ylab = "Linfócitos",
+        xlab = "Tratamentos")
+```
+
+**Box Plot por Tratanmento:**
+
+O boxplot confirma que a Droga1 apresenta os maiores valores de linfócitos, indicando melhor resposta imunológica. A Droga2 tem os menores valores, enquanto o Placebo fica em nível intermediário.
+
+A variabilidade entre os grupos é relativamente semelhante, embora a Droga2 apresente um pouco mais de dispersão. No geral, o gráfico reforça que a Droga1 é a mais eficaz, enquanto a Droga2 apresenta o pior desempenho.
+
+```{r}
+boxplot(linfocitos ~ bloco, data = dados,
+        main = "Boxplot da contagem de linfócitos por bloco",
+        ylab = "Linfócitos",
+        xlab = "Blocos")
+```
+
+**Box Plot por Blocos:**
+
+O boxplot confirma que o bloco VI apresenta os maiores valores de linfócitos, enquanto os blocos II e V apresentam os menores. Os demais blocos ficam em níveis intermediários, com destaque para o III, que também apresenta valores relativamente altos.
+
+A variabilidade entre os blocos é moderada, indicando diferenças entre os indivíduos. No geral, o gráfico evidencia que há influência dos blocos, justificando seu controle no experimento.
+
+## c) Análise de Variância (ANOVA) para DBC
+
+```{r}
+modelo <- aov(linfocitos ~ tratamento + bloco, data = dados)
+summary(modelo)
+```
+
+**Conclusão da ANOVA:**
+
+Ao nível de significância de $5\%$, vamos comparar o valor de $F_{calculado}$ com o valor de $F_{tabelado}$.
+
+**Para os tratamentos:**
+
+$F_{calc} = 17{,}93 > F_{tab}(2,12;0{,}05) = 3{,}89$
+
+Portanto, rejeita-se $H_0$, concluindo que existem diferenças significativas entre os tratamentos quanto à contagem de linfócitos.
+
+Essa decisão também é confirmada pelo p-valor:
+
+$p = 0{,}000248 < 0{,}05$, indicando evidência estatística de que pelo menos um tratamento apresenta média diferente.
+
+**Para os blocos:**
+
+$F_{calc} = 34{,}71 > F_{tab}(6,12;0{,}05) = 2{,}99$
+
+Assim, rejeita-se $H_0$, indicando que há efeito significativo dos blocos.
+
+De forma equivalente, analisando o p-valor:
+
+$p = 6{,}66 \times 10^{-7} < 0{,}05$, há evidência estatística de que os blocos influenciam a contagem de linfócitos.
+
+Dessa forma, conclui-se que a contagem de linfócitos depende tanto do tratamento aplicado quanto das diferenças entre os blocos do experimento.
+
+## d) Análise dos pressupostos pelos resíduos
+
+### Resíduos
+
+```{r}
+# Resíduos
+residuos <- residuals(modelo); residuos
+```
+
+Ao olhar para os resíduos do modelo, dá para perceber que eles estão bem distribuídos em torno do zero, com valores positivos e negativos. Isso é um bom sinal, pois mostra que o modelo não está sistematicamente errando para cima ou para baixo.
+
+Os valores dos resíduos são relativamente pequenos, variando aproximadamente entre -0,60 e 0,50. Isso indica que os erros do modelo não são grandes e que ele consegue representar bem os dados observados.
+
+Também não aparecem valores muito elevados que chamem atenção como outliers.
+
+De forma geral, os resíduos indicam que o modelo se ajusta bem aos dados e que os resultados obtidos, como os da ANOVA, podem ser considerados confiáveis.
+
+### Valores Ajustados
+
+```{r}
+# Valores ajustados
+ajustados <- fitted(modelo); ajustados
+```
+
+Os valores ajustados representam as estimativas do modelo para a contagem de linfócitos, considerando os efeitos dos tratamentos e dos blocos. Eles variam aproximadamente entre 3,79 e 8,56, estando dentro da faixa dos dados observados, o que indica coerência nas estimativas.
+
+Além disso, como os resíduos são pequenos, os valores ajustados estão próximos dos valores reais, mostrando que o modelo descreve bem os dados. De forma geral, isso indica um bom ajuste e que o modelo é adequado para explicar a variação observada.
+
+### Resíduos vs Valores Ajustados
+
+```{r}
+# Gráficos de Resíduos vs Valores Ajustados
+plot(ajustados, residuos,
+     xlab = "Valores ajustados",
+     ylab = "Resíduos",
+     main = "Resíduos vs Ajustados")
+abline(h = 0)
+```
+
+Ao analisar o gráfico de resíduos versus valores ajustados, observa-se que os pontos estão bem distribuídos em torno de zero, isso indica que o modelo está bem ajustado.
+
+Não há evidência de variância não constante, já que não aparece formato de funil ou tendência. Os resíduos também estão equilibrados entre valores positivos e negativos, mostrando que o modelo não é tendencioso.
+
+De forma geral, o gráfico sugere que os pressupostos do modelo estão sendo atendidos.
+
+### Resíduos Padronizados
+
+```{r}
+# Resíduos
+residuos <- residuals(modelo)
+
+# Desvio padrão dos resíduos 
+QMRes <- 0.145  
+
+# Resíduos padronizados
+residuos_padronizados <- residuos / sqrt(QMRes) 
+
+# Mostrar resultados
+residuos_padronizados
+```
+
+Os resíduos padronizados estão todos dentro do intervalo de -2 a 2, indicando ausência de possíveis outliers. Isso sugere que o modelo está bem ajustado aos dados, sem pontos que comprometam as análises realizadas.
+
+### QQ-Plot dos Resíduos
+
+```{r}
+qqnorm(residuos,
+       main = "QQ-plot dos resíduos")
+qqline(residuals(modelo))
+```
+
+O QQ-plot dos resíduos indica que os pontos se distribuem próximos à linha de referência, sugerindo que a normalidade dos resíduos é razoavelmente atendida, apesar de pequenos desvios nas extremidades.
+
+### Teste de Normalidade (Shapiro-Wilk)
+
+```{r}
+# Teste de Normalidade (Shapiro-Wilk) 
+shapiro.test(residuos)
+```
+
+O teste de Shapiro-Wilk foi utilizado para verificar se os resíduos seguem uma distribuição normal. O valor de p obtido foi 0,4367, que é maior que 0,05.
+
+Isso indica que não há evidências para rejeitar a normalidade dos resíduos e os resíduos podem ser considerados aproximadamente normais.
+
+De forma geral, esse resultado sugere que a suposição de normalidade do modelo está sendo atendida, o que reforça a confiabilidade da análise realizada.
+
+### Teste de Homogeneidade de Variâncias (Bartlett)
+
+**Para tratamentos:**
+
+```{r}
+bartlett.test(linfocitos ~ tratamento, data = dados)
+```
+
+O teste de Bartlett foi aplicado para verificar se as variâncias são iguais entre os tratamentos. O p-valor obtido foi 0,8749, que é maior que 0,05.
+
+Isso indica que não há evidências para rejeitar a hipótese de homogeneidade de variâncias. Ou seja, as variâncias entre os tratamentos podem ser consideradas iguais.
+
+**Para blocos:**
+
+```{r}
+bartlett.test(linfocitos ~ bloco, data = dados)
+```
+
+O teste de Bartlett foi aplicado para verificar se as variâncias são iguais entre os blocos. O valor de p obtido foi 0,5773, que é maior que 0,05.
+
+Isso indica que não há evidências para rejeitar a hipótese de homogeneidade de variâncias. Ou seja, as variâncias entre os blocos podem ser consideradas homogêneas.
+
+### Teste de Independência dos Resíduos (Dubin-Watson)
+
+```{r}
+library(car)
+
+durbinWatsonTest(modelo)
+```
+
+O teste de Durbin-Watson foi utilizado para verificar a presença de autocorrelação nos resíduos. O valor da estatística foi 1,379, com p-valor de 0,082.
+
+Como o p-valor é maior que 0,05, não há evidências suficientes para rejeitar a hipótese de ausência de autocorrelação. Ou seja, os resíduos podem ser considerados independentes.
+
+## e) Teste de Comparação de Médias Multiplas (Tukey)
+
+### Teste de Tukey para Tratamentos
+
+```{r}
+TukeyHSD(modelo, "tratamento")
+```
+
+O teste de comparações múltiplas de Tukey indicou diferença significativa entre Droga1 e Droga2 (p = 0,0003) e entre Droga1 e Placebo (p = 0,0016). No entanto, não foi observada diferença significativa entre Placebo e Droga2 (p = 0,60). Esses resultados sugerem que o tratamento Droga1 apresentou valores médios de linfócitos superiores aos demais tratamentos.Teste de Tukey para Blocos
+
+```{r}
+TukeyHSD(modelo, "bloco")
+```
+
+O teste de Tukey mostrou que várias comparações entre os blocos são significativas, indicando que existem diferenças entre algumas ninhadas em relação à contagem de linfócitos, evidenciando a presença de efeito de bloco no experimento. Foram observadas diferenças entre os blocos I e II, I e III, I e V, I e VI, II e III, II e IV, II e VI, II e VII, III e V, IV e V, IV e VI, V e VI, V e VII e VI e VII. Destaca-se que o bloco VI apresentou diferenças em relação a vários outros blocos, sugerindo variação nas médias de linfócitos entre as condições experimentais representadas pelos blocos..
+
+## f) Interpretação dos Resultados
+
+Com base na análise realizada, é possível concluir que os tratamentos apresentam efeitos diferentes sobre a contagem de linfócitos. A Droga 1 se destacou, apresentando valores significativamente maiores em relação aos demais tratamentos, indicando um efeito positivo na resposta imunológica.
+
+Por outro lado, a Droga 2 não apresentou diferença significativa em relação ao placebo, sugerindo que seu efeito é praticamente nulo. Isso indica que, nas condições do experimento, apenas a Droga 1 foi eficaz.
+
+Além disso, os blocos (ninhadas) também apresentaram efeito significativo, mostrando que existem diferenças naturais entre os grupos de ratos. Em especial, o bloco VI apresentou os maiores valores, enquanto blocos como II e V apresentaram valores menores.
+
+A análise dos resíduos indicou que o modelo está bem ajustado, atendendo às principais suposições, como normalidade, homogeneidade de variâncias e independência. Isso reforça a confiabilidade dos resultados obtidos.
+
+De forma geral, conclui-se que:
+
+-   A Droga 1 é eficaz em aumentar a contagem de linfócitos;
+
+-   A Droga 2 não apresenta efeito relevante;
+
+-   As diferenças entre ninhadas influenciam os resultados, justificando o uso de blocos;
+
+-   O modelo estatístico é adequado, permitindo confiar nas conclusões da análise.
+
+# **Questão 7**
+
+## Contextualização do problema 7
+
+O ganho de peso é um dos principais indicadores de desempenho em sistemas de produção animal, sendo diretamente influenciado pela alimentação fornecida. Diferentes dietas podem apresentar composições nutricionais variadas, impactando de maneira distinta o crescimento dos animais.
+
+Nesse contexto, o uso de diferentes dietas tem sido estudado com o objetivo de identificar qual delas proporciona maior ganho de peso em porcos-da-índia. A comparação entre essas dietas permite avaliar sua eficiência e auxiliar na escolha da melhor estratégia alimentar.
+
+O experimento foi conduzido considerando quatro tratamentos, correspondentes às quatro dietas avaliadas.
+
+Foram utilizados 20 animais, sendo que fatores ambientais, como temperatura, iluminação e condições de manejo, poderiam influenciar o ganho de peso. Como não foi possível manter todos os animais sob exatamente as mesmas condições ambientais, adotou-se o delineamento em blocos casualizados (DBC).
+
+Os animais foram organizados em 5 blocos, de forma que cada bloco reunisse unidades experimentais sob condições ambientais semelhantes. Dentro de cada bloco, as quatro dietas foram aplicadas, permitindo uma comparação mais precisa entre os tratamentos.
+
+A variável analisada foi o ganho de peso dos animais, medido sob condições controladas ao longo do experimento.
+
+A utilização dos blocos tem como finalidade reduzir a influência da variabilidade ambiental, garantindo que as diferenças observadas sejam atribuídas, principalmente, às dietas avaliadas.
+
+Os resultados observados foram:
+
+$N=I×J$
+
+$N=4×5=20$
+
+$N=20$
+
+# Dados
+
+## a) Estabelecendo as hipóteses estatísticas
+
+### Hipóteses para Tratamentos:
+
+$$ \begin{cases} H_0^{\mu_i}: \mu_1 = \mu_2 = \mu_3 = \mu_4 \\ H_{1}^{(\mu_i)}: \mu_i \neq \mu_{i'}, \text{ para pelo menos um par } (\mu_i,\mu_{i'}), \; i \neq i' \end{cases} $$
+
+-   $H_0^{(\mu_i)}:$ todas as dietas proporcionam o mesmo ganho de peso médio
+
+-   $H_1^{(\mu_i)}:$ pelo menos uma dieta difere das demais
+
+### Hipóteses para Blocos:
+
+$$ \begin{cases} H_0^{\mu_j}: \mu_1 = \mu_2 = \mu_3 = \mu_4 = \mu_5 \\ H_{1}^{(\mu_j)}: \mu_j \neq \mu_{j'}, \text{ para pelo menos um par } (\mu_j,\mu_{j'}), \; j \neq j' \end{cases} $$
+
+-   $H_0^{(\mu_j)}:$ não há efeito dos blocos (condições ambientais iguais)
+
+-   $H_1^{(\mu_j)}:$ existe diferença entre os blocos
+
+## b) Construindo a ANOVA e Testando as hipóteses da letra A
+
+```{r}
+# Dados do experimento
+bloco <- factor(rep(1:5, each = 4))  # 5 blocos
+dieta <- factor(rep(1:4, times = 5)) # 4 dietas
+
+ganho <- c(
+  7.0, 5.3, 4.9, 8.8,
+  9.9, 5.7, 7.6, 8.9,
+  8.5, 4.7, 5.5, 8.1,
+  5.1, 3.5, 2.8, 3.3,
+  10.3, 7.7, 8.4, 9.1
+)
+
+# Criando o data frame
+dados <- data.frame(bloco, dieta, ganho)
+
+# Modelo ANOVA (DBC)
+modelo <- aov(ganho ~ dieta + bloco, data = dados)
+
+# Resultado da ANOVA
+summary(modelo)
+```
+
+Ao nível de significância de $5%$, vamos comparar o valor de $F_{calculado}$ com o valor de $F_{tabelado}$.
+
+**Para as dietas:**
+
+$F_{calc} = 11{,}82 > F_{tab}(3,12;0{,}05) = 3{,}49$
+
+Portanto, rejeita-se $H_0$, concluindo que existem diferenças significativas entre as dietas.
+
+Essa decisão também é confirmada pelo p-valor:
+
+$p = 0{,}000677 < 0{,}05$, indicando evidência estatística de que pelo menos uma dieta apresenta efeito diferente.
+
+**Para os blocos:**
+
+$F_{calc} = 20{,}26 > F_{tab}(4,12;0{,}05) = 3{,}26$
+
+Assim, rejeita-se $H_0$, indicando que há efeito significativo dos blocos.
+
+De forma equivalente, analisando o p-valor:
+
+$p = 2{,}87 \times 10^{-5} < 0{,}05$, há evidência estatística de que os blocos influenciam a variável resposta.
+
+De forma geral, os resultados mostram que as dietas realmente fazem diferença no ganho de peso dos porcos-da-índia, ou seja, nem todas têm o mesmo desempenho. Além disso, os blocos também influenciaram os resultados, o que indica que fatores externos, como condições do ambiente ou características dos grupos, tiveram impacto no experimento.
+
+Isso reforça a importância de usar o delineamento em blocos, já que ele ajuda a controlar essas variações e permite uma comparação mais justa entre as dietas. No fim, podemos concluir que tanto o tipo de dieta quanto os blocos afetaram o ganho de peso dos animais.
+
+## c) Construindo o gráfico de barras das médias dos tratamentos com o erro padrão.
+
+```{r}
+library(ggplot2)
+library(dplyr)
+
+# Cálculo das médias e erro padrão
+resumo <- dados %>%
+  group_by(dieta) %>%
+  summarise(
+    media = mean(ganho),
+    ep = sd(ganho) / sqrt(n())
+  )
+resumo
+
+# Gráfico
+ggplot(resumo, aes(x = dieta, y = media)) +
+  geom_col(fill = "blue", width = 0.6) +
+  geom_errorbar(aes(ymin = media - ep, ymax = media + ep),
+                width = 0.2, size = 0.8) +
+  labs(
+    title = "Ganho médio de peso por dieta",
+    x = "Dietas",
+    y = "Ganho de peso médio"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    panel.grid.major.x = element_blank()
+  )
+```
+
+Ao analisar o gráfico de ganho médio de peso por dieta, observa-se que as dietas 1 e 4 apresentaram os maiores ganhos médios, indicando um melhor desempenho em relação às demais. A dieta 2 apresentou o menor ganho médio de peso, enquanto a dieta 3 ficou em uma posição intermediária entre os grupos.
+
+As barras de erro mostram a variação dos dados dentro de cada dieta, indicando que existe alguma variabilidade entre os indivíduos, o que é esperado em experimentos desse tipo. Ainda assim, o padrão geral do gráfico sugere diferenças no efeito das dietas sobre o ganho de peso.
+
+## d) Verificando pelo teste de Tukey se existem diferenças entre as médias das dietas
+
+```{r}
+# Teste de Tukey
+TukeyHSD(modelo, "dieta")
+```
+
+As comparações múltiplas de Tukey indicaram diferenças significativas entre as dietas 1 e 2, 1 e 3, 2 e 4 e 3 e 4 com o $p-valor < 0,05$. As dietas 1 e 4 apresentaram maiores ganhos médios de peso, enquanto as dietas 2 e 3 apresentaram menores valores, não havendo diferença significativa entre 1 e 4 nem entre 2 e 3.
+
+# **Questão 8**
+
+## Contextualização do problema 8
+
+A alimentação representa um dos principais custos na produção avícola, sendo determinante para o desempenho produtivo e a eficiência econômica do sistema. Nesse contexto, a busca por ingredientes alternativos que possam substituir parcialmente insumos tradicionais, como o milho, tem ganhado destaque. O farelo de arroz desengordurado (FAD) surge como uma alternativa viável, por ser um subproduto agroindustrial de menor custo e com potencial nutricional relevante.
+
+Entretanto, a inclusão do FAD na dieta das aves deve ser avaliada cuidadosamente, pois diferentes níveis podem influenciar o desempenho zootécnico, especialmente a conversão alimentar, que mede a eficiência com que o animal transforma o alimento consumido em produção.
+
+Com o objetivo de avaliar o efeito de diferentes níveis de FAD sobre a conversão alimentar de frangas, foi conduzido um experimento considerando cinco níveis de inclusão (0%, 15%, 30%, 45% e 60%) em substituição ao milho na ração.
+
+O experimento foi realizado utilizando cinco blocos, que representam possíveis fontes de variação não controladas (como diferenças ambientais ou de manejo ao longo do tempo). Para controlar essa variabilidade, adotou-se o delineamento em blocos completos casualizados (DBC), no qual todos os tratamentos foram avaliados em cada bloco, permitindo uma comparação mais precisa entre os níveis de FAD.
+
+A variável analisada foi a conversão alimentar das aves, obtida ao longo do período experimental.
+
+A utilização dos blocos tem como finalidade reduzir a influência de fatores externos, garantindo que as diferenças observadas sejam atribuídas, principalmente, aos níveis de FAD utilizados na alimentação.
+
+Os resultados observados foram:
+
+$N = I \times J$
+
+$N = 5 \times 5 = 25$
+
+$N = 25$
+
+### Hipóteses para Tratamentos:
+
+$$ \begin{cases} H_0^{\mu_i}: \mu_1 = \mu_2 = \mu_3 = \mu_4 = \mu_5 \\ H_{1}^{(\mu_i)}: \mu_i \neq \mu_{i'}, \text{ para pelo menos um par } (\mu_i,\mu_{i'}), \; i \neq i' \end{cases} $$
+
+### Hipóteses para Blocos:
+
+$$ \begin{cases} H_0^{\mu_j}: \mu_1 = \mu_2 = \mu_3 = \mu_4 = \mu_5 \\ H_{1}^{(\mu_j)}: \mu_j \neq \mu_{j'}, \text{ para pelo menos um par } (\mu_j,\mu_{j'}), \; j \neq j' \end{cases} $$
+
+# Dados
+
+```{r}
+# Criando os dados
+tratamento <- rep(c("A", "B", "C", "D", "E"), each = 5)
+bloco <- rep(1:5, times = 5)
+
+ganho <- c(
+  6.5, 6.4, 6.2, 5.8, 7.3,   # A - 0%
+  7.1, 7.4, 6.9, 7.3, 7.0,   # B - 15%
+  7.5, 8.1, 6.7, 7.4, 7.7,   # C - 30%
+  8.4, 8.5, 8.7, 8.3, 7.6,   # D - 45%
+  9.3, 9.9, 9.5, 8.5, 8.9    # E - 60%
+)
+
+# Criando o data frame
+dados <- data.frame(
+  tratamento = as.factor(tratamento),
+  bloco = as.factor(bloco),
+  ganho = ganho
+)
+```
+
+### **Considerando os tratamentos como qualitativos:**
+
+```{r}
+modelo <- aov(ganho ~ tratamento + bloco, data = dados)
+summary(modelo)
+```
+
+A análise de variância mostrou que os tratamentos exercem influência significativa sobre a variável resposta, uma vez que o valor de p foi extremamente baixo (p = 4,8 × 10⁻⁷), muito inferior ao nível de significância de 5%. Isso indica que nem todos os tratamentos apresentam o mesmo desempenho, ou seja, pelo menos um deles difere dos demais. Em termos práticos, isso confirma que os diferentes níveis avaliados têm impacto real sobre a conversão alimentar das frangas.
+
+Por outro lado, o efeito dos blocos não foi significativo (p = 0,346), indicando que as diferenças entre eles não influenciaram de forma relevante os resultados do experimento. Isso sugere que o uso do delineamento em blocos foi eficiente para controlar a variabilidade experimental, permitindo que o efeito observado seja atribuído principalmente aos tratamentos.
+
+Dessa forma, conclui-se que os tratamentos diferem entre si e afetam significativamente a resposta avaliada.
+
+## Teste de Comparação de Médias Multiplas (Tukey)
+
+### Teste de Tukey para Tratamentos
+
+```{r}
+TukeyHSD(modelo, "tratamento")
+```
+
+O teste de Tukey mostra que alguns tratamentos realmente se destacam em relação aos outros. O tratamento E apresenta o melhor resultado, com maior ganho de peso, seguido pelo D, que também teve um bom desempenho.
+
+O tratamento C aparece no meio, sem se diferenciar muito de alguns outros, enquanto A e B apresentam os menores ganhos, sendo bastante parecidos entre si.
+
+### Teste de Tukey para Blocos
+
+```{r}
+TukeyHSD(modelo, "bloco")
+```
+
+O teste de Tukey mostra que não há diferenças significativas entre os blocos, já que todas as comparações apresentam p-valores maiores que 0,05 e os intervalos incluem o zero.
+
+Na prática, isso significa que os blocos são bastante semelhantes entre si, não havendo evidência de que algum deles tenha influenciado o ganho de peso de forma diferente
+
+### Resíduos
+
+```{r}
+# Resíduos 
+residuos <- residuals(modelo); residuos
+```
+
+Os resíduos apresentam valores próximos de zero, distribuídos entre positivos e negativos, o que indica que o modelo não apresenta tendência de superestimar ou subestimar os dados.
+
+Apesar de alguns valores um pouco mais afastados, eles ainda estão dentro de um intervalo razoável, não indicando a presença de outliers preocupantes. Além disso, não há concentração em um único sentido, o que sugere um comportamento aleatório dos erros.
+
+De forma geral, os resíduos indicam que o modelo está bem ajustado, com erros pequenos e distribuídos de maneira adequada, reforçando a confiabilidade da análise.
+
+### Valores Ajustados
+
+```{r}
+# Valores ajustados 
+ajustados <- fitted(modelo); ajustados
+```
+
+Os valores ajustados representam as estimativas do modelo para cada observação e mostram um padrão crescente bem definido, variando aproximadamente de 6,2 até 9,5. Isso indica que, conforme aumentam os níveis de FAD, a resposta também aumenta.
+
+As pequenas diferenças entre valores próximos refletem o efeito dos blocos, mas não alteram a tendência geral.
+
+De forma geral, esses valores confirmam que o modelo captou bem o comportamento dos dados, evidenciando que níveis mais altos de FAD estão associados a melhores resultados.
+
+### Resíduos vs Valores Ajustados
+
+```{r}
+# Gráficos de Resíduos vs Valores Ajustados
+plot(ajustados, residuos,
+     xlab = "Valores ajustados",
+     ylab = "Resíduos",
+     main = "Resíduos vs Ajustados")
+abline(h = 0)
+```
+
+O gráfico de resíduos em função dos valores ajustados mostra que os pontos estão espalhados de forma aleatória ao redor da linha zero, sem apresentar padrões claros, como tendência, curvatura ou formato de funil.
+
+Isso indica que o modelo está bem ajustado aos dados, pois não há sinais de erro sistemático nem de falta de ajuste. Além disso, a dispersão dos resíduos é relativamente constante ao longo dos valores ajustados, sugerindo que a variância é homogênea.
+
+Embora existam pequenas variações e alguns pontos mais afastados, esse comportamento é esperado e não compromete a análise. De modo geral, o gráfico confirma que os pressupostos do modelo foram atendidos, reforçando a confiabilidade dos resultados obtidos.
+
+### QQ-Plot dos Resíduos
+
+```{r}
+qqnorm(residuos,   
+       main = "QQ-plot dos resíduos")
+qqline(residuals(modelo))
+```
+
+O gráfico QQ-plot mostra que os pontos seguem aproximadamente uma linha reta, o que indica que os resíduos têm uma distribuição próxima da normal.
+
+Há um pequeno afastamento nas extremidades, especialmente nas caudas, mas esse comportamento é comum em dados reais e não caracteriza uma violação grave da normalidade.
+
+De modo geral, o gráfico sugere que o pressuposto de normalidade dos resíduos foi atendido, indicando que o modelo é adequado e que os resultados da análise são confiáveis.
+
+### Teste de Normalidade (Shapiro-Wilk)
+
+```{r}
+# Teste de Normalidade (Shapiro-Wilk) 
+shapiro.test(residuos)
+```
+
+O teste de Shapiro-Wilk indicou que os resíduos seguem distribuição normal, já que o valor de p (0,912) é maior que 0,05. Portanto, não se rejeita a hipótese de normalidade.
+
+Isso significa que o pressuposto de normalidade dos erros, necessário para a validade da ANOVA, foi atendido. Em termos práticos, o modelo ajustado é adequado e os resultados da análise podem ser considerados confiáveis.
+
+### Teste de Homogeneidade de Variâncias (Bartlett)
+
+**Para tratamentos:**
+
+```{r}
+bartlett.test(ganho ~ tratamento, data = dados)
+```
+
+O teste de Bartlett, aplicado aos tratamentos, indicou que as variâncias são homogêneas, pois o valor de p (0,4746) é maior que 0,05. Assim, não se rejeita a hipótese de homogeneidade das variâncias entre os tratamentos.
+
+Na prática, isso significa que a variabilidade dos dados é semelhante entre os diferentes tratamentos, atendendo a um dos pressupostos da ANOVA e reforçando a confiabilidade dos resultados obtidos.
+
+**Para blocos:**
+
+```{r}
+bartlett.test(ganho ~ bloco, data = dados)
+```
+
+O teste de Bartlett, aplicado aos blocos, indicou que as variâncias são homogêneas, uma vez que o valor de p (0,7882) é maior que 0,05. Assim, não se rejeita a hipótese de homogeneidade das variâncias entre os blocos.
+
+Na prática, isso mostra que a variabilidade entre os blocos é semelhante, atendendo ao pressuposto da ANOVA e reforçando que o delineamento experimental foi bem conduzido.
+
+### Teste de Independência dos Resíduos (Dubin-Watson)
+
+```{r}
+library(car) 
+durbinWatsonTest(modelo)
+```
+
+O teste de Durbin-Watson indicou que não há autocorrelação significativa entre os resíduos, pois o valor de p (0,802) é maior que 0,05. Assim, não se rejeita a hipótese nula de ausência de autocorrelação.
+
+Além disso, o valor da estatística D-W (2,3978) está próximo de 2, o que reforça que os resíduos são independentes.
+
+Na prática, isso significa que outro pressuposto importante da ANOVA foi atendido, indicando que os erros são independentes e que o modelo ajustado é adequado.
+
+### **Considerando os tratamentos como quantitativos:**
+
+O modelo adeuqado seria:
+
+$$Y_{ij} = \mu + \beta_1 x_i + \beta_2 x_i^2 + \beta_j + \varepsilon{ij}$$
+
+onde:
+
+$x_i = \text{nível de FAD (0, 15, 30, 45, 60)}$
+
+```{r}
+# Criando os dados corretamente
+dados <- data.frame(
+  nivel = rep(c(0, 15, 30, 45, 60), each = 5),
+  bloco = factor(rep(1:5, times = 5)),
+  ganho = c(
+    6.5, 6.4, 6.2, 5.8, 7.3,
+    7.1, 7.4, 6.9, 7.3, 7.0,
+    7.5, 8.1, 6.7, 7.4, 7.7,
+    8.4, 8.5, 8.7, 8.3, 7.6,
+    9.3, 9.9, 9.5, 8.5, 8.9
+  )
+)
+
+# Conferir se está certo
+head(dados)
+
+# ANOVA
+modelo <- aov(ganho ~ nivel + I(nivel^2) + bloco, data = dados)
+summary(modelo)
+```
+
+A análise de variância considerando os tratamentos como quantitativos mostrou que o efeito linear do nível de FAD foi altamente significativo (p \< 0,001), indicando uma relação clara entre o aumento do FAD e a resposta avaliada. Em outras palavras, à medida que o nível de FAD aumenta, observa-se um aumento consistente na conversão alimentar.
+
+Por outro lado, o efeito quadrático não foi significativo (p = 0,229), o que indica que não há evidência de curvatura na resposta. Isso sugere que o comportamento da variável é bem representado por uma tendência linear, sem a presença de um ponto ótimo dentro dos níveis estudados.
+
+O efeito dos blocos também não foi significativo (p = 0,316), mostrando que as diferenças entre eles não influenciaram de forma relevante os resultados.
+
+Dessa forma, conclui-se que a resposta aumenta de forma linear com o nível de FAD, sendo o maior valor observado no nível mais alto testado (60%), que se apresenta como o mais eficiente dentro das condições do experimento.
+
+## Teste de Comparação de Médias Multiplas (Tukey)
+
+### Teste de Tukey para Tratamentos
+
+```{r}
+modelo_qual <- aov(ganho ~ factor(nivel) + bloco, data = dados)
+TukeyHSD(modelo_qual, "factor(nivel)")
+```
+
+O teste de Tukey mostrou como os níveis de FAD se diferenciam entre si. O nível 0% apresentou desempenho inferior, diferindo significativamente dos níveis mais altos (30%, 45% e 60%), mas não do nível 15%.
+
+O nível 15% teve comportamento intermediário, não diferindo de 0% e 30%, mas sendo inferior aos níveis 45% e 60%. Já o nível 30% também se mostrou intermediário, diferindo apenas de 0% e 60%, e não apresentando diferença significativa em relação a 15% e 45%.
+
+O nível 45% apresentou bom desempenho, superior a 0% e 15%, e próximo ao nível 30%, mas ainda inferior ao nível 60%. Por fim, o nível 60% se destacou como o melhor, diferindo significativamente de todos os demais níveis.
+
+De forma geral, os resultados mostram uma tendência de melhoria no desempenho com o aumento do FAD, sendo o nível de 60% o mais eficiente.
+
+### Teste de Tukey para Blocos
+
+```{r}
+modelo_qual <- aov(ganho ~ factor(nivel) + bloco, data = dados)
+TukeyHSD(modelo_qual, "bloco")
+```
+
+O teste de Tukey aplicado aos blocos mostra que não há diferenças significativas entre eles, pois todos os valores de p são maiores que 0,05.
+
+Isso indica que os blocos apresentaram comportamentos semelhantes ao longo do experimento, não influenciando de forma relevante a variável resposta.
+
+Na prática, esse resultado é positivo, pois confirma que o bloqueamento foi eficiente em controlar a variabilidade, permitindo que as diferenças observadas sejam atribuídas principalmente aos tratamentos.
+
+### Resíduos
+
+```{r}
+# Resíduos 
+residuos <- residuals(modelo); residuos
+```
+
+Os resíduos apresentam valores próximos de zero, tanto positivos quanto negativos, o que indica que o modelo não está sistematicamente superestimando nem subestimando a resposta.
+
+Além disso, não há valores extremamente altos ou discrepantes, sugerindo ausência de outliers relevantes. A variação dos resíduos é relativamente pequena e equilibrada, reforçando que o ajuste do modelo foi adequado.
+
+De forma geral, esses resíduos indicam um bom ajuste do modelo aos dados, com erros distribuídos de maneira aleatória e dentro do esperado.
+
+### Valores Ajustados
+
+```{r}
+# Valores ajustados  
+ajustados <- fitted(modelo); ajustados
+```
+
+Os valores ajustados mostram uma tendência crescente, indicando que, à medida que aumenta o nível de FAD, a resposta também aumenta. As pequenas variações entre valores se devem aos blocos, mas não alteram esse padrão geral.
+
+Assim, os valores confirmam que o modelo representou bem os dados e que níveis mais altos de FAD resultam em melhor desempenho.
+
+### Resíduos vs Valores Ajustados
+
+```{r}
+# Gráficos de Resíduos vs Valores Ajustados 
+plot(ajustados, residuos,  
+     xlab = "Valores ajustados",  
+     ylab = "Resíduos",    
+     main = "Resíduos vs Ajustados") 
+abline(h = 0)
+```
+
+O gráfico de resíduos em função dos valores ajustados mostra que os pontos estão distribuídos de forma aleatória ao redor da linha zero, sem apresentar qualquer padrão definido, como tendências ou curvaturas. Isso indica que o modelo se ajusta bem aos dados, não havendo indícios de falta de ajuste.
+
+Além disso, a dispersão dos resíduos é relativamente constante ao longo dos valores ajustados, o que sugere que a variância é homogênea. Apesar de pequenas variações e alguns pontos mais afastados, esse comportamento é esperado e não compromete a análise.
+
+De modo geral, o gráfico confirma que os pressupostos do modelo foram atendidos, reforçando a adequação do ajuste e a confiabilidade dos resultados obtidos.
+
+### QQ-Plot dos Resíduos
+
+```{r}
+qqnorm(residuos,       
+       main = "QQ-plot dos resíduos") 
+qqline(residuals(modelo))
+```
+
+O gráfico QQ-plot dos resíduos mostra que os pontos estão, em sua maioria, próximos da linha reta de referência, o que indica que a distribuição dos resíduos é aproximadamente normal.
+
+Observa-se apenas um leve afastamento nas extremidades (caudas), o que é comum em dados reais, mas não é suficiente para indicar violação grave da normalidade. No geral, o comportamento dos pontos acompanha bem a linha, reforçando que o pressuposto de normalidade dos erros foi atendido.
+
+### Teste de Normalidade (Shapiro-Wilk)
+
+```{r}
+# Teste de Normalidade (Shapiro-Wilk)
+shapiro.test(residuos)
+```
+
+O teste de Shapiro-Wilk indicou que os resíduos seguem distribuição normal, já que o valor de $p-valor =  0,912$ é maior que 0,05. Portanto, não se rejeita a hipótese de normalidade.
+
+Na prática, isso significa que o modelo está adequado quanto ao pressuposto de normalidade.
+
+### Teste de Homogeneidade de Variâncias (Bartlett)
+
+**Para tratamentos:**
+
+```{r}
+bartlett.test(ganho ~ tratamento, data = dados)
+```
+
+O teste de Bartlett, aplicado aos tratamentos, indicou que as variâncias são homogêneas, pois o valor de p (0,4746) é maior que 0,05. Assim, não se rejeita a hipótese de homogeneidade das variâncias entre os tratamentos.
+
+Na prática, isso mostra que a variabilidade é semelhante entre os diferentes níveis de tratamento, atendendo a um dos principais pressupostos da análise.
+
+**Para blocos:**
+
+```{r}
+bartlett.test(ganho ~ bloco, data = dados)
+```
+
+O teste de Bartlett, aplicado aos blocos, indicou que as variâncias são homogêneas, já que o p-valor (0,7882) é maior que 0,05. Assim, não se rejeita a hipótese de homogeneidade das variâncias entre os blocos.
+
+Na prática, isso indica que a variabilidade entre os blocos é semelhante, atendendo ao pressuposto da análise e reforçando que o delineamento experimental foi adequado.
+
+### Teste de Independência dos Resíduos (Dubin-Watson)
+
+```{r}
+library(car)  
+durbinWatsonTest(modelo)
+```
+
+O teste de Durbin-Watson indicou que não há autocorrelação significativa entre os resíduos, pois o $p-valor = 0,906$ é maior que 0,05. Assim, não se rejeita a hipótese de independência dos erros.
+
+Além disso, o valor da estatística $D-W = 2,1646$ está muito próximo de 2, o que reforça que os resíduos são independentes.
+
+Na prática, isso mostra que mais um pressuposto importante do modelo foi atendido, indicando que os resultados da análise são confiáveis.
+
+# **Conclusão Geral**
+
+De forma geral, a análise do experimento mostrou que os níveis de farelo de arroz desengordurado (FAD) influenciam significativamente a resposta avaliada. Quando os tratamentos foram considerados como qualitativos, a ANOVA indicou diferença significativa entre eles, e o teste de Tukey evidenciou que os níveis mais altos, especialmente 60%, apresentaram os melhores resultados.
+
+Ao considerar os tratamentos como quantitativos, a análise de regressão confirmou que existe uma relação crescente entre o nível de FAD e a resposta, com efeito linear altamente significativo e ausência de efeito quadrático. Isso indica que o desempenho melhora de forma contínua com o aumento do FAD, sem evidência de ponto ótimo dentro do intervalo estudado.
+
+Além disso, todos os pressupostos do modelo foram atendidos, incluindo normalidade dos resíduos, homogeneidade das variâncias e independência dos erros, garantindo a validade dos resultados obtidos.
+
+Assim, conclui-se que a inclusão de FAD na dieta das frangas melhora o desempenho produtivo, sendo o nível de 60% o mais eficiente dentre os avaliados nas condições do experimento.
